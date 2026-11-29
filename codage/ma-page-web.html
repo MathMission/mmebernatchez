@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma page Web à moi · Codage · Mme Bernatchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: self-guided creative workshop in the Fête du code style, same family as Chatons partout
+   IDEA: one index.html that grows phase by phase, from plain text to a styled page with videos
+   PICTURE: the finished page drawn in a browser window: header, three cards, three videos
+   COLOUR and TYPE: white, ink, turquoise, purple, orange, yellow; Fredoka titles, Nunito body
+   LAYOUT: hero, mini-lesson, five phases of numbered steps, bonus, troubleshooting */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--teal:#12A39A;--tealDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;
+--card:light-dark(#ffffff,#1d2023);--line:light-dark(#e6e6e6,#30343a);--code:light-dark(#1a1a1a,#0b0c0d);--tip:light-dark(#FFF1C7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}
+.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:var(--yellow)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.hero h1 .t{color:var(--purple)}.hero h1 .x{color:var(--orange)}
+.hero p{font-size:17px;max-width:46ch}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{border:2px solid var(--teal);border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif;transform:rotate(-2deg)}
+.meta span:nth-child(2){border-color:var(--purple);transform:rotate(1.5deg)}.meta span:nth-child(3){border-color:var(--orange);transform:rotate(2deg)}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--tip)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+.lead{font-size:17px;max-width:68ch}
+.phase{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;background:var(--teal);color:#fff;font:700 15px Fredoka,sans-serif}
+.phase.p2{background:var(--purple)}.phase.p3{background:var(--orange)}.phase.p4{background:var(--yellow);color:#1a1a1a}.phase.p5{background:#1a1a1a}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.idea b.n{width:40px;height:40px;border-radius:12px;border:2px dashed var(--teal);color:var(--tealDeep);display:grid;place-items:center;font:700 20px Fredoka,sans-serif}
+.idea p{margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.step:nth-of-type(3n+2) .num{background:var(--purple)}.step:nth-of-type(3n) .num{background:var(--orange)}
+.step p{margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);color:#f3f3f3}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;font:600 14px "JetBrains Mono",monospace;background:#000;color:var(--yellow);min-height:44px}
+.copy{font:700 14px Nunito,sans-serif;border:0;border-radius:8px;background:var(--teal);color:#fff;padding:10px 16px;min-height:40px;cursor:pointer;flex:none}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre.wrapit{white-space:pre-wrap;word-break:break-all}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:#8fd19e}.q{background:var(--yellow);color:#1a1a1a;border-radius:4px;padding:0 3px}
+.read{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:12px 0}
+.read h4{margin:0 0 4px;font:700 17px Fredoka,sans-serif}
+.read ul{margin:0;padding-left:18px}.read li{margin:4px 0}
+.tip{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.tip strong{color:var(--tealDeep)}
+.alt .tip{background:var(--card)}
+.warn{border:2px solid var(--orange);background:var(--card)}
+.warn strong{color:var(--orange)}
+kbd{font:700 13px Nunito,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:var(--card)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px Fredoka,sans-serif}
+td:first-child{white-space:nowrap}
+.editors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.ed{border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.ed .bar{padding:8px 12px;font:700 14px Nunito,sans-serif;background:var(--tip)}
+.ed pre{font-size:13.5px}
+.ed.plain pre{background:#fff;color:#111}
+.ed.ide pre{background:#1e1e1e;color:#d4d4d4}
+.t1{color:#569cd6}.t2{color:#9cdcfe}.t3{color:#ce9178}.t4{color:#6a9955}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:12px 0}
+.pick{display:grid;grid-template-columns:auto auto;gap:10px 12px;align-items:center;justify-content:start}
+.pick label{font-weight:800}
+.pick input{width:64px;height:44px;border:2px solid var(--line);border-radius:10px;padding:2px;background:var(--card);cursor:pointer}
+.preview{border-radius:12px;border:2px solid var(--line);padding:18px;font-family:Arial,sans-serif;min-height:170px}
+.preview h1{font:700 26px Arial,sans-serif;margin:0 0 6px}.preview h2{font:700 18px Arial,sans-serif;margin:10px 0 4px}.preview p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font:700 13px "JetBrains Mono",monospace;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips i{display:inline-block;width:18px;height:18px;border-radius:5px}
+.out{font:600 14px Nunito,sans-serif;color:var(--soft);min-height:1.5em}
+.makeband{background:var(--purple);color:#fff}
+.makeband .step{border-color:rgba(255,255,255,.25)}
+.makeband code{background:rgba(255,255,255,.18);color:#fff}.makeband pre code{background:none}
+.makeband .tip{background:rgba(255,255,255,.14)}.makeband .tip strong{color:var(--yellow)}
+.makeband .warn{border-color:var(--yellow)}.makeband .warn strong{color:var(--yellow)}
+.makeband .read{border-color:var(--yellow)}
+.makeband a{color:var(--yellow)}
+.makeband .num,.makeband .step:nth-of-type(n) .num{background:var(--yellow);color:#1a1a1a}
+.fix dt{font-weight:800;margin-top:14px}.fix dd{margin:4px 0 0;color:var(--soft)}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--tealDeep);outline-offset:2px}
+@media(max-width:600px){.hero .wrap,.builder{grid-template-columns:1fr}.fig{min-height:250px}.step{grid-template-columns:1fr;gap:8px}td:first-child{white-space:normal}table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="back"><a href="./">&larr; Codage</a><a href="../index.html">Mme Bernatchez</a></div>
+
+<header class="band hero">
+  <span class="cf" aria-hidden="true" style="top:24px;left:44%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:70px;left:52%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span>
+  <span class="cf" aria-hidden="true" style="bottom:30px;left:47%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span>
+  <span class="cf" aria-hidden="true" style="bottom:22px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span>
+  <div class="wrap">
+    <div>
+      <p class="badge">Codage autoguidé · ESMO</p>
+      <h1>Crée ta <span class="t">page Web</span> à toi<span class="x">!</span></h1>
+      <p>Un seul fichier, <code>index.html</code>, qui grandit avec toi&nbsp;: d'abord du texte, puis tes couleurs, puis un vrai gabarit qui s'adapte au téléphone, et enfin tes trois vidéos préférées.</p>
+      <div class="meta"><span>HTML · CSS</span><span>Bloc-notes</span><span>Environ 75 min</span></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid meet">
+        <rect x="20" y="22" width="446" height="304" rx="18" fill="#7B5CFA" opacity=".25"/>
+        <rect x="14" y="14" width="446" height="304" rx="18" fill="#fff" stroke="#1a1a1a" stroke-width="3"/>
+        <path d="M14 32 a18 18 0 0 1 18 -18 h410 a18 18 0 0 1 18 18 v22 h-446Z" fill="#1a1a1a"/>
+        <circle cx="38" cy="34" r="6" fill="#FF7A3D"/><circle cx="58" cy="34" r="6" fill="#FFC93C"/><circle cx="78" cy="34" r="6" fill="#12A39A"/>
+        <rect x="100" y="25" width="200" height="18" rx="9" fill="#3a3a3a"/>
+        <text x="112" y="38" font-family="JetBrains Mono, monospace" font-size="11" fill="#cfcfcf">index.html</text>
+        <rect x="15.5" y="54" width="443" height="70" fill="#12A39A"/>
+        <rect x="150" y="72" width="176" height="16" rx="8" fill="#fff"/>
+        <rect x="185" y="96" width="106" height="9" rx="4.5" fill="#bff0ec"/>
+        <rect x="40" y="138" width="120" height="11" rx="5.5" fill="#1a1a1a"/>
+        <rect x="40" y="156" width="330" height="7" rx="3.5" fill="#d6d6d6"/>
+        <g>
+          <rect x="40" y="178" width="126" height="54" rx="8" fill="#fff" stroke="#e3e3e3" stroke-width="2"/><rect x="52" y="190" width="60" height="8" rx="4" fill="#7B5CFA"/><rect x="52" y="206" width="96" height="6" rx="3" fill="#d6d6d6"/>
+          <rect x="176" y="178" width="126" height="54" rx="8" fill="#fff" stroke="#e3e3e3" stroke-width="2"/><rect x="188" y="190" width="60" height="8" rx="4" fill="#FF7A3D"/><rect x="188" y="206" width="96" height="6" rx="3" fill="#d6d6d6"/>
+          <rect x="312" y="178" width="126" height="54" rx="8" fill="#fff" stroke="#e3e3e3" stroke-width="2"/><rect x="324" y="190" width="60" height="8" rx="4" fill="#12A39A"/><rect x="324" y="206" width="96" height="6" rx="3" fill="#d6d6d6"/>
+        </g>
+        <g>
+          <rect x="40" y="244" width="126" height="62" rx="8" fill="#1a1a1a"/><path d="M95 262 l18 13 l-18 13Z" fill="#FFC93C"/>
+          <rect x="176" y="244" width="126" height="62" rx="8" fill="#1a1a1a"/><path d="M231 262 l18 13 l-18 13Z" fill="#FFC93C"/>
+          <rect x="312" y="244" width="126" height="62" rx="8" fill="#1a1a1a"/><path d="M367 262 l18 13 l-18 13Z" fill="#FFC93C"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#lecon">Mini-leçon</a>
+  <a href="#phase1">1 · HTML</a>
+  <a href="#phase2">2 · Commentaires</a>
+  <a href="#phase3">3 · CSS</a>
+  <a href="#phase4">4 · Gabarit</a>
+  <a href="#phase5">5 · Vidéos</a>
+  <a href="#bonus">Bonus</a>
+  <a href="#depannage">Dépannage</a>
+</nav>
+
+<main>
+<section class="band" id="lecon"><div class="wrap">
+  <h2>Mini-leçon&nbsp;: c'est quoi, une page Web&nbsp;?</h2>
+  <div class="idea"><b class="n">1</b><div>
+    <h3>Un simple fichier texte</h3>
+    <p>Une page Web, c'est un fichier texte qui se termine par <code>.html</code>. Le navigateur (Chrome, Edge…) lit ce fichier et l'affiche joliment. La page d'accueil d'un site s'appelle presque toujours <code>index.html</code>.</p>
+  </div></div>
+  <div class="idea"><b class="n">2</b><div>
+    <h3>Des balises autour du contenu</h3>
+    <p>Le HTML met des <strong>balises</strong> autour du texte pour dire ce que c'est. Une balise ouvre, une autre ferme (avec une barre <code>/</code>)&nbsp;: <code>&lt;h1&gt;Mon titre&lt;/h1&gt;</code>. Les balises peuvent se placer les unes dans les autres, comme des boîtes.</p>
+  </div></div>
+  <div class="idea"><b class="n">3</b><div>
+    <h3>Le contenu d'abord, le style ensuite</h3>
+    <p>Le <strong>HTML</strong> dit <em>quoi</em> afficher. Le <strong>CSS</strong> dit <em>comment</em>&nbsp;: les couleurs, les tailles, la mise en page. On commence toujours par le contenu.</p>
+  </div></div>
+
+  <h3 style="margin-top:22px">Bloc-notes ou éditeur de code&nbsp;?</h3>
+  <p class="lead">Aujourd'hui, on commence dans le Bloc-notes pour bien voir que le HTML, ce n'est que du texte. Les développeurs utilisent plutôt un <strong>éditeur de code</strong> (un IDE), comme Visual Studio Code&nbsp;: c'est le même texte, mais avec des couleurs qui aident à voir les balises et à repérer les erreurs.</p>
+  <div class="editors">
+    <div class="ed plain"><div class="bar">Bloc-notes</div><pre>&lt;!-- Mon titre --&gt;
+&lt;h1&gt;Bonjour!&lt;/h1&gt;
+&lt;p class="intro"&gt;Ma page&lt;/p&gt;</pre></div>
+    <div class="ed ide"><div class="bar">Visual Studio Code</div><pre><span class="t4">&lt;!-- Mon titre --&gt;</span>
+<span class="t1">&lt;h1&gt;</span>Bonjour!<span class="t1">&lt;/h1&gt;</span>
+<span class="t1">&lt;p</span> <span class="t2">class</span>=<span class="t3">"intro"</span><span class="t1">&gt;</span>Ma page<span class="t1">&lt;/p&gt;</span></pre></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="phase1" style="background:var(--tip)"><div class="wrap">
+  <p class="phase">Phase 1</p>
+  <h2>Le contenu en HTML</h2>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Crée ton dossier</h3>
+    <p>Sur le Bureau, crée un dossier appelé <code>ma-page-web</code>. Ta page vivra ici, sur ton ordinateur seulement.</p>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Écris ta première page</h3>
+    <p>Ouvre le <strong>Bloc-notes</strong> et colle ce code.</p>
+    <div class="codebox"><div class="codehead">index.html<button class="copy" data-t="k_p1">Copier</button></div><pre><code id="k_p1">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Ma page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bonjour, je m'appelle Léa!&lt;/h1&gt;
+  &lt;p&gt;Bienvenue sur ma toute première page Web.&lt;/p&gt;
+
+  &lt;h2&gt;Mes trois choses préférées&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Le soccer&lt;/li&gt;
+    &lt;li&gt;Le dessin&lt;/li&gt;
+    &lt;li&gt;La musique&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p&gt;Page créée avec &lt;strong&gt;du HTML&lt;/strong&gt; à l'ESMO.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Enregistre-la comme une page Web</h3>
+    <p><strong>Fichier → Enregistrer sous</strong>, dans ton dossier <code>ma-page-web</code>&nbsp;:</p>
+    <ul>
+      <li>Nom du fichier&nbsp;: <code>index.html</code></li>
+      <li>Type&nbsp;: <strong>Tous les fichiers</strong> (sinon il devient <code>index.html.txt</code>)</li>
+      <li>Encodage&nbsp;: <strong>UTF-8</strong> (pour que les accents s'affichent bien)</li>
+    </ul>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Ouvre-la dans ton navigateur</h3>
+    <p>Double-clique sur <code>index.html</code>. Elle s'ouvre dans Chrome&nbsp;! Regarde l'adresse&nbsp;: elle commence par <code>file://</code>, parce que ta page est sur ton ordinateur, pas sur Internet.</p>
+  </div></div>
+
+  <div class="step"><div class="num">5</div><div>
+    <h3>Rends-la à toi</h3>
+    <p>Retourne dans le Bloc-notes et change le texte&nbsp;: ton prénom, ta phrase de bienvenue, tes trois choses préférées. Enregistre (<kbd>Ctrl</kbd> + <kbd>S</kbd>), puis rafraîchis la page dans Chrome (<kbd>F5</kbd>). C'est la routine du codeur&nbsp;: <strong>modifier, enregistrer, rafraîchir</strong>.</p>
+    <table>
+      <thead><tr><th>Balise</th><th>Ce qu'elle fait</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;head&gt;</code></td><td>Les informations sur la page (invisibles), comme le titre de l'onglet</td></tr>
+        <tr><td><code>&lt;body&gt;</code></td><td>Tout ce qu'on voit dans la page</td></tr>
+        <tr><td><code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code></td><td>Un grand titre, un sous-titre</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>Un paragraphe</td></tr>
+        <tr><td><code>&lt;ul&gt;</code> et <code>&lt;li&gt;</code></td><td>Une liste à puces et chaque élément de la liste</td></tr>
+        <tr><td><code>&lt;strong&gt;</code></td><td>Du texte important, en gras</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><strong>Essaie&nbsp;:</strong> ajoute un 4<sup>e</sup> élément à ta liste avec <code>&lt;li&gt;…&lt;/li&gt;</code>. Et si tu oublies le <code>/</code> dans une balise fermante, que se passe-t-il&nbsp;?</div>
+  </div></div>
+</div></section>
+
+<section class="band" id="phase2"><div class="wrap">
+  <p class="phase p2">Phase 2</p>
+  <h2>Les commentaires&nbsp;: des notes pour les humains</h2>
+  <p class="lead">Un <strong>commentaire</strong> est une note dans le code que le navigateur ignore. Il commence par <code>&lt;!--</code> et finit par <code>--&gt;</code>. Les codeurs s'en servent pour expliquer leur code… et pour cacher une ligne sans l'effacer.</p>
+  <div class="codebox"><div class="codehead">exemple<button class="copy" data-t="k_comm">Copier</button></div><pre><code id="k_comm"><span class="c">&lt;!-- Ceci est un commentaire : le navigateur l'ignore. --&gt;</span>
+
+<span class="c">&lt;!-- Mon titre principal --&gt;</span>
+&lt;h1&gt;Bonjour, je m'appelle Léa!&lt;/h1&gt;
+
+<span class="c">&lt;!-- &lt;p&gt;Cette phrase est cachée : elle est dans un commentaire.&lt;/p&gt; --&gt;</span></code></pre></div>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Ajoute tes propres commentaires</h3>
+    <p>Dans ton <code>index.html</code>, ajoute un commentaire au-dessus de ton titre et un autre au-dessus de ta liste. Enregistre et rafraîchis&nbsp;: rien ne change dans la page. C'est normal&nbsp;!</p>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Cache une ligne</h3>
+    <p>Mets <code>&lt;!--</code> au début et <code>--&gt;</code> à la fin d'une de tes lignes <code>&lt;p&gt;</code>. Elle disparaît de la page, mais elle est toujours dans ton code. Enlève le commentaire pour la faire revenir.</p>
+    <div class="tip"><strong>Pourquoi c'est important&nbsp;:</strong> le gabarit de la phase 4 est plein de commentaires verts qui t'expliquent chaque partie. Lis-les&nbsp;!</div>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="phase3" style="background:var(--tip)"><div class="wrap">
+  <p class="phase p3">Phase 3</p>
+  <h2>Les couleurs en CSS</h2>
+  <p class="lead">Le CSS s'écrit dans une balise <code>&lt;style&gt;</code>, placée dans le <code>&lt;head&gt;</code>. Chaque règle dit&nbsp;: <strong>quoi</strong> changer <code>{ quelle propriété&nbsp;: quelle valeur; }</code>.</p>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Ajoute du style</h3>
+    <p>Colle ce code dans ton <code>&lt;head&gt;</code>, juste sous la ligne <code>&lt;title&gt;</code>. Enregistre et rafraîchis.</p>
+    <div class="codebox"><div class="codehead">index.html — dans le &lt;head&gt;<button class="copy" data-t="k_css">Copier</button></div><pre><code id="k_css">  &lt;style&gt;
+    <span class="c">/* Le corps de la page : fond, texte et police */</span>
+    body {
+      background-color: #FFF1C7;
+      color: #1A1A1A;
+      font-family: Arial, sans-serif;
+    }
+    <span class="c">/* La couleur des titres */</span>
+    h1, h2 {
+      color: #12A39A;
+    }
+  &lt;/style&gt;</code></pre></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>body</code>, <code>h1, h2</code>&nbsp;: les <strong>sélecteurs</strong>, c'est-à-dire ce qu'on veut styliser.</li>
+      <li><code>background-color</code>&nbsp;: la couleur du fond. <code>color</code>&nbsp;: la couleur du texte.</li>
+      <li><code>#FFF1C7</code>&nbsp;: un code de couleur. <code>#</code> suivi de 6 caractères.</li>
+      <li>En CSS, les commentaires s'écrivent <code>/* comme ceci */</code>.</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Choisis tes couleurs</h3>
+    <p>Choisis tes trois couleurs ici. Le code se met à jour tout seul&nbsp;: copie-le et remplace toute ta balise <code>&lt;style&gt;</code>.</p>
+    <div class="builder">
+      <div class="pick">
+        <label for="cBg">Fond</label><input type="color" id="cBg" value="#fff1c7">
+        <label for="cTx">Texte</label><input type="color" id="cTx" value="#1a1a1a">
+        <label for="cH">Titres</label><input type="color" id="cH" value="#12a39a">
+      </div>
+      <div class="preview" id="prev"><h1>Bonjour, je m'appelle Léa!</h1><p>Bienvenue sur ma page Web.</p><h2>Mes trois choses préférées</h2><p>Le soccer, le dessin, la musique</p></div>
+    </div>
+    <div class="codebox"><div class="codehead">index.html — dans le &lt;head&gt;<button class="copy" data-t="cssLive">Copier</button></div><pre><code id="cssLive"></code></pre></div>
+    <div class="tip"><strong>Contraste&nbsp;:</strong> si tu as du mal à lire l'aperçu, tes visiteurs aussi. Choisis un fond et un texte bien différents.</div>
+  </div></div>
+</div></section>
+
+<section class="band" id="phase4"><div class="wrap">
+  <p class="phase p4">Phase 4</p>
+  <h2>Un gabarit «&nbsp;responsive&nbsp;» tout prêt</h2>
+  <p class="lead">Une page <strong>responsive</strong> s'adapte à l'écran&nbsp;: trois colonnes sur un ordinateur, une seule colonne sur un téléphone. Écrire tout ce CSS prend du temps, alors les codeurs utilisent souvent des gabarits déjà prêts, comme <strong>W3.CSS</strong> ou Bootstrap. On ajoute une ligne qui va chercher leur CSS, puis on utilise leurs <strong>classes</strong>&nbsp;: <code>class="w3-teal"</code>, <code>class="w3-third"</code>…</p>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Remplace tout ton code</h3>
+    <p>Sélectionne tout dans ton <code>index.html</code> (<kbd>Ctrl</kbd> + <kbd>A</kbd>), puis colle ce gabarit à la place. Enregistre et rafraîchis. Il faut Internet pour que W3.CSS se charge.</p>
+    <div class="codebox"><div class="codehead">index.html<button class="copy" data-t="k_tpl">Copier</button></div><pre><code id="k_tpl">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  <span class="c">&lt;!-- Rend la page lisible sur un téléphone --&gt;</span>
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Ma page&lt;/title&gt;
+  <span class="c">&lt;!-- On emprunte le CSS tout prêt de W3.CSS (il faut Internet) --&gt;</span>
+  &lt;link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  <span class="c">&lt;!-- ===== EN-TÊTE ===== --&gt;</span>
+  <span class="c">&lt;!-- w3-teal = la couleur. Essaie w3-indigo, w3-deep-purple ou w3-amber! --&gt;</span>
+  &lt;header class="w3-container w3-teal w3-center w3-padding-64"&gt;
+    &lt;h1 class="w3-xxxlarge"&gt;Bonjour, je m'appelle Léa!&lt;/h1&gt;
+    &lt;p class="w3-large"&gt;Bienvenue sur ma page Web&lt;/p&gt;
+  &lt;/header&gt;
+
+  <span class="c">&lt;!-- ===== SECTION 1 : À PROPOS DE MOI ===== --&gt;</span>
+  &lt;div class="w3-container w3-padding-32"&gt;
+    &lt;h2&gt;À propos de moi&lt;/h2&gt;
+    &lt;p&gt;Écris ici quelques phrases sur toi : ce que tu aimes, ce qui te fait rire, ce que tu veux apprendre.&lt;/p&gt;
+  &lt;/div&gt;
+
+  <span class="c">&lt;!-- ===== SECTION 2 : MES PASSIONS (3 colonnes) ===== --&gt;</span>
+  <span class="c">&lt;!-- w3-third = un tiers de la largeur sur un ordinateur, --&gt;</span>
+  <span class="c">&lt;!-- et toute la largeur sur un téléphone : c'est ça, « responsive »! --&gt;</span>
+  &lt;div class="w3-row-padding w3-padding-32 w3-light-grey"&gt;
+    &lt;h2 class="w3-center"&gt;Mes passions&lt;/h2&gt;
+
+    <span class="c">&lt;!-- Carte 1 --&gt;</span>
+    &lt;div class="w3-third"&gt;
+      &lt;div class="w3-card w3-white w3-padding w3-margin-bottom"&gt;
+        &lt;h3&gt;Passion 1&lt;/h3&gt;
+        &lt;p&gt;Pourquoi j'aime ça.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    <span class="c">&lt;!-- Carte 2 --&gt;</span>
+    &lt;div class="w3-third"&gt;
+      &lt;div class="w3-card w3-white w3-padding w3-margin-bottom"&gt;
+        &lt;h3&gt;Passion 2&lt;/h3&gt;
+        &lt;p&gt;Pourquoi j'aime ça.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    <span class="c">&lt;!-- Carte 3 --&gt;</span>
+    &lt;div class="w3-third"&gt;
+      &lt;div class="w3-card w3-white w3-padding w3-margin-bottom"&gt;
+        &lt;h3&gt;Passion 3&lt;/h3&gt;
+        &lt;p&gt;Pourquoi j'aime ça.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  <span class="c">&lt;!-- ===== SECTION 3 : MES VIDÉOS PRÉFÉRÉES ===== --&gt;</span>
+  &lt;div class="w3-row-padding w3-padding-32"&gt;
+    &lt;h2 class="w3-center"&gt;Mes vidéos préférées&lt;/h2&gt;
+
+    &lt;div class="w3-third"&gt;
+      <span class="c">&lt;!-- VIDÉO 1 : colle ton iframe ici (phase 5) --&gt;</span>
+      &lt;p&gt;Vidéo 1 : pourquoi je l'aime.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="w3-third"&gt;
+      <span class="c">&lt;!-- VIDÉO 2 : colle ton iframe ici (phase 5) --&gt;</span>
+      &lt;p&gt;Vidéo 2 : pourquoi je l'aime.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="w3-third"&gt;
+      <span class="c">&lt;!-- VIDÉO 3 : colle ton iframe ici (phase 5) --&gt;</span>
+      &lt;p&gt;Vidéo 3 : pourquoi je l'aime.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  <span class="c">&lt;!-- ===== PIED DE PAGE ===== --&gt;</span>
+  &lt;footer class="w3-container w3-teal w3-center w3-padding"&gt;
+    &lt;p&gt;Créé par Léa · Codage à l'ESMO&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li>Les <strong>commentaires</strong> <code>&lt;!-- ===== … ===== --&gt;</code> séparent les parties&nbsp;: en-tête, 3 sections, pied de page.</li>
+      <li>La ligne <code>&lt;link … w3.css&gt;</code> va chercher tout le CSS de W3.CSS sur Internet.</li>
+      <li><code>w3-third</code>&nbsp;: un tiers de la largeur. Rapetisse ta fenêtre Chrome et regarde les cartes se placer une sous l'autre&nbsp;!</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Change le texte et les couleurs</h3>
+    <p>Remplace «&nbsp;Léa&nbsp;» par ton prénom, puis écris tes vraies passions dans les 3 cartes. Pour changer une couleur, remplace une classe comme <code>w3-teal</code> par une autre. Clique sur une couleur pour copier sa classe&nbsp;:</p>
+    <div class="chips" id="w3chips"></div>
+    <div class="out" id="w3out" aria-live="polite"></div>
+  </div></div>
+</div></section>
+
+<section class="band makeband" id="phase5"><div class="wrap">
+  <p class="phase p5">Phase 5</p>
+  <h2>Tes vidéos préférées avec des iframes</h2>
+  <p class="lead">Un <code>&lt;iframe&gt;</code>, c'est une <strong>fenêtre</strong> dans ta page qui montre une autre page Web, comme une vidéo YouTube. YouTube te donne le code tout prêt&nbsp;: tu n'as qu'à le copier et l'ajuster.</p>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Va chercher le code de ta vidéo</h3>
+    <p>Sur YouTube, ouvre ta vidéo préférée. Clique sur <strong>Partager</strong>, puis sur <strong>Intégrer</strong>. Clique sur <strong>Copier</strong>. Tu obtiens un code qui ressemble à ceci&nbsp;:</p>
+    <div class="codebox"><div class="codehead">Code de YouTube<button class="copy" data-t="k_yt_before">Copier</button></div><pre class="wrapit"><code id="k_yt_before">&lt;iframe <span class="q">width="560" height="315"</span> src="https://www.youtube.com/embed/CODE_DE_TA_VIDEO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;</code></pre></div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Colle-le à la place du commentaire</h3>
+    <p>Dans la section «&nbsp;Mes vidéos préférées&nbsp;» de ton gabarit, trouve <code>&lt;!-- VIDÉO 1 : colle ton iframe ici (phase 5) --&gt;</code> et colle ton code juste en dessous.</p>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Rends-la responsive</h3>
+    <p>YouTube donne une largeur fixe de 560 pixels&nbsp;: c'est trop large pour une colonne. Change seulement les deux nombres surlignés&nbsp;:</p>
+    <div class="codebox"><div class="codehead">Après<button class="copy" data-t="k_yt_after">Copier</button></div><pre class="wrapit"><code id="k_yt_after">&lt;iframe <span class="q">width="100%" height="200"</span> src="https://www.youtube.com/embed/CODE_DE_TA_VIDEO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;</code></pre></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>width="100%"</code>&nbsp;: la vidéo prend toute la largeur de sa colonne, peu importe l'écran.</li>
+      <li><code>height="200"</code>&nbsp;: la hauteur en pixels. Essaie 180 ou 250.</li>
+      <li><code>src</code>&nbsp;: l'adresse de la vidéo. C'est la seule partie qui change d'une vidéo à l'autre.</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Ajoute tes 3 vidéos</h3>
+    <p>Recommence pour la vidéo 2 et la vidéo 3, puis écris sous chacune pourquoi tu l'aimes. Enregistre, rafraîchis… et admire ta page&nbsp;!</p>
+    <div class="tip warn"><strong>Tu vois «&nbsp;Erreur 153&nbsp;» à la place de la vidéo&nbsp;?</strong> YouTube veut savoir sur quel site sa vidéo est affichée, et une page ouverte depuis ton ordinateur (<code>file://</code>) ne le dit pas toujours. Essaie de remplacer <code>www.youtube.com/embed</code> par <code>www.youtube-nocookie.com/embed</code> dans le <code>src</code>. Si ça ne marche toujours pas, ton code est quand même bon&nbsp;: la vidéo jouera dès que ta page sera sur un vrai site Web.</div>
+  </div></div>
+</div></section>
+
+<section class="band" id="bonus"><div class="wrap">
+  <h2>Défis bonus</h2>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+    <div class="card"><h3>1. Ajoute une image</h3><p>Mets une image dans ton dossier <code>ma-page-web</code>, puis ajoute&nbsp;:</p><div class="codebox"><div class="codehead">index.html<button class="copy" data-t="k_b_img">Copier</button></div><pre><code id="k_b_img"><span class="c">&lt;!-- Une image : mets le fichier dans ton dossier ma-page-web --&gt;</span>
+&lt;img src="moi.jpg" alt="Une photo de mon dessin" class="w3-image w3-round-large"&gt;</code></pre></div></div>
+    <div class="card"><h3>2. Ajoute un bouton</h3><p>Un lien qui ressemble à un bouton, grâce aux classes W3.CSS&nbsp;:</p><div class="codebox"><div class="codehead">index.html<button class="copy" data-t="k_b_btn">Copier</button></div><pre><code id="k_b_btn"><span class="c">&lt;!-- Un bouton qui ouvre un autre site --&gt;</span>
+&lt;a href="https://www.w3schools.com" class="w3-button w3-round-xxlarge w3-amber"&gt;Apprendre plus&lt;/a&gt;</code></pre></div></div>
+    <div class="card"><h3>3. Change la police</h3><p>Choisis une police sur Google Fonts. Par exemple, Fredoka&nbsp;:</p><div class="codebox"><div class="codehead">index.html<button class="copy" data-t="k_b_font">Copier</button></div><pre><code id="k_b_font">  <span class="c">&lt;!-- Dans le &lt;head&gt;, sous la ligne de W3.CSS --&gt;</span>
+  &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka"&gt;
+  &lt;style&gt;
+    body, h1, h2, h3 { font-family: "Fredoka", sans-serif; }
+  &lt;/style&gt;</code></pre></div></div>
+    <div class="card"><h3>4. Passe à un vrai éditeur</h3><p>Ouvre ton dossier dans <strong>Visual Studio Code</strong> (Fichier → Ouvrir le dossier). Tes balises sont en couleur, et l'éditeur ferme les balises pour toi. Ton code n'a pas changé&nbsp;: seulement la façon de le voir.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="depannage" style="background:var(--tip)"><div class="wrap">
+  <h2>Ça ne marche pas&nbsp;?</h2>
+  <dl class="fix">
+    <dt>Ma page affiche le code au lieu de la page</dt>
+    <dd>Ton fichier s'appelle sûrement <code>index.html.txt</code>. Réenregistre-le avec le type «&nbsp;Tous les fichiers&nbsp;».</dd>
+    <dt>Les accents s'affichent bizarrement (é devient Ã©)</dt>
+    <dd>Réenregistre avec l'encodage <strong>UTF-8</strong>, et vérifie que <code>&lt;meta charset="UTF-8"&gt;</code> est dans ton <code>&lt;head&gt;</code>.</dd>
+    <dt>Je ne vois pas mes changements</dt>
+    <dd>As-tu enregistré (<kbd>Ctrl</kbd> + <kbd>S</kbd>) <strong>et</strong> rafraîchi (<kbd>F5</kbd>)&nbsp;?</dd>
+    <dt>Le gabarit W3.CSS n'a pas de couleurs</dt>
+    <dd>Vérifie ta connexion Internet et la ligne <code>&lt;link rel="stylesheet" …w3.css"&gt;</code>&nbsp;: une seule lettre de travers et le CSS ne se charge pas.</dd>
+    <dt>Ma mise en page est toute mélangée</dt>
+    <dd>Il manque probablement une balise fermante, comme <code>&lt;/div&gt;</code>. Les commentaires du gabarit t'aident à voir où chaque partie commence et finit.</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer>Codage autoguidé · ESMO · Mme Bernatchez</footer>
+
+<script>
+{
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const bg = document.getElementById("cBg"), tx = document.getElementById("cTx"), hh = document.getElementById("cH");
+  const prev = document.getElementById("prev"), live = document.getElementById("cssLive");
+  const upd = () => {
+    const B = bg.value.toUpperCase(), T = tx.value.toUpperCase(), H = hh.value.toUpperCase();
+    prev.style.background = B; prev.style.color = T;
+    prev.querySelectorAll("h1,h2").forEach(h => h.style.color = H);
+    const css = "  <style>\n    /* Le corps de la page : fond, texte et police */\n    body {\n      background-color: " + B + ";\n      color: " + T + ";\n      font-family: Arial, sans-serif;\n    }\n    /* La couleur des titres */\n    h1, h2 {\n      color: " + H + ";\n    }\n  </style>";
+    live.innerHTML = esc(css).replace(/(\/\*[^*]*\*\/)/g, '<span class="c">$1</span>');
+  };
+  [bg, tx, hh].forEach(i => i.addEventListener("input", upd)); upd();
+
+  const w3 = [["w3-teal", "#009688"], ["w3-indigo", "#3f51b5"], ["w3-deep-purple", "#673ab7"], ["w3-purple", "#9c27b0"], ["w3-blue", "#2196F3"], ["w3-green", "#4CAF50"], ["w3-amber", "#ffc107"], ["w3-deep-orange", "#ff5722"], ["w3-red", "#f44336"], ["w3-black", "#000000"]];
+  const chips = document.getElementById("w3chips"), out = document.getElementById("w3out");
+  chips.innerHTML = w3.map(c => '<button type="button" data-c="' + c[0] + '"><i style="background:' + c[1] + '"></i>' + c[0] + '</button>').join("");
+  chips.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.c); out.textContent = b.dataset.c + " copié! Colle-le à la place de w3-teal."; }
+    catch (err) { out.textContent = "Écris " + b.dataset.c + " à la place de w3-teal."; }
+  });
+
+  document.querySelectorAll(".copy").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.t);
+      try { await navigator.clipboard.writeText(el.innerText); btn.textContent = "Copié!"; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Ctrl+C"; }
+      setTimeout(() => btn.textContent = "Copier", 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>
