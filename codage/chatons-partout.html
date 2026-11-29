@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatons partout · Codage · Mme Bernatchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful workshop handout in the Fête du code invitation style
+   IDEA: a browser window where photos turn into cats — the extension working
+   PICTURE: drawn browser mock-up in the hero, plus a live mini-page students can transform
+   COLOUR and TYPE: tabby orange field, deep ink, cream paper; Baloo 2 titles, Inter body, mono code
+   LAYOUT: hero, mini-lesson with demo, numbered steps, create-your-own band, fixes, challenges */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--tabby:#12A39A;--tabbyDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;--card:light-dark(#ffffff,#1d2023);
+--line:light-dark(#e6e6e6,#30343a);--code:light-dark(#1a1a1a,#0b0c0d);--codeInk:#f3f3f3;--tip:light-dark(#FFF1C7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:800;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero h1 .t{color:var(--tabby)}.hero h1 .x{color:var(--orange)}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.hero p{font-size:17px;max-width:46ch}
+.badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:#FFC93C}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.lang button{font:600 15px Nunito,sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tabbyDeep);outline-offset:2px}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.meta span{border:2px solid var(--tabby);border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif;transform:rotate(-2deg)}.meta span:nth-child(n+3){border-color:var(--purple);transform:rotate(1.5deg)}.meta span:nth-child(n+5){border-color:var(--orange);transform:rotate(2deg)}.meta span:nth-child(n+7){border-color:var(--yellow);transform:rotate(-1deg)}
+.phase{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;background:var(--tabby);color:#fff;font:700 15px Fredoka,sans-serif}.phase.p2{background:var(--orange)}.phase.p3{background:var(--yellow);color:#1a1a1a}
+.picker{display:grid;grid-template-columns:auto auto auto;gap:10px 12px;align-items:center;justify-content:start;margin:12px 0}
+.picker label{display:flex;align-items:center;gap:10px;font-weight:700}
+.picker input[type=color]{width:56px;height:44px;border:2px solid var(--line);border-radius:10px;padding:2px;background:var(--card);cursor:pointer}
+.swatch{grid-column:1/-1;border-radius:12px;padding:18px;font:700 22px Fredoka,sans-serif;border:2px solid var(--line)}
+@media(max-width:600px){.picker{grid-template-columns:auto auto}.picker .copy{grid-column:1/-1}}
+.en .fr,html:not(.en) .en{display:none}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--tip)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+.lead{font-size:17px;max-width:68ch}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.idea b.n{width:40px;height:40px;border-radius:12px;border:2px dashed var(--tabby);color:var(--tabbyDeep);display:grid;place-items:center;font:800 20px Fredoka,sans-serif}
+.idea p{margin:6px 0}
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin:18px 0 6px;align-items:start}
+.browser{border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:#fff;color:#1a1a1a}
+.bar{background:#1a1a1a;color:#bbb;font:13px "JetBrains Mono",monospace;padding:8px 12px}
+.page{padding:14px}.page h4{margin:0 0 8px;font:800 20px Fredoka,sans-serif}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pics img{width:100%;aspect-ratio:5/4;border-radius:8px;display:block;transition:transform .4s}
+.pics img.new{transform:scale(1.06)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.run{font:600 15px Nunito,sans-serif;border:0;border-radius:10px;background:var(--tabby);color:#fff;padding:12px 18px;min-height:44px;cursor:pointer}
+.run.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.out{font:14px "JetBrains Mono",monospace;color:var(--soft);margin-top:8px;min-height:1.6em}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--tabby);color:#fff;display:grid;place-items:center;font:800 26px Fredoka,sans-serif}
+.step:nth-of-type(3n+2) .num{background:var(--purple)}.step:nth-of-type(3n) .num{background:var(--orange)}
+.make .num,.make:nth-of-type(n) .num{background:var(--yellow);color:#1a1a1a}
+.step p{margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);color:var(--codeInk)}
+.codehead{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 16px;font:600 14px "JetBrains Mono",monospace;background:#000;color:var(--yellow)}
+.copy{font:600 14px Nunito,sans-serif;border:0;border-radius:8px;background:var(--tabby);color:#fff;padding:10px 16px;min-height:40px;cursor:pointer}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:#a89a88}
+.read{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:12px 0}
+.read h4{margin:0 0 4px;font:800 17px Fredoka,sans-serif}
+.read ul{margin:0;padding-left:18px}.read li{margin:4px 0}
+.tip{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.tip strong{color:var(--tabbyDeep)}
+#phase1 .tip{background:var(--card)}
+.q{background:var(--card);border:2px dashed var(--purple);border-radius:12px;padding:12px 16px;margin:12px 0}
+.q summary{cursor:pointer;font-weight:600;min-height:28px}
+kbd{font:600 13px Nunito,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:var(--card)}
+.makeband{background:var(--purple);color:#fff}
+.makeband .step{border-color:rgba(255,255,255,.25)}
+.makeband code{background:rgba(255,255,255,.18);color:#fff}.makeband pre code{background:none}
+.makeband .tip{background:rgba(255,255,255,.14)}.makeband .tip strong{color:var(--yellow)}
+.makeband .read{border-color:var(--yellow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.fix dt{font-weight:600;margin-top:14px}.fix dd{margin:4px 0 0;color:var(--soft)}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:600px){.hero .wrap,.demo{grid-template-columns:1fr}.fig{min-height:240px}.step{grid-template-columns:1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){.flip{animation:none!important}.pics img{transition:none}}
+@keyframes swap{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+@keyframes swapIn{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.flip.a{animation:swap 6s infinite}.flip.b{animation:swapIn 6s infinite}
+</style>
+</head>
+<body>
+
+<div class="back"><a href="./">&larr; <span class="fr">Codage</span><span class="en">Coding</span></a><a href="../index.html">Mme Bernatchez</a></div>
+<header class="band hero">
+  <span class="cf" aria-hidden="true" style="top:24px;left:44%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:70px;left:52%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span>
+  <span class="cf" aria-hidden="true" style="bottom:30px;left:47%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span>
+  <span class="cf" aria-hidden="true" style="bottom:22px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span>
+  <span class="cf" aria-hidden="true" style="bottom:18px;right:12%;width:9px;height:9px;background:#FFC93C;border-radius:50%"></span>
+  <div class="wrap">
+    <div>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button id="bFr" aria-pressed="true">Français</button>
+        <button id="bEn" aria-pressed="false">English</button>
+      </div>
+      <p class="badge">Codage autoguidé · ESMO</p>
+      <h1><span class="fr"><span class="t">Chatons</span> partout&nbsp;: crée ton extension Chrome<span class="x">!</span></span><span class="en"><span class="t">Cats</span> everywhere: build your own Chrome extension<span class="x">!</span></span></h1>
+      <p class="fr">Tu vas écrire une vraie extension Chrome qui remplace toutes les images d'un site par des chats… puis par les images que <em>tu</em> choisis.</p>
+      <p class="en">You'll write a real Chrome extension that swaps every image on a website for cats… then for images <em>you</em> choose.</p>
+      <div class="meta"><span class="fr">Mini-leçon · 10 min</span><span class="en">Mini-lesson · 10 min</span><span class="fr">Couleurs · 10 min</span><span class="en">Colours · 10 min</span><span class="fr">Chats · 15 min</span><span class="en">Cats · 15 min</span><span class="fr">Ta version · 20 min +</span><span class="en">Yours · 20 min +</span></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 480 340" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <g id="mtn"><rect width="120" height="96" rx="8" fill="#bfeee9"/><path d="M0 96 L38 44 L62 70 L84 36 L120 96Z" fill="#12A39A"/><path d="M84 36 L96 54 L74 54Z" fill="#fff"/><circle cx="96" cy="22" r="10" fill="#FFC93C"/></g>
+          <g id="cat"><rect width="120" height="96" rx="8" fill="#FFF1C7"/><path d="M32 40 L38 14 L54 32Z M88 40 L82 14 L66 32Z" fill="#FF7A3D"/><ellipse cx="60" cy="56" rx="34" ry="30" fill="#FF7A3D"/><path d="M40 40 q6 -6 12 0 M68 40 q6 -6 12 0" stroke="#c9521d" stroke-width="3" fill="none"/><circle cx="48" cy="54" r="5" fill="#1d1710"/><circle cx="72" cy="54" r="5" fill="#1d1710"/><circle cx="49.5" cy="52.5" r="1.6" fill="#fff"/><circle cx="73.5" cy="52.5" r="1.6" fill="#fff"/><path d="M56 64 L64 64 L60 69Z" fill="#7a2f12"/><path d="M60 69 q-6 6 -12 2 M60 69 q6 6 12 2" stroke="#7a2f12" stroke-width="2" fill="none"/><path d="M26 62 L8 58 M26 68 L8 70 M94 62 L112 58 M94 68 L112 70" stroke="#7a2f12" stroke-width="1.6"/></g>
+        </defs>
+        <g><rect x="8" y="10" width="10" height="5" rx="2" fill="#7B5CFA" transform="rotate(20 8 10)"/><rect x="450" y="6" width="10" height="5" rx="2" fill="#FFC93C" transform="rotate(-30 450 6)"/><rect x="470" y="300" width="10" height="5" rx="2" fill="#12A39A" transform="rotate(40 470 300)"/><rect x="4" y="250" width="10" height="5" rx="2" fill="#FF7A3D" transform="rotate(-15 4 250)"/><rect x="240" y="4" width="10" height="5" rx="2" fill="#7B5CFA" transform="rotate(35 240 4)"/><rect x="380" y="330" width="10" height="5" rx="2" fill="#FFC93C" transform="rotate(10 380 330)"/></g>
+        <rect x="14" y="18" width="452" height="306" rx="18" fill="#7B5CFA" opacity=".25" transform="translate(6 8)"/>
+        <rect x="14" y="18" width="452" height="306" rx="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+        <rect x="14" y="18" width="452" height="44" rx="18" fill="#1a1a1a"/><rect x="14" y="44" width="452" height="18" fill="#1a1a1a"/>
+        <circle cx="40" cy="40" r="6" fill="#FF7A3D"/><circle cx="60" cy="40" r="6" fill="#FFC93C"/><circle cx="80" cy="40" r="6" fill="#12A39A"/>
+        <rect x="104" y="30" width="300" height="20" rx="10" fill="#3a3a3a"/>
+        <rect x="420" y="28" width="28" height="24" rx="6" fill="#12A39A"/><path d="M428 46 L430 36 L434 41Z M440 46 L438 36 L434 41Z" fill="#1d1710"/>
+        <rect x="40" y="82" width="220" height="14" rx="7" fill="#1a1a1a"/>
+        <rect x="40" y="104" width="300" height="9" rx="4.5" fill="#e3e3e3"/>
+        <g transform="translate(40 132)"><use href="#mtn" class="flip a"/><use href="#cat" class="flip b"/></g>
+        <g transform="translate(180 132)"><use href="#mtn" class="flip a" style="animation-delay:.6s"/><use href="#cat" class="flip b" style="animation-delay:.6s"/></g>
+        <g transform="translate(320 132)"><use href="#mtn" class="flip a" style="animation-delay:1.2s"/><use href="#cat" class="flip b" style="animation-delay:1.2s"/></g>
+        <rect x="40" y="246" width="400" height="9" rx="4.5" fill="#e3e3e3"/><rect x="40" y="264" width="340" height="9" rx="4.5" fill="#e3e3e3"/><rect x="40" y="282" width="260" height="9" rx="4.5" fill="#e3e3e3"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#lecon"><span class="fr">Mini-leçon</span><span class="en">Mini-lesson</span></a>
+  <a href="#phase1"><span class="fr">Phase 1 · Couleurs</span><span class="en">Phase 1 · Colours</span></a>
+  <a href="#phase2"><span class="fr">Phase 2 · Chats</span><span class="en">Phase 2 · Cats</span></a>
+  <a href="#creer"><span class="fr">Phase 3 · Ta version</span><span class="en">Phase 3 · Yours</span></a>
+  <a href="#depannage"><span class="fr">Dépannage</span><span class="en">Troubleshooting</span></a>
+  <a href="#defis"><span class="fr">Défis bonus</span><span class="en">Bonus challenges</span></a>
+</nav>
+
+<main>
+<section class="band" id="lecon"><div class="wrap">
+  <h2><span class="fr">Mini-leçon&nbsp;: avant de coder</span><span class="en">Mini-lesson: before you code</span></h2>
+  <p class="lead fr">Avant de copier le moindre code, comprends les trois idées qui font marcher ton extension.</p>
+  <p class="lead en">Before you copy any code, understand the three ideas that make your extension work.</p>
+
+  <div class="idea"><b class="n">1</b><div>
+    <h3><span class="fr">Une page Web, c'est du HTML</span><span class="en">A web page is HTML</span></h3>
+    <p class="fr">Chaque image d'une page est une balise <code>&lt;img&gt;</code>. Son attribut <code>src</code> (pour <em>source</em>) est l'adresse du fichier image&nbsp;: <code>&lt;img src="montagne.jpg"&gt;</code>. Change le <code>src</code>, et l'image change. Les couleurs, elles, viennent du <strong>CSS</strong>&nbsp;: <code>background-color</code> pour le fond, <code>color</code> pour le texte.</p>
+    <p class="en">Every image on a page is an <code>&lt;img&gt;</code> tag. Its <code>src</code> attribute (for <em>source</em>) is the address of the image file: <code>&lt;img src="montagne.jpg"&gt;</code>. Change the <code>src</code> and the image changes. Colours come from <strong>CSS</strong>: <code>background-color</code> for the background, <code>color</code> for the text.</p>
+  </div></div>
+
+  <div class="idea"><b class="n">2</b><div>
+    <h3><span class="fr">Le JavaScript peut lire et modifier la page</span><span class="en">JavaScript can read and change the page</span></h3>
+    <p class="fr"><code>document.querySelectorAll("img")</code> trouve <strong>toutes</strong> les images de la page. Ensuite, <code>.forEach(...)</code> répète une action pour chacune, une à la fois. Pour chaque image, on écrit une nouvelle adresse dans <code>img.src</code>. Le JavaScript peut aussi ajouter du CSS à la page pour changer ses couleurs.</p>
+    <p class="en"><code>document.querySelectorAll("img")</code> finds <strong>every</strong> image on the page. Then <code>.forEach(...)</code> repeats an action for each one, one at a time. For each image, we write a new address into <code>img.src</code>. JavaScript can also add CSS to the page to change its colours.</p>
+  </div></div>
+
+  <div class="idea"><b class="n">3</b><div>
+    <h3><span class="fr">Une extension, c'est un dossier que Chrome lit</span><span class="en">An extension is a folder Chrome reads</span></h3>
+    <p class="fr">Le dossier contient un <strong>manifeste</strong> (<code>manifest.json</code>), la carte d'identité de l'extension, et un <strong>script</strong> (<code>content.js</code>). Le manifeste dit à Chrome&nbsp;: «&nbsp;Sur chaque page, exécute ce script.&nbsp;» C'est tout&nbsp;!</p>
+    <p class="en">The folder holds a <strong>manifest</strong> (<code>manifest.json</code>), the extension's ID card, and a <strong>script</strong> (<code>content.js</code>). The manifest tells Chrome: "On every page, run this script." That's it!</p>
+  </div></div>
+
+  <h3 style="margin-top:22px"><span class="fr">Essaie-le ici, sans rien installer</span><span class="en">Try it here, nothing to install</span></h3>
+  <div class="q"><details><summary><span class="fr">Prédis&nbsp;: que va-t-il arriver aux 3 images quand tu cliques sur «&nbsp;Changer les images&nbsp;»&nbsp;?</span><span class="en">Predict: what will happen to the 3 images when you click "Change the images"?</span></summary>
+    <p class="fr">Le code trouve les 3 balises <code>&lt;img&gt;</code> et remplace le <code>src</code> de chacune par l'adresse d'un chat. Le texte de la page, lui, ne change pas&nbsp;!</p>
+    <p class="en">The code finds the 3 <code>&lt;img&gt;</code> tags and replaces each <code>src</code> with a cat's address. The page's text doesn't change!</p></details></div>
+  <div class="demo">
+    <div>
+      <div class="browser">
+        <div class="bar">monsite.html</div>
+        <div class="page" id="demoPage">
+          <h4><span class="fr">Mes vacances</span><span class="en">My holidays</span></h4>
+          <div class="pics" id="pics"></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="run" id="colBtn"><span class="fr">1. Changer la couleur</span><span class="en">1. Change the colour</span></button>
+        <button class="run" id="runBtn" style="background:var(--orange)"><span class="fr">2. Changer les images</span><span class="en">2. Change the images</span></button>
+        <button class="run ghost" id="resetBtn"><span class="fr">Recommencer</span><span class="en">Reset</span></button>
+      </div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+    <div class="codebox" style="margin:0"><div class="codehead">demo.js</div><pre><code><span class="c">// 1. Couleur</span>
+document.body.style.backgroundColor = "#FFC93C";
+
+<span class="c">// 2. Images</span>
+document.querySelectorAll("img")
+  .forEach(img =&gt; {
+    img.src = "chat.jpg";
+  });</code></pre></div>
+  </div>
+</div></section>
+
+<section class="band" id="phase1" style="background:var(--tip)"><div class="wrap">
+  <p class="phase">Phase 1</p>
+  <h2><span class="fr">Ta couleur partout</span><span class="en">Your colour everywhere</span></h2>
+  <p class="lead fr">La version la plus simple&nbsp;: une extension qui peint tous les sites Web de la couleur que tu choisis.</p>
+  <p class="lead en">The simplest version: an extension that paints every website in the colour you choose.</p>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3><span class="fr">Crée un dossier</span><span class="en">Make a folder</span></h3>
+    <p class="fr">Sur le Bureau, crée un dossier appelé <code>mon-extension</code>. Tous les fichiers de l'extension vont dedans, pour les 3 phases.</p>
+    <p class="en">On the Desktop, create a folder called <code>mon-extension</code>. Every file for the extension goes inside it, for all 3 phases.</p>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3><span class="fr">Crée le manifeste</span><span class="en">Create the manifest</span></h3>
+    <p class="fr">Dans ton éditeur (VS Code, Bloc-notes…), colle ce code et enregistre-le dans ton dossier sous le nom exact <code>manifest.json</code>.</p>
+    <p class="en">In your editor (VS Code, Notepad…), paste this code and save it in your folder with the exact name <code>manifest.json</code>.</p>
+    <div class="codebox"><div class="codehead">manifest.json<button class="copy" data-t="m">Copier</button></div><pre><code id="m">{
+  "manifest_version": 3,
+  "name": "Mon extension",
+  "version": "1.0",
+  "description": "Change les couleurs de tous les sites.",
+  "content_scripts": [
+    {
+      "matches": ["&lt;all_urls&gt;"],
+      "js": ["content.js"]
+    }
+  ]
+}</code></pre></div>
+    <div class="read"><h4><span class="fr">Lis ton code</span><span class="en">Read your code</span></h4><ul>
+      <li class="fr"><code>"name"</code> et <code>"description"</code>&nbsp;: ce qui s'affiche dans Chrome. Tu peux les changer.</li><li class="en"><code>"name"</code> and <code>"description"</code>: what Chrome displays. You can change them.</li>
+      <li class="fr"><code>"content_scripts"</code>&nbsp;: les scripts à ajouter dans les pages Web.</li><li class="en"><code>"content_scripts"</code>: the scripts to add into web pages.</li>
+      <li class="fr"><code>"matches": ["&lt;all_urls&gt;"]</code>&nbsp;: sur <strong>quelles</strong> pages → toutes.</li><li class="en"><code>"matches": ["&lt;all_urls&gt;"]</code>: on <strong>which</strong> pages → all of them.</li>
+      <li class="fr"><code>"js": ["content.js"]</code>&nbsp;: <strong>quel</strong> fichier exécuter.</li><li class="en"><code>"js": ["content.js"]</code>: <strong>which</strong> file to run.</li>
+    </ul></div>
+    <div class="tip"><strong class="fr">Attention&nbsp;:</strong><strong class="en">Watch out:</strong> <span class="fr">avec le Bloc-notes, choisis «&nbsp;Tous les fichiers&nbsp;» pour que le nom ne devienne pas <code>manifest.json.txt</code>.</span><span class="en">in Notepad, choose "All files" so the name doesn't become <code>manifest.json.txt</code>.</span></div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3><span class="fr">Choisis tes couleurs</span><span class="en">Pick your colours</span></h3>
+    <p class="fr">Choisis une couleur de fond et une couleur de texte. Chaque couleur a un code qui commence par <code>#</code>, suivi de 6 caractères. Copie les deux codes.</p>
+    <p class="en">Pick a background colour and a text colour. Each colour has a code that starts with <code>#</code>, followed by 6 characters. Copy both codes.</p>
+    <div class="picker">
+      <label><span class="fr">Fond</span><span class="en">Background</span><input type="color" id="pBg" value="#12a39a"></label><code id="pBgHex">#12a39a</code><button class="copy" data-t="pBgHex">Copier</button>
+      <label><span class="fr">Texte</span><span class="en">Text</span><input type="color" id="pTx" value="#ffffff"></label><code id="pTxHex">#ffffff</code><button class="copy" data-t="pTxHex">Copier</button>
+      <div class="swatch" id="pSw"><span class="fr">Voici ton site&nbsp;!</span><span class="en">Here's your site!</span></div>
+    </div>
+    <div class="tip"><strong class="fr">Contraste&nbsp;:</strong><strong class="en">Contrast:</strong> <span class="fr">si tu ne peux pas lire le texte dans l'aperçu, choisis des couleurs plus différentes.</span><span class="en">if you can't read the text in the preview, pick colours that are more different.</span></div>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3><span class="fr">Crée le script</span><span class="en">Create the script</span></h3>
+    <p class="fr">Nouveau fichier, enregistré sous <code>content.js</code> dans le même dossier. Colle ce code, puis remplace les deux codes de couleur par <strong>les tiens</strong>. Garde bien les guillemets.</p>
+    <p class="en">New file, saved as <code>content.js</code> in the same folder. Paste this code, then replace the two colour codes with <strong>yours</strong>. Keep the quotes.</p>
+    <div class="codebox"><div class="codehead">content.js<button class="copy" data-t="jc">Copier</button></div><pre><code id="jc"><span class="c">// PHASE 1 — Mes couleurs</span>
+const maCouleurFond = "#12A39A";
+const maCouleurTexte = "#FFFFFF";
+
+const style = document.createElement("style");
+style.textContent =
+  "* { background-color: " + maCouleurFond + " !important;" +
+  "    color: " + maCouleurTexte + " !important; }";
+document.head.appendChild(style);</code></pre></div>
+    <div class="read"><h4><span class="fr">Lis ton code</span><span class="en">Read your code</span></h4><ul>
+      <li class="fr"><code>const</code> crée une <em>variable</em>&nbsp;: une boîte avec un nom qui garde une valeur, ici ta couleur.</li><li class="en"><code>const</code> creates a <em>variable</em>: a named box that holds a value, here your colour.</li>
+      <li class="fr"><code>createElement("style")</code> fabrique une balise <code>&lt;style&gt;</code>, comme celles du CSS que tu connais déjà.</li><li class="en"><code>createElement("style")</code> builds a <code>&lt;style&gt;</code> tag, like the CSS you already know.</li>
+      <li class="fr">Le sélecteur <code>*</code> veut dire «&nbsp;tous les éléments de la page&nbsp;». <code>!important</code> fait gagner ta règle contre celles du site.</li><li class="en">The <code>*</code> selector means "every element on the page". <code>!important</code> makes your rule beat the site's own rules.</li>
+      <li class="fr"><code>appendChild</code> ajoute ta balise dans la page. Le navigateur applique tes couleurs tout de suite.</li><li class="en"><code>appendChild</code> adds your tag to the page. The browser applies your colours right away.</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step"><div class="num">5</div><div>
+    <h3><span class="fr">Charge ton extension dans Chrome</span><span class="en">Load your extension in Chrome</span></h3>
+    <p class="fr">Tape <code>chrome://extensions</code> dans la barre d'adresse. En haut à droite, active <strong>Mode développeur</strong>. Clique sur <strong>Charger l'extension non empaquetée</strong> et choisis ton dossier <code>mon-extension</code> (le dossier, pas un fichier).</p>
+    <p class="en">Type <code>chrome://extensions</code> in the address bar. Top right, turn on <strong>Developer mode</strong>. Click <strong>Load unpacked</strong> and pick your <code>mon-extension</code> folder (the folder, not a file).</p>
+  </div></div>
+
+  <div class="step"><div class="num">6</div><div>
+    <h3><span class="fr">Teste, puis change de couleur</span><span class="en">Test, then change colours</span></h3>
+    <p class="fr">Ouvre <code>fr.wikipedia.org</code> ou le site que tu as créé en classe, puis rafraîchis (<kbd>F5</kbd>). Tout est à tes couleurs&nbsp;! Essaie d'autres couleurs&nbsp;: modifie <code>content.js</code>, enregistre, clique sur la flèche circulaire (recharger) de ton extension, puis rafraîchis le site.</p>
+    <p class="en">Open <code>fr.wikipedia.org</code> or the site you built in class, then refresh (<kbd>F5</kbd>). Everything is in your colours! Try other colours: edit <code>content.js</code>, save, click your extension's circular arrow (reload), then refresh the site.</p>
+    <div class="tip"><strong class="fr">Ton propre site sur l'ordinateur&nbsp;?</strong><strong class="en">Your own site saved on the computer?</strong> <span class="fr">Si l'adresse commence par <code>file://</code>, clique sur <strong>Détails</strong> sous ton extension et active <strong>Autoriser l'accès aux URL de fichier</strong>.</span><span class="en">If the address starts with <code>file://</code>, click <strong>Details</strong> under your extension and turn on <strong>Allow access to file URLs</strong>.</span></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="phase2"><div class="wrap">
+  <p class="phase p2">Phase 2</p>
+  <h2><span class="fr">Des chats partout</span><span class="en">Cats everywhere</span></h2>
+  <p class="lead fr">Même dossier, même extension. Tu vas ajouter du code qui remplace toutes les images par des chats. Les photos viennent d'un site gratuit, cataas.com&nbsp;: il te faut Internet.</p>
+  <p class="lead en">Same folder, same extension. You'll add code that swaps every image for a cat. The photos come from a free site, cataas.com: you need internet.</p>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3><span class="fr">Ajoute le code des chats</span><span class="en">Add the cat code</span></h3>
+    <p class="fr">Ouvre ton <code>content.js</code>. <strong>Sous</strong> ton code de couleurs, colle ce code. Tu reconnais l'idée de la démo&nbsp;?</p>
+    <p class="en">Open your <code>content.js</code>. <strong>Below</strong> your colour code, paste this code. Recognize the idea from the demo?</p>
+    <div class="codebox"><div class="codehead">content.js<button class="copy" data-t="j">Copier</button></div><pre><code id="j"><span class="c">// PHASE 2 — Des chats partout</span>
+
+<span class="c">// A. Donne l'adresse d'une nouvelle image</span>
+function nouvelleImage(largeur, hauteur) {
+  return "https://cataas.com/cat?width=" + largeur +
+         "&amp;height=" + hauteur + "&amp;r=" + Math.random();
+}
+
+<span class="c">// B. Transforme UNE image</span>
+function transformer(img) {
+  if (img.dataset.fait) return;
+  const largeur = img.width || 300;
+  const hauteur = img.height || 200;
+  img.dataset.original = img.src;
+  img.srcset = "";
+  img.src = nouvelleImage(largeur, hauteur);
+  img.style.objectFit = "cover";
+  img.dataset.fait = "oui";
+}
+
+<span class="c">// C. Transforme TOUTES les images de la page</span>
+document.querySelectorAll("picture source").forEach(s =&gt; s.remove());
+document.querySelectorAll("img").forEach(transformer);
+
+<span class="c">// D. Surveille les images qui arrivent plus tard</span>
+const surveillant = new MutationObserver(() =&gt; {
+  document.querySelectorAll("img:not([data-fait])").forEach(transformer);
+});
+surveillant.observe(document.body, { childList: true, subtree: true });</code></pre></div>
+    <div class="read"><h4><span class="fr">Lis ton code</span><span class="en">Read your code</span></h4><ul>
+      <li class="fr"><strong>A</strong> — une <em>fonction</em> qui fabrique l'adresse d'un chat de la bonne taille. <code>Math.random()</code> donne un chat différent chaque fois.</li><li class="en"><strong>A</strong> — a <em>function</em> that builds the address of a cat at the right size. <code>Math.random()</code> gives a different cat each time.</li>
+      <li class="fr"><strong>B</strong> — mesure l'image, garde l'ancienne adresse dans <code>dataset.original</code>, puis écrit la nouvelle dans <code>img.src</code>. <code>dataset.fait</code> évite de transformer deux fois la même image.</li><li class="en"><strong>B</strong> — measures the image, keeps the old address in <code>dataset.original</code>, then writes the new one into <code>img.src</code>. <code>dataset.fait</code> stops the same image being changed twice.</li>
+      <li class="fr"><strong>C</strong> — exactement comme la démo&nbsp;: trouve toutes les images et les transforme une par une.</li><li class="en"><strong>C</strong> — just like the demo: find every image and change them one by one.</li>
+      <li class="fr"><strong>D</strong> — certains sites ajoutent des images quand tu défiles. Le «&nbsp;surveillant&nbsp;» les attrape aussi.</li><li class="en"><strong>D</strong> — some sites add images as you scroll. The "watcher" catches those too.</li>
+    </ul></div>
+    <div class="tip"><strong class="fr">Tu veux seulement les chats&nbsp;?</strong><strong class="en">Just want the cats?</strong> <span class="fr">Mets <code>//</code> au début de la ligne <code>document.head.appendChild(style);</code>. Le code devient un commentaire et Chrome l'ignore.</span><span class="en">Put <code>//</code> at the start of the <code>document.head.appendChild(style);</code> line. It becomes a comment and Chrome ignores it.</span></div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3><span class="fr">Recharge et teste</span><span class="en">Reload and test</span></h3>
+    <p class="fr">Enregistre, clique sur la flèche circulaire de ton extension dans <code>chrome://extensions</code>, puis rafraîchis ton site. Tes couleurs <strong>et</strong> des chats&nbsp;! Passe à la phase 3.</p>
+    <p class="en">Save, click your extension's circular arrow in <code>chrome://extensions</code>, then refresh your site. Your colours <strong>and</strong> cats! Move on to phase 3.</p>
+  </div></div>
+</div></section>
+
+<section class="band makeband" id="creer"><div class="wrap">
+  <p class="phase p3">Phase 3</p>
+  <h2><span class="fr">Crée ta version&nbsp;: tes propres images</span><span class="en">Make it yours: your own images</span></h2>
+  <p class="lead fr">Des éléphants partout&nbsp;? Des pandas, des tacos, ton équipe préférée, des planètes&nbsp;? À toi de choisir&nbsp;!</p>
+  <p class="lead en">Elephants everywhere? Pandas, tacos, your favourite team, planets? You choose!</p>
+
+  <div class="step make"><div class="num">1</div><div>
+    <h3><span class="fr">Choisis ton thème et trouve tes images</span><span class="en">Pick your theme and find your images</span></h3>
+    <p class="fr">Cherche 3 à 5 images sur le Web. Les sites d'images libres comme Pixabay, Unsplash ou Wikimedia Commons sont parfaits. Fais un clic droit → <strong>Enregistrer l'image sous…</strong></p>
+    <p class="en">Find 3 to 5 images on the web. Free image sites like Pixabay, Unsplash or Wikimedia Commons are perfect. Right-click → <strong>Save image as…</strong></p>
+  </div></div>
+
+  <div class="step make"><div class="num">2</div><div>
+    <h3><span class="fr">Range-les dans un dossier <code>images</code></span><span class="en">Put them in an <code>images</code> folder</span></h3>
+    <p class="fr">Dans <code>mon-extension</code>, crée un dossier <code>images</code>. Renomme tes fichiers simplement&nbsp;: <code>image1.jpg</code>, <code>image2.jpg</code>, <code>image3.jpg</code>…</p>
+    <p class="en">Inside <code>mon-extension</code>, create an <code>images</code> folder. Give your files simple names: <code>image1.jpg</code>, <code>image2.jpg</code>, <code>image3.jpg</code>…</p>
+    <div class="codebox"><div class="codehead"><span class="fr">ton dossier</span><span class="en">your folder</span></div><pre><code>mon-extension/
+├── manifest.json
+├── content.js
+└── images/
+    ├── image1.jpg
+    ├── image2.jpg
+    └── image3.jpg</code></pre></div>
+    <div class="tip"><strong class="fr">Pas d'espaces ni d'accents</strong><strong class="en">No spaces or accents</strong> <span class="fr">dans les noms de fichiers. Vérifie aussi si c'est <code>.jpg</code>, <code>.png</code> ou <code>.webp</code>&nbsp;: tu en auras besoin à l'étape 4.</span><span class="en">in the file names. Also check whether each one is <code>.jpg</code>, <code>.png</code> or <code>.webp</code>: you'll need that in step 4.</span></div>
+  </div></div>
+
+  <div class="step make"><div class="num">3</div><div>
+    <h3><span class="fr">Donne la permission dans le manifeste</span><span class="en">Give permission in the manifest</span></h3>
+    <p class="fr">Par sécurité, les pages Web n'ont pas le droit de voir les fichiers de ton extension. Il faut l'autoriser. Remplace tout ton <code>manifest.json</code> par ceci, et change le nom pour ton thème&nbsp;:</p>
+    <p class="en">For security, web pages aren't allowed to see your extension's files. You have to allow it. Replace your whole <code>manifest.json</code> with this, and change the name to match your theme:</p>
+    <div class="codebox"><div class="codehead">manifest.json<button class="copy" data-t="m2">Copier</button></div><pre><code id="m2">{
+  "manifest_version": 3,
+  "name": "Éléphants partout",
+  "version": "2.0",
+  "description": "Remplace toutes les images par mes images.",
+  "content_scripts": [
+    {
+      "matches": ["&lt;all_urls&gt;"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/*"],
+      "matches": ["&lt;all_urls&gt;"]
+    }
+  ]
+}</code></pre></div>
+    <div class="read"><h4><span class="fr">Ce qui est nouveau</span><span class="en">What's new</span></h4><ul>
+      <li class="fr"><code>"web_accessible_resources"</code>&nbsp;: «&nbsp;les pages Web peuvent utiliser tout ce qui est dans <code>images/</code>&nbsp;». L'étoile <code>*</code> veut dire «&nbsp;tous les fichiers&nbsp;».</li><li class="en"><code>"web_accessible_resources"</code>: "web pages may use everything in <code>images/</code>". The star <code>*</code> means "every file".</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step make"><div class="num">4</div><div>
+    <h3><span class="fr">Change une seule fonction</span><span class="en">Change just one function</span></h3>
+    <p class="fr">Le reste de ton code ne bouge pas&nbsp;! Dans <code>content.js</code>, remplace seulement la partie <strong>A</strong> (la fonction <code>nouvelleImage</code>) par ceci. Écris les noms de <strong>tes</strong> fichiers dans la liste.</p>
+    <p class="en">The rest of your code stays the same! In <code>content.js</code>, replace only part <strong>A</strong> (the <code>nouvelleImage</code> function) with this. Write <strong>your</strong> file names in the list.</p>
+    <div class="codebox"><div class="codehead">content.js — A<button class="copy" data-t="j2">Copier</button></div><pre><code id="j2"><span class="c">// A. Mes images à moi</span>
+const mesImages = ["image1.jpg", "image2.jpg", "image3.jpg"];
+
+function nouvelleImage() {
+  const i = Math.floor(Math.random() * mesImages.length);
+  return chrome.runtime.getURL("images/" + mesImages[i]);
+}</code></pre></div>
+    <div class="read"><h4><span class="fr">Lis ton code</span><span class="en">Read your code</span></h4><ul>
+      <li class="fr"><code>mesImages</code> est une <em>liste</em> (un tableau). Ajoute autant d'images que tu veux, entre guillemets, séparées par des virgules.</li><li class="en"><code>mesImages</code> is a <em>list</em> (an array). Add as many images as you like, in quotes, separated by commas.</li>
+      <li class="fr"><code>Math.floor(Math.random() * mesImages.length)</code> choisit un numéro au hasard&nbsp;: 0, 1 ou 2 pour une liste de 3.</li><li class="en"><code>Math.floor(Math.random() * mesImages.length)</code> picks a random number: 0, 1 or 2 for a list of 3.</li>
+      <li class="fr"><code>chrome.runtime.getURL(...)</code> donne l'adresse complète d'un fichier dans ton extension.</li><li class="en"><code>chrome.runtime.getURL(...)</code> gives the full address of a file inside your extension.</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step make"><div class="num">5</div><div>
+    <h3><span class="fr">Recharge et admire</span><span class="en">Reload and admire</span></h3>
+    <p class="fr">Dans <code>chrome://extensions</code>, clique sur la flèche circulaire (recharger) de ton extension, puis rafraîchis ton site. Tes images sont partout&nbsp;! Bonus&nbsp;: plus besoin d'Internet pour les images.</p>
+    <p class="en">In <code>chrome://extensions</code>, click your extension's circular arrow (reload), then refresh your site. Your images are everywhere! Bonus: the images no longer need internet.</p>
+  </div></div>
+</div></section>
+
+<section class="band" id="depannage" style="background:var(--tip)"><div class="wrap">
+  <h2><span class="fr">Ça ne marche pas&nbsp;?</span><span class="en">Not working?</span></h2>
+  <dl class="fix">
+    <dt class="fr">Un bouton rouge «&nbsp;Erreurs&nbsp;» apparaît sur la carte</dt><dt class="en">A red "Errors" button shows on the card</dt>
+    <dd class="fr">Clique dessus&nbsp;: il indique la ligne du problème. Dans le manifeste, c'est souvent une virgule ou un guillemet oublié.</dd><dd class="en">Click it: it shows the line with the problem. In the manifest it's usually a missing comma or quote.</dd>
+    <dt class="fr">«&nbsp;Manifest file is missing or unreadable&nbsp;»</dt><dt class="en">"Manifest file is missing or unreadable"</dt>
+    <dd class="fr">Le fichier ne s'appelle pas exactement <code>manifest.json</code>, ou tu as choisi le mauvais dossier.</dd><dd class="en">The file isn't named exactly <code>manifest.json</code>, or you picked the wrong folder.</dd>
+    <dt class="fr">La couleur ne change pas</dt><dt class="en">The colour doesn't change</dt>
+    <dd class="fr">Vérifie que ton code a le <code>#</code>, 6 caractères et des guillemets&nbsp;: <code>"#12A39A"</code>. Une seule erreur de frappe et le CSS est ignoré.</dd><dd class="en">Check your code has the <code>#</code>, 6 characters and quotes: <code>"#12A39A"</code>. One typo and the CSS is ignored.</dd>
+    <dt class="fr">Mes images sont brisées (icône d'image cassée)</dt><dt class="en">My images are broken (broken-image icon)</dt>
+    <dd class="fr">Le nom dans <code>mesImages</code> ne correspond pas exactement au fichier&nbsp;: majuscules, extension (<code>.jpg</code> ou <code>.png</code>), ou l'image n'est pas dans le dossier <code>images</code>.</dd><dd class="en">A name in <code>mesImages</code> doesn't exactly match the file: capitals, extension (<code>.jpg</code> or <code>.png</code>), or the image isn't in the <code>images</code> folder.</dd>
+    <dt class="fr">Rien ne change sur un site</dt><dt class="en">Nothing changes on a site</dt>
+    <dd class="fr">As-tu rechargé l'extension <strong>et</strong> rafraîchi la page&nbsp;? Certains sites (banques, réseaux sociaux) bloquent les images venant d'ailleurs&nbsp;: essaie Wikipédia ou ton propre site.</dd><dd class="en">Did you reload the extension <strong>and</strong> refresh the page? Some sites (banks, social media) block outside images: try Wikipedia or your own site.</dd>
+    <dt class="fr">Pas de bouton «&nbsp;Mode développeur&nbsp;»</dt><dt class="en">No "Developer mode" switch</dt>
+    <dd class="fr">Sur certains ordinateurs gérés par l'école, il est désactivé. Demande à ton enseignante de changer d'ordinateur.</dd><dd class="en">Some school-managed computers turn it off. Ask your teacher for another computer.</dd>
+  </dl>
+</div></section>
+
+<section class="band" id="defis"><div class="wrap">
+  <h2><span class="fr">Défis bonus</span><span class="en">Bonus challenges</span></h2>
+  <p class="fr">Tu as fini ta version&nbsp;? Ajoute ces bouts de code à la fin de <code>content.js</code>, puis recharge l'extension.</p>
+  <p class="en">Finished your version? Add these snippets to the end of <code>content.js</code>, then reload the extension.</p>
+  <div class="grid2">
+    <div class="card"><h3><span class="fr">1. Coucou, la vraie image</span><span class="en">1. Peek at the real image</span></h3>
+      <p class="fr">Quand la souris passe sur une image, l'originale revient.</p><p class="en">Hover over an image to bring back the original.</p>
+      <div class="codebox"><div class="codehead">content.js<button class="copy" data-t="d1">Copier</button></div><pre><code id="d1">document.addEventListener("mouseover", e =&gt; {
+  const img = e.target;
+  if (img.dataset &amp;&amp; img.dataset.original) {
+    const nouvelle = img.src;
+    img.src = img.dataset.original;
+    img.addEventListener("mouseout", () =&gt; {
+      img.src = nouvelle;
+    }, { once: true });
+  }
+});</code></pre></div></div>
+    <div class="card"><h3><span class="fr">2. Une image sur deux</span><span class="en">2. Only half the images</span></h3>
+      <p class="fr">Ajoute cette ligne tout en haut de la fonction <code>transformer</code>. Essaie 0.1 ou 0.9 au lieu de 0.5.</p><p class="en">Add this line at the very top of the <code>transformer</code> function. Try 0.1 or 0.9 instead of 0.5.</p>
+      <div class="codebox"><div class="codehead">content.js<button class="copy" data-t="d2">Copier</button></div><pre><code id="d2">if (Math.random() &lt; 0.5) return;</code></pre></div></div>
+    <div class="card"><h3><span class="fr">3. Images à l'envers</span><span class="en">3. Upside-down images</span></h3>
+      <p class="fr">Dans <code>transformer</code>, avant la dernière accolade&nbsp;:</p><p class="en">Inside <code>transformer</code>, before the last curly brace:</p>
+      <div class="codebox"><div class="codehead">content.js<button class="copy" data-t="d3">Copier</button></div><pre><code id="d3">img.style.transform = "rotate(180deg)";</code></pre></div></div>
+    <div class="card"><h3><span class="fr">4. Couleur surprise</span><span class="en">4. Surprise colour</span></h3>
+      <p class="fr">Une couleur au hasard à chaque page&nbsp;! Remplace ta ligne <code>maCouleurFond</code> par&nbsp;:</p><p class="en">A random colour on every page! Replace your <code>maCouleurFond</code> line with:</p>
+      <div class="codebox"><div class="codehead">content.js<button class="copy" data-t="d6">Copier</button></div><pre><code id="d6">const maCouleurFond = "hsl(" + Math.floor(Math.random() * 360) + ", 80%, 75%)";</code></pre></div></div>
+    <div class="card"><h3><span class="fr">5. Sur un seul site</span><span class="en">5. Only on one site</span></h3>
+      <p class="fr">Dans le manifeste, remplace <code>"&lt;all_urls&gt;"</code> (dans <code>content_scripts</code>) par l'adresse d'un seul site&nbsp;:</p><p class="en">In the manifest, replace <code>"&lt;all_urls&gt;"</code> (in <code>content_scripts</code>) with a single site's address:</p>
+      <div class="codebox"><div class="codehead">manifest.json<button class="copy" data-t="d4">Copier</button></div><pre><code id="d4">"matches": ["https://fr.wikipedia.org/*"]</code></pre></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer><span class="fr">Codage autoguidé · ESMO · Photos de chats&nbsp;: cataas.com</span><span class="en">Self-guided coding · ESMO · Cat photos: cataas.com</span></footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const bFr = document.getElementById("bFr"), bEn = document.getElementById("bEn");
+  const setLang = l => {
+    root.classList.toggle("en", l === "en");
+    root.lang = l;
+    bFr.setAttribute("aria-pressed", l === "fr");
+    bEn.setAttribute("aria-pressed", l === "en");
+    document.querySelectorAll(".copy").forEach(b => b.textContent = l === "en" ? "Copy" : "Copier");
+    try { localStorage.setItem("chatLang", l); } catch (e) {}
+  };
+  bFr.addEventListener("click", () => setLang("fr"));
+  bEn.addEventListener("click", () => setLang("en"));
+  let saved = "fr";
+  try { saved = localStorage.getItem("chatLang") || "fr"; } catch (e) {}
+  setLang(saved);
+
+  const svg = b => "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96">' + b + '</svg>');
+  const before = [
+    svg('<rect width="120" height="96" fill="#bfeee9"/><path d="M0 96 L38 44 L62 70 L84 36 L120 96Z" fill="#12A39A"/><circle cx="96" cy="22" r="10" fill="#FFC93C"/>'),
+    svg('<rect width="120" height="96" fill="#bfe6ff"/><rect y="62" width="120" height="34" fill="#f3d79b"/><path d="M0 62 q30 -10 60 0 t60 0 v8 H0Z" fill="#3a9bd5"/><circle cx="24" cy="22" r="11" fill="#FFC93C"/>'),
+    svg('<rect width="120" height="96" fill="#dff3d6"/><rect x="34" y="44" width="52" height="40" fill="#e8b48a"/><path d="M28 46 L60 18 L92 46Z" fill="#b5442c"/><rect x="54" y="62" width="12" height="22" fill="#6b3b1f"/>')
+  ];
+  const cat = c => svg('<rect width="120" height="96" fill="#FFF1C7"/><path d="M32 40 L38 14 L54 32Z M88 40 L82 14 L66 32Z" fill="' + c + '"/><ellipse cx="60" cy="56" rx="34" ry="30" fill="' + c + '"/><circle cx="48" cy="54" r="5" fill="#1d1710"/><circle cx="72" cy="54" r="5" fill="#1d1710"/><path d="M56 64 L64 64 L60 69Z" fill="#7a2f12"/><path d="M26 62 L8 58 M26 68 L8 70 M94 62 L112 58 M94 68 L112 70" stroke="#7a2f12" stroke-width="1.6"/>');
+  const cats = [cat("#FF7A3D"), cat("#8a8a8a"), cat("#3a2d20")];
+  const pics = document.getElementById("pics"), out = document.getElementById("out");
+  const reset = () => {
+    pics.innerHTML = before.map((s, i) => '<img alt="" src="' + s + '">').join("");
+    out.textContent = "";
+  };
+  reset();
+  document.getElementById("runBtn").addEventListener("click", () => {
+    const imgs = pics.querySelectorAll("img");
+    imgs.forEach((img, i) => {
+      setTimeout(() => { img.src = cats[i]; img.classList.add("new"); setTimeout(() => img.classList.remove("new"), 400); }, i * 350);
+    });
+    const en = root.classList.contains("en");
+    out.textContent = en ? "querySelectorAll found " + imgs.length + " images → 3 new src" : "querySelectorAll a trouvé " + imgs.length + " images → 3 nouveaux src";
+  });
+  document.getElementById("resetBtn").addEventListener("click", reset);
+  const pBg = document.getElementById("pBg"), pTx = document.getElementById("pTx"), pSw = document.getElementById("pSw");
+  const pick = () => {
+    document.getElementById("pBgHex").textContent = pBg.value.toUpperCase();
+    document.getElementById("pTxHex").textContent = pTx.value.toUpperCase();
+    pSw.style.background = pBg.value; pSw.style.color = pTx.value;
+  };
+  pBg.addEventListener("input", pick); pTx.addEventListener("input", pick); pick();
+  const demoPage = document.getElementById("demoPage");
+  document.getElementById("colBtn").addEventListener("click", () => {
+    demoPage.style.transition = "background .4s";
+    demoPage.style.background = "#FFC93C";
+    out.textContent = root.classList.contains("en") ? "backgroundColor → #FFC93C" : "backgroundColor → #FFC93C";
+  });
+  document.getElementById("resetBtn").addEventListener("click", () => { demoPage.style.background = ""; });
+
+  document.querySelectorAll(".copy").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.t);
+      const en = root.classList.contains("en");
+      try {
+        await navigator.clipboard.writeText(el.innerText);
+        btn.textContent = en ? "Copied!" : "Copié!";
+      } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(el);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = "Ctrl+C";
+      }
+      setTimeout(() => btn.textContent = en ? "Copy" : "Copier", 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>

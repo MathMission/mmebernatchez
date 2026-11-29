@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code-moji · Codage · Mme Bernatchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: self-guided handout in the Fête du code style, same family as Chatons partout
+   IDEA: the 600 × 600 canvas on a grid, where coordinates become a face
+   PICTURE: the finished emoji drawn live; press a key and it sticks its tongue out
+   COLOUR and TYPE: white, ink #1a1a1a, turquoise, purple, orange, yellow; Fredoka titles, Nunito body
+   LAYOUT: hero, lesson sections, numbered steps with code, challenges, checklist */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--teal:#12A39A;--tealDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;
+--card:light-dark(#ffffff,#1d2023);--line:light-dark(#e6e6e6,#30343a);--code:light-dark(#1a1a1a,#0b0c0d);--tip:light-dark(#FFF1C7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}
+.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:var(--yellow)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.hero h1 .t{color:var(--orange)}.hero h1 .x{color:var(--teal)}
+.hero p{font-size:17px;max-width:46ch}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{border:2px solid var(--teal);border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif;transform:rotate(-2deg)}
+.meta span:nth-child(2){border-color:var(--purple);transform:rotate(1.5deg)}.meta span:nth-child(3){border-color:var(--orange);transform:rotate(2deg)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stage canvas{width:min(100%,380px);aspect-ratio:1;border-radius:18px;background:#646464;box-shadow:8px 10px 0 rgba(123,92,250,.25);touch-action:manipulation;cursor:pointer}
+.hint{font:600 15px Nunito,sans-serif;color:var(--soft);text-align:center}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--tip)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+.lead{font-size:17px;max-width:68ch}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.qs div{border:2px dashed var(--purple);border-radius:14px;padding:14px 16px;font:600 18px Fredoka,sans-serif}
+.qs div:nth-child(2){border-color:var(--teal)}.qs div:nth-child(3){border-color:var(--orange)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.algo{list-style:none;padding:0;margin:10px 0;counter-reset:a}
+.algo li{counter-increment:a;display:flex;gap:10px;align-items:center;padding:6px 0}
+.algo li::before{content:counter(a);flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 15px Fredoka,sans-serif}
+.pill{display:inline-block;margin:3px 4px 3px 0;padding:3px 12px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.step:nth-of-type(3n+2) .num{background:var(--purple)}.step:nth-of-type(3n) .num{background:var(--orange)}
+.step p{margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);color:#f3f3f3}
+.codehead{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 16px;font:600 14px "JetBrains Mono",monospace;background:#000;color:var(--yellow);min-height:44px}
+.copy{font:700 14px Nunito,sans-serif;border:0;border-radius:8px;background:var(--teal);color:#fff;padding:10px 16px;min-height:40px;cursor:pointer}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:#9a9a9a}.q{color:var(--yellow);font-weight:700}
+.tip{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.tip strong{color:var(--tealDeep)}
+details.ans{background:var(--card);border:2px dashed var(--purple);border-radius:12px;padding:12px 16px;margin:12px 0}
+details.ans summary{cursor:pointer;font-weight:700;min-height:28px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px Fredoka,sans-serif}
+td:first-child{white-space:nowrap}
+.gridwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin:12px 0}
+.gridwrap canvas{width:100%;max-width:420px;aspect-ratio:1;border-radius:12px;border:2px solid var(--ink);background:#fff;display:block}
+.coord{font:700 18px "JetBrains Mono",monospace;margin-top:6px;min-height:1.6em}
+.rgb{display:grid;grid-template-columns:auto minmax(0,1fr) 3.5em;gap:10px 12px;align-items:center;max-width:520px;margin:12px 0}
+.rgb label{font-weight:800}
+.rgb input[type=range]{width:100%;height:32px;accent-color:var(--teal)}
+.rgb output{font:700 16px "JetBrains Mono",monospace;text-align:right}
+.swatch{height:84px;border-radius:12px;border:2px solid var(--line);margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font:700 13px "JetBrains Mono",monospace;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #0003}
+.faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0}
+.faces figure{margin:0;text-align:center}
+.faces canvas{width:100%;max-width:170px;aspect-ratio:1;border-radius:14px;background:#646464}
+.faces figcaption{font:600 17px Fredoka,sans-serif;margin-top:4px}
+.check{list-style:none;padding:0;margin:10px 0}
+.check li{padding:4px 0}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:17px;min-height:44px;padding-top:8px}
+.check input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin-top:2px}
+.quote{font:600 clamp(20px,3vw,26px)/1.25 Fredoka,sans-serif;max-width:30ch;margin:24px 0 0}
+.final{background:var(--purple);color:#fff}
+.final .tip{background:rgba(255,255,255,.14)}.final .tip strong{color:var(--yellow)}
+.final code{background:rgba(255,255,255,.18);color:#fff}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tealDeep);outline-offset:2px}
+@media(max-width:600px){.hero .wrap,.gridwrap{grid-template-columns:1fr}.step{grid-template-columns:1fr;gap:8px}td:first-child{white-space:normal}table{font-size:14px}}
+</style>
+</head>
+<body>
+
+<div class="back"><a href="./">&larr; Codage</a><a href="../index.html">Mme Bernatchez</a></div>
+
+<header class="band hero">
+  <span class="cf" aria-hidden="true" style="top:24px;left:44%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:70px;left:52%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span>
+  <span class="cf" aria-hidden="true" style="bottom:30px;left:47%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span>
+  <span class="cf" aria-hidden="true" style="bottom:22px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span>
+  <div class="wrap">
+    <div>
+      <p class="badge">Codage autoguidé · ESMO</p>
+      <h1><span class="t">Code-moji</span>&nbsp;: crée ton propre emoji avec du code<span class="x">!</span></h1>
+      <p>Tu ne vas pas seulement utiliser des emojis&nbsp;: tu vas en coder un. Avec des cercles, des demi-cercles, des couleurs et un «&nbsp;si&nbsp;», ton emoji va tirer la langue quand tu appuies sur une touche.</p>
+      <div class="meta"><span>JavaScript · p5.js</span><span>Environ 70 min</span><span>Aucune expérience requise</span></div>
+    </div>
+    <div class="stage">
+      <canvas id="hero" width="600" height="600" aria-label="Emoji jaune qui tire la langue quand on appuie sur une touche"></canvas>
+      <p class="hint">Appuie sur une touche (ou touche l'emoji)&nbsp;!</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#coder">C'est quoi, coder&nbsp;?</a>
+  <a href="#emojis">Les emojis</a>
+  <a href="#plan">Le plan cartésien</a>
+  <a href="#commandes">Les commandes</a>
+  <a href="#etapes">Étape par étape</a>
+  <a href="#defis">Défis</a>
+  <a href="#fin">Avant de partir</a>
+</nav>
+
+<main>
+<section class="band" id="coder"><div class="wrap">
+  <h2>C'est quoi, coder&nbsp;?</h2>
+  <p class="lead">Avant de commencer, prends une minute pour réfléchir. Si tu es avec quelqu'un, parlez-en ensemble.</p>
+  <div class="qs">
+    <div>Où vois-tu du code dans ta journée&nbsp;?</div>
+    <div>Qui écrit ce code, et pourquoi&nbsp;?</div>
+    <div>Un ordinateur peut-il deviner ce que tu veux dire&nbsp;?</div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Coder, c'est donner des instructions précises, dans le bon ordre</h3>
+      <p>Un ordinateur fait exactement ce qu'on lui dit, ni plus ni moins. Une suite d'étapes pour accomplir une tâche s'appelle un <strong>algorithme</strong>. Le code, c'est un algorithme écrit dans un langage que l'ordinateur comprend.</p>
+    </div>
+    <div class="card">
+      <h3>Algorithme&nbsp;: faire une rôtie</h3>
+      <ol class="algo">
+        <li>Prendre une tranche de pain</li>
+        <li>Mettre le pain dans le grille-pain</li>
+        <li>Baisser le levier</li>
+        <li>Attendre que la rôtie sorte</li>
+        <li>Mettre du beurre</li>
+      </ol>
+      <details class="ans"><summary>Et si on mettait du beurre en premier&nbsp;?</summary><p>Du beurre dans le grille-pain&nbsp;! Les mêmes étapes dans le mauvais ordre donnent un tout autre résultat. En code aussi, l'ordre des instructions compte.</p></details>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">Connais-tu des langages de programmation&nbsp;?</h3>
+  <div class="cols">
+    <div class="card"><h3 style="font-size:19px">Coder avec des blocs</h3><p>On glisse des blocs déjà prêts. Idéal pour découvrir le codage.</p><p><span class="pill">Scratch</span><span class="pill">Code.org</span><span class="pill">Lightbot</span><span class="pill">MakeCode</span></p></div>
+    <div class="card"><h3 style="font-size:19px">Coder avec un vrai langage</h3><p>On tape les instructions, comme les programmeurs et programmeuses.</p><p><span class="pill">Python</span><span class="pill">JavaScript</span><span class="pill">Java</span><span class="pill">C++</span></p></div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3 style="font-size:19px">Aujourd'hui&nbsp;: JavaScript</h3><p>C'est le langage qui rend le Web interactif&nbsp;: boutons, jeux, animations. Presque tous les sites l'utilisent, et il fonctionne directement dans ton navigateur. Attention&nbsp;: JavaScript et Java sont deux langages différents&nbsp;!</p></div>
+    <div class="card"><h3 style="font-size:19px">Avec p5.js</h3><p>Une <strong>bibliothèque</strong>, c'est une boîte à outils de commandes déjà écrites par d'autres. Avec p5.js, une seule ligne suffit pour dessiner un cercle&nbsp;: <code>ellipse(300, 300, 500, 500);</code> C'est gratuit, en ligne&nbsp;: <a href="https://editor.p5js.org" target="_blank" rel="noopener">editor.p5js.org</a></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="emojis" style="background:var(--tip)"><div class="wrap">
+  <h2>Le savais-tu&nbsp;? L'histoire des emojis</h2>
+  <p class="lead">Les premiers emojis populaires ont été créés au Japon en 1999 par Shigetaka Kurita, pour des téléphones cellulaires. Il y en avait 176, et chacun ne mesurait que 12 × 12 pixels&nbsp;! Aujourd'hui, il y en a des milliers, et le même emoji s'affiche sur tous les téléphones du monde.</p>
+  <p class="lead">Un emoji, c'est une petite image faite de formes et de couleurs placées à des coordonnées précises. C'est exactement ce que tu vas coder.</p>
+  <div class="cols">
+    <div class="card"><p><strong>Réfléchis&nbsp;:</strong> pourquoi les emojis sont-ils si populaires&nbsp;?</p></div>
+    <div class="card"><p><strong>Cherche&nbsp;:</strong> ton emoji préféré. Quelles formes simples le composent&nbsp;?</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Rappel&nbsp;: le plan cartésien</h2>
+  <p class="lead">Un point s'écrit <strong>(x, y)</strong>, toujours <strong>x en premier</strong>.</p>
+  <div class="cols">
+    <div class="card"><h3 style="font-size:19px">En math&nbsp;: y monte</h3><p>Pour placer P (4, 3)&nbsp;: pars de l'origine, avance de 4 vers la droite, puis <strong>monte</strong> de 3. Plus y est grand, plus le point est <strong>haut</strong>.</p></div>
+    <div class="card" style="border:2px solid var(--orange)"><h3 style="font-size:19px">Sur un écran&nbsp;: y descend&nbsp;!</h3><p>Pour placer (400, 300)&nbsp;: pars du coin <strong>en haut à gauche</strong> (0, 0), avance de 400 pixels vers la droite, puis <strong>descends</strong> de 300. Plus y est grand, plus le point est <strong>bas</strong>.</p></div>
+  </div>
+
+  <h3 style="margin-top:22px">Question éclair&nbsp;: trouve les coordonnées sur l'écran</h3>
+  <div class="gridwrap">
+    <div>
+      <canvas id="quiz" width="600" height="600" aria-label="Canevas de 600 par 600 avec les points A, B et C"></canvas>
+      <div class="coord" id="quizXY" aria-live="polite">Passe la souris sur la grille</div>
+    </div>
+    <div>
+      <p>Le canevas mesure 600 × 600 pixels. Quelles sont les coordonnées (x, y) des points A, B et C&nbsp;?</p>
+      <p><strong>Défi&nbsp;:</strong> quelles sont les coordonnées du centre du canevas&nbsp;?</p>
+      <details class="ans"><summary>Vérifie tes réponses</summary><p>A (100, 100) · B (500, 200) · C (200, 500)<br>Centre&nbsp;: (300, 300)</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="commandes" style="background:var(--tip)"><div class="wrap">
+  <h2>Comment p5.js lit ton code</h2>
+  <div class="codebox"><div class="codehead">sketch.js</div><pre><code>function setup() {
+  createCanvas(600, 600);
+}
+
+function draw() {
+  background(100, 100, 100);
+  <span class="c">// tes formes ici</span>
+}</code></pre></div>
+  <div class="cols">
+    <div class="card"><h3 style="font-size:19px"><code>setup()</code></h3><p>S'exécute <strong>une seule fois</strong>, au début. On y crée le canevas de 600 × 600.</p></div>
+    <div class="card"><h3 style="font-size:19px"><code>draw()</code></h3><p>Se répète environ <strong>60 fois par seconde</strong>, de haut en bas. Ce qui est plus bas dans le code est dessiné par-dessus.</p></div>
+    <div class="card"><h3 style="font-size:19px"><code>;</code> et <code>//</code></h3><p>Chaque instruction finit par un point-virgule. Après <code>//</code>, c'est un commentaire&nbsp;: l'ordinateur l'ignore.</p></div>
+  </div>
+  <h3 style="margin-top:20px">Les 5 commandes dont tu auras besoin</h3>
+  <table>
+    <thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead>
+    <tbody>
+      <tr><td><code>createCanvas(l, h)</code></td><td>Crée la zone de dessin&nbsp;: l de large, h de haut (en pixels)</td></tr>
+      <tr><td><code>background(r, v, b)</code></td><td>Colore tout le fond</td></tr>
+      <tr><td><code>fill(r, v, b)</code></td><td>Choisit la couleur des formes qui suivent</td></tr>
+      <tr><td><code>ellipse(x, y, l, h)</code></td><td>Dessine un cercle ou un ovale centré au point (x, y)</td></tr>
+      <tr><td><code>arc(x, y, l, h, début, fin)</code></td><td>Dessine une partie d'ellipse (de 0 à PI&nbsp;: la moitié du bas)</td></tr>
+    </tbody>
+  </table>
+  <p class="hint" style="text-align:left">l&nbsp;: largeur · h&nbsp;: hauteur · r, v, b&nbsp;: rouge, vert, bleu (de 0 à 255)</p>
+</div></section>
+
+<section class="band" id="etapes"><div class="wrap">
+  <h2>Code-moji, étape par étape</h2>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Ouvre l'éditeur et colle le code de départ</h3>
+    <p>Va sur <a href="https://editor.p5js.org" target="_blank" rel="noopener">editor.p5js.org</a>. Connecte-toi (<strong>Log in</strong>) pour pouvoir sauvegarder. Efface le code déjà présent, colle le code ci-dessous, puis clique sur <strong>► Play</strong>.</p>
+    <div class="codebox"><div class="codehead">sketch.js<button class="copy" data-t="start">Copier</button></div><pre><code id="start">function setup() {
+  createCanvas(600, 600);
+}
+
+function draw() {
+  background(100, 100, 100);
+
+  <span class="c">// Visage</span>
+  fill(255, 204, 0);
+  ellipse(300, 300, 500, 500);
+
+  <span class="c">// Bouche</span>
+  fill(0, 0, 0);
+  arc(<span class="q">100, 100</span>, 200, 100, 0, PI);
+
+  <span class="c">// Œil droit</span>
+  fill(255, 255, 255);
+  ellipse(<span class="q">500, 100</span>, 150, 150);
+
+  <span class="c">// Pupille de l'œil droit</span>
+  fill(0, 0, 0);
+  ellipse(<span class="q">100, 500</span>, 50, 50);
+}</code></pre></div>
+    <div class="tip"><strong>Renomme ton projet</strong> «&nbsp;Code-moji – ton prénom&nbsp;» (clique sur le nom en haut). Sauvegarde souvent&nbsp;: <strong>File → Save</strong> ou <kbd>Ctrl</kbd> + <kbd>S</kbd>.</div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Place la bouche, l'œil et la pupille aux bonnes coordonnées</h3>
+    <p>Oups&nbsp;! Tout est mal placé. Ton emoji doit ressembler à celui-ci. Lis la grille pour trouver le centre (x, y) de chaque forme, puis change <strong>seulement les deux premiers nombres</strong> (en jaune dans le code). Clique ► Play après chaque changement.</p>
+    <div class="gridwrap">
+      <div>
+        <canvas id="target" width="600" height="600" aria-label="Emoji cible sur une grille de 600 par 600"></canvas>
+        <div class="coord" id="targetXY" aria-live="polite">Passe la souris sur la grille</div>
+      </div>
+      <div>
+        <div class="tip"><strong>Astuce&nbsp;:</strong> la pupille est au centre de l'œil. Elles ont donc les mêmes coordonnées&nbsp;!</div>
+        <details class="ans"><summary>Je suis bloqué·e</summary><p>Bouche&nbsp;: <code>arc(300, 400, …)</code><br>Œil droit&nbsp;: <code>ellipse(400, 300, …)</code><br>Pupille&nbsp;: <code>ellipse(400, 300, …)</code></p></details>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Ajoute un deuxième œil</h3>
+    <p><strong>A. Copie et colle.</strong> Ajoute ce code à la fin de <code>draw()</code>, avant la dernière accolade <code>}</code>. Seul le x change&nbsp;: 400 devient 200.</p>
+    <div class="codebox"><div class="codehead">sketch.js<button class="copy" data-t="eye">Copier</button></div><pre><code id="eye">  <span class="c">// Œil gauche</span>
+  fill(255, 255, 255);
+  ellipse(200, 300, 150, 150);
+
+  <span class="c">// Pupille gauche</span>
+  fill(0, 0, 0);
+  ellipse(200, 300, 50, 50);</code></pre></div>
+    <p><strong>B. Fais un clin d'œil (optionnel).</strong> De PI à TWO_PI, l'arc dessine la moitié du <strong>haut</strong>. C'est encore noir&nbsp;: pas besoin de changer <code>fill()</code>.</p>
+    <div class="codebox"><div class="codehead">sketch.js<button class="copy" data-t="wink">Copier</button></div><pre><code id="wink">  <span class="c">// Clin d'œil gauche</span>
+  arc(200, 300, 100, 50, PI, TWO_PI);</code></pre></div>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Un «&nbsp;si&nbsp;» rend ton emoji interactif</h3>
+    <p>Écris ce code dans <code>draw()</code>, <strong>après la bouche</strong>, pour que la langue soit dessinée par-dessus.</p>
+    <div class="codebox"><div class="codehead">sketch.js<button class="copy" data-t="tongue">Copier</button></div><pre><code id="tongue">  <span class="c">// Langue : SI une touche est appuyée</span>
+  if (keyIsPressed == true) {
+    fill(255, 78, 83); <span class="c">// rouge</span>
+    arc(300, 400, 100, 150, 0, PI);
+  }</code></pre></div>
+    <p><code>if</code> veut dire «&nbsp;si&nbsp;». C'est une <strong>condition</strong>&nbsp;: l'ordinateur vérifie si elle est vraie. Si une touche est appuyée, il exécute le code entre <code>{ }</code>. Sinon, il l'ignore.</p>
+    <div class="tip"><strong>Teste&nbsp;:</strong> clique sur ton dessin, puis appuie sur une touche. <strong>Défi&nbsp;:</strong> remplace <code>keyIsPressed</code> par <code>mouseIsPressed</code>. Que se passe-t-il&nbsp;?</div>
+  </div></div>
+
+  <div class="step"><div class="num">5</div><div>
+    <h3>Choisis tes couleurs avec les valeurs RGB</h3>
+    <p>RGB = Red, Green, Blue (rouge, vert, bleu). Chaque valeur va de 0 (aucune lumière) à 255 (le maximum). L'écran mélange de la lumière&nbsp;: rouge + vert = jaune&nbsp;! Bouge les curseurs, puis copie la ligne dans <code>background()</code> ou <code>fill()</code>.</p>
+    <div class="rgb">
+      <label for="r" style="color:#e0393e">R</label><input type="range" id="r" min="0" max="255" value="126"><output id="ro">126</output>
+      <label for="g" style="color:#1f9d55">G</label><input type="range" id="g" min="0" max="255" value="157"><output id="go">157</output>
+      <label for="b" style="color:#3b6fe0">B</label><input type="range" id="b" min="0" max="255" value="255"><output id="bo">255</output>
+    </div>
+    <div class="swatch" id="sw"></div>
+    <div class="codebox"><div class="codehead">sketch.js<button class="copy" data-t="rgbCode">Copier</button></div><pre><code id="rgbCode">fill(126, 157, 255);</code></pre></div>
+    <p>Essaie ces couleurs&nbsp;:</p>
+    <div class="chips" id="chips"></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="defis" style="background:var(--tip)"><div class="wrap">
+  <h2>Défi&nbsp;: code une nouvelle expression</h2>
+  <p class="lead">Fais une copie de ton projet (<strong>File → Duplicate</strong>) et essaie de reproduire une de ces expressions. Tu as déjà tous les outils&nbsp;: <code>ellipse()</code>, <code>arc()</code>, <code>fill()</code> et <code>if</code>.</p>
+  <div class="faces">
+    <figure><canvas width="600" height="600" data-face="worried" aria-label="Emoji inquiet"></canvas><figcaption>Inquiet</figcaption></figure>
+    <figure><canvas width="600" height="600" data-face="neutral" aria-label="Emoji neutre"></canvas><figcaption>Neutre</figcaption></figure>
+    <figure><canvas width="600" height="600" data-face="roll" aria-label="Emoji qui lève les yeux au ciel"></canvas><figcaption>Yeux au ciel</figcaption></figure>
+    <figure><canvas width="600" height="600" data-face="blush" aria-label="Emoji rougissant"></canvas><figcaption>Rougissant</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="card"><p><strong>Indice&nbsp;:</strong> une bouche à l'envers, c'est un arc de <code>PI</code> à <code>TWO_PI</code>. Une bouche droite, c'est une ellipse très plate, comme <code>ellipse(300, 420, 160, 12)</code>.</p></div>
+    <div class="card"><p><strong>Bonus math&nbsp;:</strong> calcule l'aire de chaque cercle de ton emoji avec A&nbsp;=&nbsp;π&nbsp;×&nbsp;r². Attention&nbsp;: le 3<sup>e</sup> nombre d'<code>ellipse()</code> est le <strong>diamètre</strong>, pas le rayon&nbsp;!</p></div>
+  </div>
+  <p class="quote">La question n'est jamais «&nbsp;Est-ce que je peux&nbsp;?&nbsp;», mais «&nbsp;Comment je peux&nbsp;?&nbsp;»</p>
+</div></section>
+
+<section class="band final" id="fin"><div class="wrap">
+  <h2>Avant de partir</h2>
+  <p class="lead">Je peux…</p>
+  <ul class="check">
+    <li><label><input type="checkbox">placer des formes à l'aide de coordonnées (x, y)</label></li>
+    <li><label><input type="checkbox">expliquer pourquoi y augmente vers le bas sur un écran</label></li>
+    <li><label><input type="checkbox">utiliser une condition «&nbsp;si&nbsp;» pour rendre mon projet interactif</label></li>
+    <li><label><input type="checkbox">mélanger des couleurs avec des valeurs RGB</label></li>
+  </ul>
+  <div class="tip"><strong>Avant de fermer&nbsp;:</strong> sauvegarde (<strong>File → Save</strong>) et ajoute un commentaire <code>//</code> qui explique un de tes choix de design.</div>
+  <p>Tu as aimé&nbsp;? Essaie aussi <a href="chatons-partout.html" style="color:var(--yellow);font-weight:800">Chatons partout&nbsp;: crée ton extension Chrome</a>.</p>
+</div></section>
+</main>
+
+<footer>Codage autoguidé · ESMO · Mme Bernatchez</footer>
+
+<script>
+{
+  const TWO_PI = Math.PI * 2, PI = Math.PI;
+  const face = (ctx, o) => {
+    o = o || {};
+    const fill = c => ctx.fillStyle = c;
+    const ell = (x, y, w, h) => { ctx.beginPath(); ctx.ellipse(x, y, w / 2, h / 2, 0, 0, TWO_PI); ctx.fill(); ctx.stroke(); };
+    const arc = (x, y, w, h, a, b) => { ctx.beginPath(); ctx.ellipse(x, y, w / 2, h / 2, 0, a, b); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+    ctx.lineWidth = 2; ctx.strokeStyle = "#000";
+    if (!o.noBg) { fill("rgb(100,100,100)"); ctx.fillRect(0, 0, 600, 600); }
+    fill("rgb(255,204,0)"); ell(300, 300, 500, 500);
+    if (o.blush) { ctx.save(); ctx.strokeStyle = "transparent"; fill("rgba(255,110,140,.6)"); ell(150, 390, 90, 50); ell(450, 390, 90, 50); ctx.restore(); }
+    const py = o.roll ? 255 : 300;
+    fill("#fff"); ell(400, 300, 150, 150); ell(200, 300, 150, 150);
+    fill("#000"); ell(400, py, 50, 50); ell(200, py, 50, 50);
+    if (o.worried) { arc(300, 450, 200, 100, PI, TWO_PI); }
+    else if (o.neutral) { ell(300, 420, 160, 12); }
+    else { arc(300, 400, 200, 100, 0, PI); }
+    if (o.tongue) { fill("rgb(255,78,83)"); arc(300, 400, 100, 150, 0, PI); }
+  };
+  const grid = (ctx, step) => {
+    ctx.save();
+    ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 1;
+    for (let i = 0; i <= 600; i += step) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 600); ctx.moveTo(0, i); ctx.lineTo(600, i); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 2;
+    for (let i = 0; i <= 600; i += 100) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 600); ctx.moveTo(0, i); ctx.lineTo(600, i); ctx.stroke(); }
+    ctx.fillStyle = "#1a1a1a"; ctx.font = "bold 22px Nunito, sans-serif";
+    for (let i = 100; i < 600; i += 100) { ctx.fillText(i, i + 4, 24); ctx.fillText(i, 6, i - 6); }
+    ctx.fillText("0", 6, 24);
+    ctx.restore();
+  };
+  const track = (cv, out) => {
+    const show = e => {
+      const r = cv.getBoundingClientRect();
+      const p = e.touches ? e.touches[0] : e;
+      const x = Math.round((p.clientX - r.left) / r.width * 600), y = Math.round((p.clientY - r.top) / r.height * 600);
+      if (x >= 0 && x <= 600 && y >= 0 && y <= 600) out.textContent = "(" + x + ", " + y + ")";
+    };
+    cv.addEventListener("pointermove", show);
+    cv.addEventListener("pointerdown", show);
+  };
+
+  const hero = document.getElementById("hero").getContext("2d");
+  let tongue = false;
+  const drawHero = () => face(hero, { tongue });
+  drawHero();
+  const on = () => { if (!tongue) { tongue = true; drawHero(); } }, off = () => { if (tongue) { tongue = false; drawHero(); } };
+  document.addEventListener("keydown", e => { if (!/input|textarea/i.test(e.target.tagName)) on(); });
+  document.addEventListener("keyup", off);
+  const hc = document.getElementById("hero");
+  hc.addEventListener("pointerdown", on); hc.addEventListener("pointerup", off); hc.addEventListener("pointerleave", off);
+
+  const qc = document.getElementById("quiz"), q = qc.getContext("2d");
+  q.fillStyle = "#fff"; q.fillRect(0, 0, 600, 600); grid(q, 50);
+  [["A", 100, 100, "#12A39A"], ["B", 500, 200, "#7B5CFA"], ["C", 200, 500, "#FF7A3D"]].forEach(([n, x, y, c]) => {
+    q.fillStyle = c; q.beginPath(); q.arc(x, y, 14, 0, TWO_PI); q.fill();
+    q.fillStyle = "#1a1a1a"; q.font = "bold 34px Fredoka, sans-serif"; q.fillText(n, x + 18, y - 14);
+  });
+  track(qc, document.getElementById("quizXY"));
+
+  const tc = document.getElementById("target"), t = tc.getContext("2d");
+  face(t, {}); grid(t, 50);
+  track(tc, document.getElementById("targetXY"));
+
+  document.querySelectorAll("[data-face]").forEach(cv => {
+    const k = cv.dataset.face;
+    face(cv.getContext("2d"), { worried: k === "worried", neutral: k === "neutral", roll: k === "roll", blush: k === "blush" });
+  });
+
+  const r = document.getElementById("r"), g = document.getElementById("g"), b = document.getElementById("b");
+  const sw = document.getElementById("sw"), code = document.getElementById("rgbCode");
+  const upd = () => {
+    document.getElementById("ro").textContent = r.value;
+    document.getElementById("go").textContent = g.value;
+    document.getElementById("bo").textContent = b.value;
+    sw.style.background = "rgb(" + r.value + "," + g.value + "," + b.value + ")";
+    code.textContent = "fill(" + r.value + ", " + g.value + ", " + b.value + ");";
+  };
+  [r, g, b].forEach(i => i.addEventListener("input", upd)); upd();
+  const presets = [[255, 0, 0], [0, 0, 255], [255, 255, 0], [255, 165, 0], [126, 157, 255], [0, 0, 0]];
+  const chips = document.getElementById("chips");
+  chips.innerHTML = presets.map(p => '<button type="button" data-c="' + p.join(",") + '"><i style="background:rgb(' + p.join(",") + ')"></i>' + p.join(", ") + '</button>').join("");
+  chips.addEventListener("click", e => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    const [a, c, d] = btn.dataset.c.split(","); r.value = a; g.value = c; b.value = d; upd();
+  });
+
+  document.querySelectorAll(".copy").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.t);
+      try { await navigator.clipboard.writeText(el.innerText); btn.textContent = "Copié!"; }
+      catch (e) { const rg = document.createRange(); rg.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); btn.textContent = "Ctrl+C"; }
+      setTimeout(() => btn.textContent = "Copier", 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>

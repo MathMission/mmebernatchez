@@ -1,1 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<title>Codage · Mme Bernatchez</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Codage à l'ESMO : activités autoguidées, programmes externes et club de codage.">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.cartes .w3-ul{height:100%;display:flex;flex-direction:column}
+.cartes .w3-ul li.grow{flex:1}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#e0f2f1;color:#00695c;margin:2px}
+.section-titre{max-width:1100px;margin:0 auto 20px;text-align:left}
+.fil{max-width:1100px;margin:0 auto 8px;font-size:14px}
+.fil a{text-decoration:none;color:#00796b}
 
+</style>
+</head>
+<body id="myPage">
+
+<!-- Sidebar on click -->
+<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xxlarge" style="display:none;z-index:2" id="mySidebar">
+  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-display-topright w3-text-teal">Close
+    <i class="fa fa-remove"></i>
+  </a>
+  <a href="../mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
+  <a href="../mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
+  <a href="../club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+  <a href="../jeux/" class="w3-bar-item w3-button">Jeux</a>
+  <a href="./" class="w3-bar-item w3-button">Codage</a>
+  <a href="#contact" class="w3-bar-item w3-button">Contact</a>
+</nav>
+
+<!-- Navbar -->
+<div class="w3-top">
+ <div class="w3-bar w3-theme-d2 w3-left-align">
+  <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-hover-white w3-theme-d2" href="javascript:void(0);" onclick="openNav()"><i class="fa fa-bars"></i></a>
+  <a href="../index.html" class="w3-bar-item w3-button w3-teal"><i class="fa fa-home w3-margin-right"></i>Mme Bernatchez</a>
+  <a href="../mhf4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MHF4U</a>
+  <a href="../mdm4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MDM4U</a>
+  <a href="../club-de-course/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Club de course</a>
+  <a href="../jeux/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Jeux</a>
+  <a href="./" class="w3-bar-item w3-button w3-hide-small w3-white">Codage</a>
+  <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Pour me joindre</a>
+ </div>
+
+ <!-- Navbar on small screens -->
+ <div id="navDemo" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-large w3-hide-medium">
+    <a href="../mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
+    <a href="../mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
+    <a href="../club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+    <a href="../jeux/" class="w3-bar-item w3-button">Jeux</a>
+    <a href="./" class="w3-bar-item w3-button">Codage</a>
+    <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+  </div>
+</div>
+
+<div class="w3-row-padding w3-padding-64">
+  <div class="w3-center">
+    <h2>Codage</h2>
+    <p>Crée, explore et code à ton rythme</p><br>
+  </div>
+  <div class="cartes">
+    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
+      <li style="background:#1a1a1a;color:#fff">
+        <p class="w3-xlarge"><i class="fa fa-rocket w3-margin-right"></i>Activités autoguidées</p>
+        <p><span style="color:#12A39A">À ton rythme</span></p>
+      </li>
+      <li class="w3-padding-16">Des étapes claires, du code à copier</li>
+      <li class="w3-padding-16">Une mini-leçon avant de coder</li>
+      <li class="w3-padding-16">Des défis pour aller plus loin</li>
+      <li class="w3-padding-16 grow"><span class="tag">JavaScript</span><span class="tag">p5.js</span><span class="tag">Extensions Chrome</span></li>
+      <li class="w3-theme-l5 w3-padding-24">
+        <a href="autoguide.html" class="w3-button w3-padding-large" style="background:#12A39A;color:#fff"><i class="fa fa-play"></i> Commencer</a>
+      </li>
+    </ul>
+
+    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
+      <li style="background:#1a1a1a;color:#fff">
+        <p class="w3-xlarge"><i class="fa fa-globe w3-margin-right"></i>Programmes externes</p>
+        <p><span style="color:#b9a6ff">Et éditeurs en ligne</span></p>
+      </li>
+      <li class="w3-padding-16">Ta voix est puissante</li>
+      <li class="w3-padding-16">Bootstrap:Algebra</li>
+      <li class="w3-padding-16">Éditeurs de code dans le navigateur</li>
+      <li class="w3-padding-16 grow"><span class="tag">Musique</span><span class="tag">Algèbre</span><span class="tag">Outils</span></li>
+      <li class="w3-theme-l5 w3-padding-24">
+        <a href="programmes.html" class="w3-button w3-padding-large" style="background:#7B5CFA;color:#fff"><i class="fa fa-external-link"></i> Explorer</a>
+      </li>
+    </ul>
+
+    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
+      <li style="background:#1a1a1a;color:#fff">
+        <p class="w3-xlarge"><i class="fa fa-users w3-margin-right"></i>Club de codage</p>
+        <p><span style="color:#FF7A3D">ESMO</span></p>
+      </li>
+      <li class="w3-padding-16">Des projets en équipe</li>
+      <li class="w3-padding-16">Des idées qui viennent de toi</li>
+      <li class="w3-padding-16">Plus de détails bientôt</li>
+      <li class="w3-padding-16 grow"><span class="tag">Bientôt</span></li>
+      <li class="w3-theme-l5 w3-padding-24">
+        <a href="club.html" class="w3-button w3-padding-large" style="background:#FF7A3D;color:#fff"><i class="fa fa-clock-o"></i> En savoir plus</a>
+      </li>
+    </ul>
+
+  </div>
+</div>
+
+<div class="w3-container w3-padding-64 w3-theme-l5" id="contact">
+  <div class="w3-row">
+    <div class="w3-col m5">
+    <div class="w3-padding-16"><span class="w3-xlarge w3-border-teal w3-bottombar">Pour me joindre</span></div>
+      <p><i class="fa fa-map-marker w3-text-teal w3-xlarge"></i>  École secondaire Michelle-O'Bonsawin, Toronto</p>
+      <p><i class="fa fa-envelope-o w3-text-teal w3-xlarge"></i>  bernatcheza@csviamonde.ca</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-container w3-padding-32 w3-theme-d1 w3-center">
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+  <div style="position:relative;bottom:100px;z-index:1;" class="w3-tooltip w3-right">
+    <span class="w3-text w3-padding w3-teal w3-hide-small">Retour</span>
+    <a class="w3-button w3-theme" href="#myPage"><span class="w3-xlarge">
+    <i class="fa fa-chevron-circle-up"></i></span></a>
+  </div>
+</footer>
+
+<script>
+function w3_open() { var x = document.getElementById("mySidebar"); x.style.width = "300px"; x.style.paddingTop = "10%"; x.style.display = "block"; }
+function w3_close() { document.getElementById("mySidebar").style.display = "none"; }
+function openNav() { var x = document.getElementById("navDemo"); if (x.className.indexOf("w3-show") == -1) { x.className += " w3-show"; } else { x.className = x.className.replace(" w3-show", ""); } }
+</script>
+</body>
+</html>
