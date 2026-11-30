@@ -1,195 +1,88 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<title>Activités autoguidées · Mme Bernatchez</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Activités de codage autoguidées : extension Chrome en JavaScript et emoji avec p5.js.">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codage autoguidé</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="atelier.css">
 <style>
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1100px;margin:0 auto}
-.cartes .w3-ul{height:100%;display:flex;flex-direction:column}
-.cartes .w3-ul li.grow{flex:1}
-.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#e0f2f1;color:#00695c;margin:2px}
-.section-titre{max-width:1100px;margin:0 auto 20px;text-align:left}
-.fil{max-width:1100px;margin:0 auto 8px;font-size:14px}
-.fil a{text-decoration:none;color:#00796b}
-
-</style>
-</head>
-<body id="myPage">
-
-<!-- Sidebar on click -->
-<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xxlarge" style="display:none;z-index:2" id="mySidebar">
-  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-display-topright w3-text-teal">Close
-    <i class="fa fa-remove"></i>
-  </a>
-  <a href="../mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
-  <a href="../mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
-  <a href="../club-de-course/" class="w3-bar-item w3-button">Club de course</a>
-  <a href="../jeux/" class="w3-bar-item w3-button">Jeux</a>
-  <a href="./" class="w3-bar-item w3-button">Codage</a>
-  <a href="#contact" class="w3-bar-item w3-button">Contact</a>
-</nav>
-
-<!-- Navbar -->
-<div class="w3-top">
- <div class="w3-bar w3-theme-d2 w3-left-align">
-  <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-hover-white w3-theme-d2" href="javascript:void(0);" onclick="openNav()"><i class="fa fa-bars"></i></a>
-  <a href="../index.html" class="w3-bar-item w3-button w3-teal"><i class="fa fa-home w3-margin-right"></i>Mme Bernatchez</a>
-  <a href="../mhf4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MHF4U</a>
-  <a href="../mdm4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MDM4U</a>
-  <a href="../club-de-course/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Club de course</a>
-  <a href="../jeux/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Jeux</a>
-  <a href="./" class="w3-bar-item w3-button w3-hide-small w3-white">Codage</a>
-  <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Pour me joindre</a>
- </div>
-
- <!-- Navbar on small screens -->
- <div id="navDemo" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-large w3-hide-medium">
-    <a href="../mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
-    <a href="../mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
-    <a href="../club-de-course/" class="w3-bar-item w3-button">Club de course</a>
-    <a href="../jeux/" class="w3-bar-item w3-button">Jeux</a>
-    <a href="./" class="w3-bar-item w3-button">Codage</a>
-    <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
-  </div>
-</div>
-
-<div class="w3-row-padding w3-padding-64">
-  <div class="fil"><a href="./"><i class="fa fa-angle-left"></i> Codage</a></div>
-  <div class="w3-center">
-    <h2>Activités autoguidées</h2>
-    <p>Suis les étapes à ton rythme. Tout se fait dans le navigateur.</p><br>
-  </div>
-  <div class="cartes">
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#7B5CFA;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-html5 w3-margin-right"></i>Ma page Web à moi</p>
-        <p>HTML, CSS et W3.CSS</p>
-      </li>
-      <li class="w3-padding-16">Écris ta première page dans le Bloc-notes</li>
-      <li class="w3-padding-16">Ajoute tes couleurs avec du CSS</li>
-      <li class="w3-padding-16">Un gabarit responsive et tes 3 vidéos</li>
-      <li class="w3-padding-16 grow"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">W3.CSS</span><span class="tag">75 min</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="ma-page-web.html" class="w3-button w3-padding-large" style="background:#7B5CFA;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#7B5CFA;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-commenting w3-margin-right"></i>Le générateur d'excuses</p>
-        <p>Google Sheets et formules</p>
-      </li>
-      <li class="w3-padding-16">Des excuses absurdes tirées au hasard</li>
-      <li class="w3-padding-16">Ajoute tes propres listes de mots</li>
-      <li class="w3-padding-16">Code le verdict avec IF</li>
-      <li class="w3-padding-16 grow"><span class="tag">Google Sheets</span><span class="tag">Formules</span><span class="tag">40 min</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="excuses.html" class="w3-button w3-padding-large" style="background:#7B5CFA;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#FF7A3D;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-th w3-margin-right"></i>Le mot mystère</p>
-        <p>Ton propre jeu, comme Wordle</p>
-      </li>
-      <li class="w3-padding-16">Code les cases vertes, jaunes et grises</li>
-      <li class="w3-padding-16">Des formules dans les règles de couleur</li>
-      <li class="w3-padding-16">Défie tes amies avec ton mot secret</li>
-      <li class="w3-padding-16 grow"><span class="tag">Google Sheets</span><span class="tag">Formules</span><span class="tag">45 min</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="mot-mystere.html" class="w3-button w3-padding-large" style="background:#FF7A3D;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#12A39A;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-question-circle w3-margin-right"></i>Quel animal es-tu ?</p>
-        <p>Quiz en JavaScript</p>
-      </li>
-      <li class="w3-padding-16">Joue au quiz, puis code-le toi-même</li>
-      <li class="w3-padding-16">Variables, fonctions et conditions</li>
-      <li class="w3-padding-16">Transforme-le en TON quiz</li>
-      <li class="w3-padding-16 grow"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">75 min</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="quiz-animal.html" class="w3-button w3-padding-large" style="background:#12A39A;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#12A39A;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-paw w3-margin-right"></i>Chatons partout</p>
-        <p>Extension Chrome avec JavaScript</p>
-      </li>
-      <li class="w3-padding-16">Phase 1 : peins le Web de ta couleur</li>
-      <li class="w3-padding-16">Phase 2 : des chats à la place des images</li>
-      <li class="w3-padding-16">Phase 3 : tes propres images</li>
-      <li class="w3-padding-16 grow"><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">Chrome</span><span class="tag">45 min +</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="chatons-partout.html" class="w3-button w3-padding-large" style="background:#12A39A;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#FF7A3D;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-lightbulb-o w3-margin-right"></i>Feux de circulation</p>
-        <p>Circuits et micro:bit</p>
-      </li>
-      <li class="w3-padding-16">Comprends la platine et les circuits</li>
-      <li class="w3-padding-16">Série ou parallèle : teste-le!</li>
-      <li class="w3-padding-16">Programme tes feux avec MakeCode</li>
-      <li class="w3-padding-16 grow"><span class="tag">Sciences</span><span class="tag">micro:bit</span><span class="tag">JavaScript</span><span class="tag">75 min</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="feux-microbit.html" class="w3-button w3-padding-large" style="background:#FF7A3D;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-    <ul class="w3-ul w3-border w3-hover-shadow w3-center">
-      <li style="background:#FF7A3D;color:#fff">
-        <p class="w3-xlarge"><i class="fa fa-smile-o w3-margin-right"></i>Code-moji</p>
-        <p>JavaScript avec p5.js</p>
-      </li>
-      <li class="w3-padding-16">Dessine ton emoji avec des coordonnées</li>
-      <li class="w3-padding-16">Rends-le interactif avec un « si »</li>
-      <li class="w3-padding-16">Choisis tes couleurs RGB</li>
-      <li class="w3-padding-16 grow"><span class="tag">JavaScript</span><span class="tag">p5.js</span><span class="tag">Plan cartésien</span><span class="tag">70 min</span></li>
-      <li class="w3-theme-l5 w3-padding-24">
-        <a href="code-moji.html" class="w3-button w3-padding-large" style="background:#FF7A3D;color:#fff"><i class="fa fa-play"></i> Commencer</a>
-      </li>
-    </ul>
-
-  </div>
-</div>
-
-<div class="w3-container w3-padding-64 w3-theme-l5" id="contact">
-  <div class="w3-row">
-    <div class="w3-col m5">
-    <div class="w3-padding-16"><span class="w3-xlarge w3-border-teal w3-bottombar">Pour me joindre</span></div>
-      <p><i class="fa fa-map-marker w3-text-teal w3-xlarge"></i>  École secondaire Michelle-O'Bonsawin, Toronto</p>
-      <p><i class="fa fa-envelope-o w3-text-teal w3-xlarge"></i>  bernatcheza@csviamonde.ca</p>
-    </div>
-  </div>
-</div>
-
-<!-- Footer -->
-<footer class="w3-container w3-padding-32 w3-theme-d1 w3-center">
-  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
-  <div style="position:relative;bottom:100px;z-index:1;" class="w3-tooltip w3-right">
-    <span class="w3-text w3-padding w3-teal w3-hide-small">Retour</span>
-    <a class="w3-button w3-theme" href="#myPage"><span class="w3-xlarge">
-    <i class="fa fa-chevron-circle-up"></i></span></a>
-  </div>
-</footer>
-
+.top .wrap{grid-template-columns:1fr;gap:0}
+.top h1{margin-bottom:10px}
+.filtre{min-height:44px;cursor:pointer;font-size:15px;padding:6px 16px}
+.filtre .nb{font-weight:600;opacity:.8;margin-left:2px}
+.filtre.tout{background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:999px;font-weight:700;transform:rotate(-2deg)}
+.filtre.tout[aria-pressed=false]{background:transparent;color:var(--ink)}
+.filtre.badge{transform:rotate(1deg)}
+.legende li:nth-child(odd) .filtre.badge{transform:rotate(-1.5deg)}
+.filtre[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.filtre.tout[aria-pressed=true]{outline:none}
+.legende:has(.filtre:not(.tout)[aria-pressed=true]) .filtre.badge[aria-pressed=false]{opacity:.45}
+.filtre.badge:hover{opacity:1!important;background:var(--lc);border-color:var(--lc-2)}
+.groupe-titre{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.groupe-titre h2{margin:0;font-size:26px}
+.groupe-titre p{margin:0;color:var(--soft);font-size:15.5px;flex-basis:100%}
+.groupe{margin-bottom:40px}
+</style></head>
+<body>
+<nav class="back"><a href="https://www.mmebernatchez.ca/codage/">← Codage</a><a href="https://www.mmebernatchez.ca/index.html">Mme Bernatchez</a></nav>
+<header class="band top"><span class="cf" aria-hidden="true" style="top:22px;left:46%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span><span class="cf" aria-hidden="true" style="top:66px;left:55%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span><span class="cf" aria-hidden="true" style="bottom:28px;left:49%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span><span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span><span class="cf" aria-hidden="true" style="bottom:20px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span><span class="cf" aria-hidden="true" style="bottom:16px;right:12%;width:9px;height:9px;background:#FFC93C;border-radius:50%"></span><div class="wrap">
+<p class="fete">Fête du code · ESMO</p>
+<h1>Activités <span class="t">autoguidées</span><span class="x">!</span></h1>
+<p>Suis les étapes à ton rythme. Tout se fait dans le navigateur.</p>
+<p>Chaque couleur correspond à un langage : clique sur un langage pour voir seulement ses activités.</p>
+<ul class="legende" id="legende"></ul>
+</div></header>
+<main class="band"><div class="wrap" id="groupes"></div></main>
+<footer>Codage autoguidé · ESMO · Mme Bernatchez</footer>
 <script>
-function w3_open() { var x = document.getElementById("mySidebar"); x.style.width = "300px"; x.style.paddingTop = "10%"; x.style.display = "block"; }
-function w3_close() { document.getElementById("mySidebar").style.display = "none"; }
-function openNav() { var x = document.getElementById("navDemo"); if (x.className.indexOf("w3-show") == -1) { x.className += " w3-show"; } else { x.className = x.className.replace(" w3-show", ""); } }
+{
+/* Pour ajouter une activité : ajoute une ligne. Langages : py, js, web, mb, sql.
+   Langages : py, js, web, mb, sheets, sql. url vide = la carte s'affiche avec « Bientôt en ligne ». */
+const langages = {
+  py:  {nom: 'Python', desc: 'Un langage clair et puissant, utilisé en science des données et en intelligence artificielle.', icone: '<text x="50" y="62" text-anchor="middle" font-size="40" font-weight="600" font-family="Space Grotesk,sans-serif" fill="currentColor">py</text><rect x="14" y="14" width="72" height="72" rx="16" fill="none" stroke="currentColor" stroke-width="5"/>'},
+  js:  {nom: 'JavaScript', desc: 'Le langage qui rend les pages web interactives — et qui permet de créer de l\u2019art avec du code.', icone: '<text x="50" y="64" text-anchor="middle" font-size="42" font-weight="600" font-family="Space Grotesk,sans-serif" fill="currentColor">JS</text>'},
+  web: {nom: 'HTML et CSS', desc: 'Le HTML donne le contenu d\u2019une page web, le CSS lui donne son style.', icone: '<text x="50" y="64" text-anchor="middle" font-size="40" font-weight="600" font-family="JetBrains Mono,monospace" fill="currentColor">&lt;/&gt;</text>'},
+  mb:  {nom: 'micro:bit', desc: 'Un petit ordinateur à programmer : lumières, boutons, capteurs.', icone: [0,1,2,3,4].flatMap(r => [0,1,2,3,4].map(c => `<rect x="${18+c*14}" y="${18+r*14}" width="10" height="10" rx="2" fill="currentColor" opacity="${[6,8,12,16,18].includes(r*5+c) ? 1 : .3}"/>`)).join('')},
+  sheets: {nom: 'Tableurs', desc: 'Des formules et des règles de couleur : programmer sans le savoir dans Google Sheets.', icone: [0,1,2].flatMap(r => [0,1,2].map(c => `<rect x="${20+c*21}" y="${20+r*21}" width="18" height="18" rx="2" fill="currentColor" opacity="${r===0 ? 1 : .55}"/>`)).join('')},
+  sql: {nom: 'SQL', desc: 'Le langage des bases de données : poser des questions à des milliers de lignes de données.', icone: '<ellipse cx="50" cy="26" rx="30" ry="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 26 V74 A30 10 0 0 0 80 74 V26 M20 50 A30 10 0 0 0 80 50" fill="none" stroke="currentColor" stroke-width="5"/>'}
+};
+const activites = [
+  {lang: 'py',  titre: 'Polygones et Python', texte: 'Calcule les angles des polygones réguliers et découvre la règle de la somme des angles intérieurs.', meta: 'Python · 60 min', url: 'python-polygones.html'},
+  {lang: 'py',  titre: 'Générateur de mot de passe', texte: 'Transforme un mot de passe faible en mot de passe fort, puis réfléchis comme une ou un spécialiste en cybersécurité.', meta: 'Python · 60 min', url: 'python-mots-de-passe.html'},
+  {lang: 'py',  titre: 'Tendances du CO₂', texte: 'Analyse 65 ans de vraies mesures de CO₂ : graphique, taux de variation et prédiction.', meta: 'Python · 2 h', url: 'python-co2.html'},
+  {lang: 'js',  titre: 'Quel animal es-tu ?', texte: 'Joue au quiz, puis code-le toi-même avec des variables, des fonctions et des conditions, et transforme-le en ton propre quiz.', meta: 'JavaScript, HTML, CSS · 75 min', url: 'https://www.mmebernatchez.ca/codage/quiz-animal.html'},
+  {lang: 'js',  titre: 'Chatons partout', texte: 'Crée une extension Chrome qui recolore le Web, remplace les images par des chats, puis utilise tes propres images.', meta: 'JavaScript, CSS, Chrome · 45 min +', url: 'https://www.mmebernatchez.ca/codage/chatons-partout.html'},
+  {lang: 'js',  titre: 'Code-moji', texte: 'Dessine un emoji avec des coordonnées, rends-le interactif avec un « if » et choisis des couleurs RVB.', meta: 'JavaScript, p5.js · 70 min', url: 'https://www.mmebernatchez.ca/codage/code-moji.html'},
+  {lang: 'web', titre: 'Ma page Web à moi', texte: 'Écris ta première page Web dans le Bloc-notes, ajoute des couleurs en CSS et bâtis un modèle adaptatif avec 3 vidéos.', meta: 'HTML, CSS, W3.CSS · 75 min', url: 'https://www.mmebernatchez.ca/codage/ma-page-web.html'},
+  {lang: 'mb',  titre: 'Feux de circulation', texte: 'Découvre les circuits et la micro:bit, teste le montage en série et en parallèle, puis programme des feux de circulation avec MakeCode.', meta: 'micro:bit, circuits · 75 min', url: 'https://www.mmebernatchez.ca/codage/feux-microbit.html'},
+  {lang: 'sheets', titre: 'Le générateur d\u2019excuses', texte: 'Crée un générateur qui choisit des excuses absurdes au hasard, ajoute tes propres listes de mots et code le verdict avec SI.', meta: 'Google Sheets, formules · 40 min', url: 'https://www.mmebernatchez.ca/codage/excuses.html'},
+  {lang: 'sheets', titre: 'Le mot mystère', texte: 'Bâtis ton propre jeu de mots à la Wordle avec des cases vertes, jaunes et grises grâce aux formules dans les règles de couleur.', meta: 'Google Sheets, formules · 45 min', url: 'https://www.mmebernatchez.ca/codage/mot-mystere.html'},
+  {lang: 'sql', titre: 'Gérer des données avec SQL', texte: 'Interroge la base de données d\u2019une friperie scolaire : filtre, trie, regroupe et relie des tables.', meta: 'SQL · 2 h', url: 'sql-donnees.html'}
+];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const utilises = Object.keys(langages).filter(k => activites.some(a => a.lang === k));
+document.getElementById('legende').innerHTML =
+  `<li><button type="button" class="filtre tout" data-lang="tout" aria-pressed="true">Tout afficher</button></li>` +
+  utilises.map(k => `<li class="lang-${k}"><button type="button" class="filtre badge" data-lang="${k}" aria-pressed="false">${esc(langages[k].nom)} <span class="nb">${activites.filter(a => a.lang === k).length}</span></button></li>`).join('');
+document.getElementById('groupes').innerHTML = utilises.map(k => {
+  const L = langages[k];
+  const cartes = activites.filter(a => a.lang === k).map(a => {
+    const tag = a.url ? 'a' : 'div', href = a.url ? ` href="${esc(a.url)}"` : '';
+    return `<${tag} class="carte${a.url ? '' : ' inactive'}"${href}>
+      <div class="vignette"><svg viewBox="0 0 100 100" aria-hidden="true">${L.icone}</svg></div>
+      <div class="corps"><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p>
+      <div class="pied"><span class="meta">${esc(a.meta)}</span>${a.url ? '<span class="go">Commencer →</span>' : '<span class="meta">Bientôt en ligne</span>'}</div></div></${tag}>`;
+  }).join('');
+  return `<section class="groupe lang-${k}" data-lang="${k}"><div class="groupe-titre"><h2>${esc(L.nom)}</h2><span class="badge">${activites.filter(a => a.lang === k).length}</span><p>${esc(L.desc)}</p></div>
+    <div class="cartes">${cartes}</div></section>`;
+}).join('');
+const filtres = [...document.querySelectorAll('.filtre')];
+function filtrer(choix) {
+  if (choix !== 'tout' && !utilises.includes(choix)) choix = 'tout';
+  filtres.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === choix)));
+  document.querySelectorAll('.groupe').forEach(s => { s.hidden = choix !== 'tout' && s.dataset.lang !== choix; });
+  try { localStorage.setItem('autoguide-filtre', choix); } catch (e) {}
+}
+filtres.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.lang)));
+let depart = 'tout';
+try { depart = localStorage.getItem('autoguide-filtre') || 'tout'; } catch (e) {}
+filtrer(depart);
+}
 </script>
-</body>
-</html>
+</body></html>

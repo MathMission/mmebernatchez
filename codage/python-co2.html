@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tendances du CO₂ avec Python</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="atelier.css"></head>
+<body class="lang-py" data-mode="python" data-cle="co2">
+<nav class="back"><a href="autoguide.html">← Activités autoguidées</a><a href="https://www.mmebernatchez.ca/index.html">Mme Bernatchez</a></nav>
+<header class="band top"><span class="cf" aria-hidden="true" style="top:22px;left:46%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span><span class="cf" aria-hidden="true" style="top:66px;left:55%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span><span class="cf" aria-hidden="true" style="bottom:28px;left:49%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span><span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span><span class="cf" aria-hidden="true" style="bottom:20px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span><span class="cf" aria-hidden="true" style="bottom:16px;right:12%;width:9px;height:9px;background:#FFC93C;border-radius:50%"></span><div class="wrap">
+<div><p class="fete">Fête du code · ESMO</p>
+<h1>Tendances du CO₂ avec Python</h1><p>Analyse 65 ans de vraies mesures de CO₂ : trace la courbe, calcule des taux de variation et fais une prédiction.</p><ul class="puces"><li class="langue">Python</li><li>9e–12e année</li><li>Sciences · maths</li><li>Environ 2 h</li><li>Listes · fonctions · conditions</li></ul></div>
+<div class="illus"><svg viewBox="0 0 420 170" role="img" aria-label="Courbe du CO2 à Mauna Loa de 1959 à 2023, de 316 à 421 ppm"><polygon points="20,140 20.0,133.8 25.9,132.8 31.9,132.0 37.8,131.2 43.8,130.6 49.7,130.0 55.6,129.5 61.6,128.1 67.5,127.3 73.4,126.4 79.4,124.7 85.3,123.6 91.2,123.0 97.2,121.8 103.1,119.5 109.1,118.9 115.0,118.0 120.9,117.0 126.9,115.1 132.8,113.5 138.8,112.0 144.7,110.0 150.6,108.6 156.6,107.2 162.5,105.4 168.4,103.6 174.4,102.1 180.3,100.8 186.2,99.0 192.2,96.5 198.1,94.9 204.1,93.6 210.0,92.3 215.9,91.4 221.9,90.7 227.8,88.9 233.8,86.8 239.7,85.0 245.6,83.8 251.6,80.7 257.5,78.9 263.4,77.7 269.4,76.0 275.3,73.8 281.2,71.2 287.2,69.4 293.1,67.0 299.1,64.8 305.0,62.8 310.9,60.9 316.9,59.0 322.8,56.4 328.8,54.6 334.7,52.3 340.6,49.5 346.6,47.3 352.5,45.0 358.4,41.5 364.4,39.0 370.3,37.0 376.2,33.9 382.2,31.3 388.1,29.0 394.1,26.8 400.0,24.1 400.0,140" fill="#FFC93C" opacity=".45"/><polyline points="20.0,133.8 25.9,132.8 31.9,132.0 37.8,131.2 43.8,130.6 49.7,130.0 55.6,129.5 61.6,128.1 67.5,127.3 73.4,126.4 79.4,124.7 85.3,123.6 91.2,123.0 97.2,121.8 103.1,119.5 109.1,118.9 115.0,118.0 120.9,117.0 126.9,115.1 132.8,113.5 138.8,112.0 144.7,110.0 150.6,108.6 156.6,107.2 162.5,105.4 168.4,103.6 174.4,102.1 180.3,100.8 186.2,99.0 192.2,96.5 198.1,94.9 204.1,93.6 210.0,92.3 215.9,91.4 221.9,90.7 227.8,88.9 233.8,86.8 239.7,85.0 245.6,83.8 251.6,80.7 257.5,78.9 263.4,77.7 269.4,76.0 275.3,73.8 281.2,71.2 287.2,69.4 293.1,67.0 299.1,64.8 305.0,62.8 310.9,60.9 316.9,59.0 322.8,56.4 328.8,54.6 334.7,52.3 340.6,49.5 346.6,47.3 352.5,45.0 358.4,41.5 364.4,39.0 370.3,37.0 376.2,33.9 382.2,31.3 388.1,29.0 394.1,26.8 400.0,24.1" fill="none" stroke="#FF7A3D" stroke-width="4" stroke-linejoin="round"/><line x1="20" x2="400" y1="140" y2="140" stroke="currentColor"/><g font-family="Fredoka,sans-serif" fill="currentColor" font-size="15"><text x="20" y="162">1959</text><text x="400" y="162" text-anchor="end">2023</text><text x="24" y="122">316 ppm</text><text x="394" y="12" text-anchor="end" font-weight="600" fill="#7B5CFA">421 ppm</text></g></svg></div></div></header>
+<main class="band"><div class="wrap lab">
+<div class="etapes">
+<article class="etape sans-num"><h3>Le contexte</h3>
+<p>Depuis 1958, des scientifiques mesurent le dioxyde de carbone (CO₂) dans l’air à l’observatoire de Mauna Loa, à Hawaï, loin des villes et des usines.
+Le CO₂ est un gaz à effet de serre : plus il y en a, plus l’atmosphère retient la chaleur.</p>
+<p>On mesure le CO₂ en <strong>ppm</strong> (parties par million) : 400 ppm, c’est 400 molécules de CO₂ pour un million de molécules d’air sec.</p>
+<p>Deux listes sont déjà chargées dans Python : <code>annees</code> (1959 à 2023) et <code>co2</code> (moyenne annuelle en ppm). Ce sont de vraies données de la NOAA.</p>
+<details><summary>Voir toutes les données</summary><table class="donnees"><thead><tr><th>Année</th><th>CO₂ (ppm)</th></tr></thead><tbody><tr><td>1959</td><td>315.98</td></tr><tr><td>1960</td><td>316.91</td></tr><tr><td>1961</td><td>317.64</td></tr><tr><td>1962</td><td>318.45</td></tr><tr><td>1963</td><td>318.99</td></tr><tr><td>1964</td><td>319.62</td></tr><tr><td>1965</td><td>320.04</td></tr><tr><td>1966</td><td>321.37</td></tr><tr><td>1967</td><td>322.18</td></tr><tr><td>1968</td><td>323.05</td></tr><tr><td>1969</td><td>324.62</td></tr><tr><td>1970</td><td>325.68</td></tr><tr><td>1971</td><td>326.32</td></tr><tr><td>1972</td><td>327.46</td></tr><tr><td>1973</td><td>329.68</td></tr><tr><td>1974</td><td>330.19</td></tr><tr><td>1975</td><td>331.13</td></tr><tr><td>1976</td><td>332.03</td></tr><tr><td>1977</td><td>333.84</td></tr><tr><td>1978</td><td>335.41</td></tr><tr><td>1979</td><td>336.84</td></tr><tr><td>1980</td><td>338.76</td></tr><tr><td>1981</td><td>340.12</td></tr><tr><td>1982</td><td>341.48</td></tr><tr><td>1983</td><td>343.15</td></tr><tr><td>1984</td><td>344.87</td></tr><tr><td>1985</td><td>346.35</td></tr><tr><td>1986</td><td>347.61</td></tr><tr><td>1987</td><td>349.31</td></tr><tr><td>1988</td><td>351.69</td></tr><tr><td>1989</td><td>353.20</td></tr><tr><td>1990</td><td>354.45</td></tr><tr><td>1991</td><td>355.70</td></tr><tr><td>1992</td><td>356.54</td></tr><tr><td>1993</td><td>357.21</td></tr><tr><td>1994</td><td>358.96</td></tr><tr><td>1995</td><td>360.97</td></tr><tr><td>1996</td><td>362.74</td></tr><tr><td>1997</td><td>363.88</td></tr><tr><td>1998</td><td>366.84</td></tr><tr><td>1999</td><td>368.54</td></tr><tr><td>2000</td><td>369.71</td></tr><tr><td>2001</td><td>371.32</td></tr><tr><td>2002</td><td>373.45</td></tr><tr><td>2003</td><td>375.98</td></tr><tr><td>2004</td><td>377.70</td></tr><tr><td>2005</td><td>379.98</td></tr><tr><td>2006</td><td>382.09</td></tr><tr><td>2007</td><td>384.02</td></tr><tr><td>2008</td><td>385.83</td></tr><tr><td>2009</td><td>387.64</td></tr><tr><td>2010</td><td>390.10</td></tr><tr><td>2011</td><td>391.85</td></tr><tr><td>2012</td><td>394.06</td></tr><tr><td>2013</td><td>396.74</td></tr><tr><td>2014</td><td>398.81</td></tr><tr><td>2015</td><td>401.01</td></tr><tr><td>2016</td><td>404.41</td></tr><tr><td>2017</td><td>406.76</td></tr><tr><td>2018</td><td>408.72</td></tr><tr><td>2019</td><td>411.65</td></tr><tr><td>2020</td><td>414.21</td></tr><tr><td>2021</td><td>416.41</td></tr><tr><td>2022</td><td>418.53</td></tr><tr><td>2023</td><td>421.08</td></tr></tbody></table>
+<p>Source : <a href="https://gml.noaa.gov/ccgg/trends/data.html">NOAA Global Monitoring Laboratory</a>, moyennes annuelles à Mauna Loa. À cause d’une éruption du volcan Mauna Loa, une partie des mesures de fin 2022 et 2023 vient d’un site voisin, sur le Maunakea.</p></details>
+</article>
+
+<article class="etape"><h3>Explorer les listes</h3>
+<p>Une <strong>liste</strong> garde plusieurs valeurs dans l’ordre. <code>len()</code> donne sa longueur. <code>co2[0]</code> est le premier élément (on compte à partir de 0) et <code>co2[-1]</code> est le dernier.</p>
+<div class="ex"><pre class="exemple"><code># Les listes annees et co2 sont déjà chargées
+print("Nombre d'années :", len(annees))
+print("Première mesure :", annees[0], co2[0], "ppm")
+print("Dernière mesure :", annees[-1], co2[-1], "ppm")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Essaie :</strong> affiche la valeur de l’an 2000. À quelle position est-elle dans la liste ?</div>
+</article>
+
+<article class="etape"><h3>Tracer le graphique</h3>
+<p>La fonction <code>tracer(x, y, titre, axe_x, axe_y)</code> dessine un graphique sous l’éditeur. Elle a été préparée pour cette activité.</p>
+<div class="ex"><pre class="exemple"><code>tracer(annees, co2, "CO₂ dans l'atmosphère à Mauna Loa", "Année", "CO₂ (ppm)")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Observe :</strong> la courbe est-elle une droite ? Le CO₂ augmente-t-il de plus en plus vite, de moins en moins vite, ou toujours au même rythme ?</div>
+</article>
+
+<article class="etape"><h3>L’augmentation de chaque année</h3>
+<p>Une boucle <code>for</code> parcourt les positions de la liste. À chaque tour, on soustrait l’année précédente : <code>co2[i] - co2[i - 1]</code>. <code>.append()</code> ajoute le résultat à une nouvelle liste.</p>
+<div class="ex"><pre class="exemple"><code>augmentations = []
+for i in range(1, len(co2)):
+    diff = co2[i] - co2[i - 1]
+    augmentations.append(round(diff, 2))
+
+print(augmentations)
+tracer(annees[1:], augmentations, "Augmentation du CO₂ d'une année à l'autre", "Année", "ppm par année")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Observe :</strong> les augmentations sont-elles plus grandes au début ou à la fin ? Pourquoi le graphique « saute »-t-il d’une année à l’autre ?</div>
+</article>
+
+<article class="etape"><h3>Trouver le record avec une condition</h3>
+<p>Pour trouver la plus grande augmentation, on garde la meilleure valeur vue jusqu’ici. Si (<code>if</code>) la nouvelle est plus grande, on la remplace.</p>
+<div class="ex"><pre class="exemple"><code>plus_grande = 0
+annee_record = 0
+for i in range(1, len(co2)):
+    diff = co2[i] - co2[i - 1]
+    if diff &gt; plus_grande:
+        plus_grande = diff
+        annee_record = annees[i]
+
+print("Plus grande augmentation :", round(plus_grande, 2), "ppm en", annee_record)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>Une fonction pour le taux de variation</h3>
+<p>Le <strong>taux de variation moyen</strong> entre deux années, c’est la pente de la sécante : la variation du CO₂ divisée par le nombre d’années.
+On crée une <strong>fonction</strong> avec <code>def</code> pour pouvoir la réutiliser. <code>return</code> renvoie le résultat.</p>
+<div class="ex"><pre class="exemple"><code>def taux_variation(debut, fin):
+    i = annees.index(debut)
+    j = annees.index(fin)
+    return (co2[j] - co2[i]) / (fin - debut)
+
+print("1960 à 1970 :", round(taux_variation(1960, 1970), 2), "ppm par année")
+print("2013 à 2023 :", round(taux_variation(2013, 2023), 2), "ppm par année")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Compare :</strong> le taux de la dernière décennie est combien de fois plus grand que celui des années 1960 ?</div>
+<div class="defi"><h4>Défi · Toutes les décennies</h4><p>Calcule le taux pour chaque décennie (1960, 1970, … 2010) avec une boucle, puis trace-les. Que remarques-tu ?</p><details><summary>Voir une solution</summary><pre><code>def taux_variation(debut, fin):
+    i = annees.index(debut)
+    j = annees.index(fin)
+    return (co2[j] - co2[i]) / (fin - debut)
+
+decennies = []
+taux = []
+for debut in range(1960, 2020, 10):
+    decennies.append(debut)
+    taux.append(taux_variation(debut, debut + 10))
+    print(debut, "à", debut + 10, ":", round(taux_variation(debut, debut + 10), 2), "ppm par année")
+
+tracer(decennies, taux, "Taux de variation moyen par décennie", "Début de la décennie", "ppm par année")</code></pre></details></div>
+</article>
+
+<article class="etape"><h3>Franchir un seuil</h3>
+<p>En quelle année le CO₂ a-t-il dépassé 350 ppm ? La boucle s’arrête dès qu’elle trouve la réponse grâce à <code>break</code>.</p>
+<div class="ex"><pre class="exemple"><code>seuil = 350
+for i in range(len(annees)):
+    if co2[i] &gt;= seuil:
+        print("Le CO₂ dépasse", seuil, "ppm pour la première fois en", annees[i])
+        break</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="defi"><h4>Défi · Plusieurs seuils</h4><p>Change le seuil pour 400. Puis, avec une boucle sur la liste <code>[350, 375, 400, 425]</code>, affiche l’année de chaque seuil. Attention au seuil qui n’est pas encore atteint !</p><details><summary>Voir une solution</summary><pre><code>for seuil in [350, 375, 400, 425]:
+    trouve = False
+    for i in range(len(annees)):
+        if co2[i] &gt;= seuil and not trouve:
+            print(seuil, "ppm :", annees[i])
+            trouve = True
+    if not trouve:
+        print(seuil, "ppm : pas encore atteint en 2023")</code></pre></details></div>
+</article>
+
+<article class="etape"><h3>Faire une prédiction</h3>
+<p>Si le CO₂ continue d’augmenter au rythme moyen des 10 dernières années, quand atteindra-t-il 450 ppm ?
+La boucle <code>while</code> (« tant que ») ajoute le taux chaque année jusqu’à 450. Le deuxième <code>tracer()</code> ajoute la prédiction au même graphique.</p>
+<div class="ex"><pre class="exemple"><code>debut = annees.index(2013)
+taux = (co2[-1] - co2[debut]) / 10
+
+annee = 2023
+valeur = co2[-1]
+futur_x = [annee]
+futur_y = [valeur]
+while valeur &lt; 450:
+    annee = annee + 1
+    valeur = valeur + taux
+    futur_x.append(annee)
+    futur_y.append(valeur)
+
+print("Taux utilisé :", round(taux, 2), "ppm par année")
+print("Selon ce modèle, on atteindrait 450 ppm vers", annee)
+tracer(annees, co2, "Mesures et prédiction (modèle linéaire)", "Année", "CO₂ (ppm)")
+tracer(futur_x, futur_y)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Discute :</strong> ce modèle linéaire est-il réaliste ? Le taux a augmenté à chaque décennie : ta prédiction est-elle trop tôt ou trop tard ? Qu’est-ce qui pourrait changer la courbe ?</div>
+</article>
+
+<article class="etape sans-num"><h3>Débogue-le ! et passe à l’action</h3>
+<p>Dans ton cahier, décris <strong>au moins une erreur</strong> rencontrée : quel était le message ? Qu’as-tu essayé ? Comment l’as-tu corrigée ?</p>
+<p>Puis, en équipe : qu’est-ce qui vous a surpris dans les données ? Quelles questions vous restent ? Quelle action pourriez-vous faire à l’école pour faire connaître ces résultats ?</p>
+</article>
+</div>
+<div class="colonne-ed"><section class="editeur" aria-label="Éditeur de code">
+<div class="ed-barre"><span class="titre">Ton code Python</span><button id="reset" class="petit" type="button">Recommencer</button><button id="run" class="plein" type="button">▶ Exécuter</button></div>
+<textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Éditeur de code"># Les listes annees et co2 sont déjà chargées
+print("Nombre d'années :", len(annees))
+print("Première mesure :", annees[0], co2[0], "ppm")
+print("Dernière mesure :", annees[-1], co2[-1], "ppm")</textarea>
+<div class="etat" id="etat" aria-live="polite">Astuce : Ctrl+Entrée pour exécuter. Ton code est gardé dans ce navigateur.</div>
+<div class="graph" id="graph"></div><pre class="console" id="console" aria-live="polite"></pre></section></div>
+</div></main>
+<footer>Codage autoguidé · ESMO — activité adaptée par Mme Bernatchez à partir des ressources libres de <a href="https://www.canadalearningcode.ca/fr/">Canada en programmation / Canada Learning Code</a> (licence Creative Commons).</footer>
+<script type="text/python" id="prelude-page">
+annees = list(range(1959, 2024))
+co2 = [315.98, 316.91, 317.64, 318.45, 318.99, 319.62, 320.04, 321.37, 322.18, 323.05, 324.62, 325.68, 326.32, 327.46, 329.68, 330.19, 331.13, 332.03, 333.84, 335.41, 336.84, 338.76, 340.12, 341.48, 343.15, 344.87, 346.35, 347.61, 349.31, 351.69, 353.2, 354.45, 355.7, 356.54, 357.21, 358.96, 360.97, 362.74, 363.88, 366.84, 368.54, 369.71, 371.32, 373.45, 375.98, 377.7, 379.98, 382.09, 384.02, 385.83, 387.64, 390.1, 391.85, 394.06, 396.74, 398.81, 401.01, 404.41, 406.76, 408.72, 411.65, 414.21, 416.41, 418.53, 421.08]
+</script><script src="atelier.js"></script>
+</body></html>

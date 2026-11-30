@@ -1,0 +1,145 @@
+/*
+VOICE: atelier autoguidé ludique, dans le style « Fête du code · ESMO » des autres activités.
+IDEA: une fête du code : confettis, pastilles inclinées, étapes numérotées en couleurs.
+PICTURE: l'éditeur et sa console ; un petit dessin du sujet dans l'en-tête.
+COLOUR and TYPE: blanc, encre, turquoise #12A39A, violet #7B5CFA, orange #FF7A3D, jaune #FFC93C ; Fredoka + Nunito.
+LAYOUT: barre de retour, en-tête, deux colonnes (étapes | éditeur collant) au-dessus de 1000px.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--teal:#12A39A;--tealDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;
+--card:light-dark(#ffffff,#1d2023);--line:light-dark(#e6e6e6,#30343a);--tip:light-dark(#FFF1C7,#2a2614);
+--ok:light-dark(#0b7a3e,#4fd18b);--err:light-dark(#c0392b,#ff8a7a);
+/* couleur du langage (badges, filtres, cartes) */
+--lc:#1a1a1a;--lc-ink:#fff;--lc-2:#1a1a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.lang-py{--lc:#3776ab;--lc-ink:#fff;--lc-2:#ffd43b}
+.lang-js{--lc:#f7df1e;--lc-ink:#1a1a1a;--lc-2:#1a1a1a}
+.lang-web{--lc:#e34f26;--lc-ink:#fff;--lc-2:#1572b6}
+.lang-mb{--lc:#1f1f24;--lc-ink:#fff;--lc-2:#ff3b3b}
+.lang-sheets{--lc:#188038;--lc-ink:#fff;--lc-2:#ffffff}
+.lang-sql{--lc:#003b57;--lc-ink:#fff;--lc-2:#44a8d8}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
+h3{font-size:21px;font-weight:600}
+a{color:var(--tealDeep)}
+code,pre,textarea.code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+p code,li code,td code,h3 code{font-size:.9em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* barre de retour, comme les autres activités */
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}
+.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:var(--yellow)}
+
+/* en-tête festif */
+.top{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.top p{font-size:17px;max-width:52ch;margin:0 0 6px}
+.top h1 .t{color:var(--teal)}.top h1 .x{color:var(--orange)}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.fete{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.puces{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.puces li{border:2px solid var(--teal);border-radius:999px;padding:5px 15px;font:600 15px Fredoka,sans-serif;transform:rotate(-2deg)}
+.puces li:nth-child(2){border-color:var(--purple);transform:rotate(1.5deg)}
+.puces li:nth-child(3){border-color:var(--orange);transform:rotate(2deg)}
+.puces li:nth-child(4),.puces li:nth-child(5){border-color:var(--yellow);transform:rotate(-1deg)}
+.puces li.langue{background:var(--lc);color:var(--lc-ink);border-color:var(--lc-2);transform:rotate(-3deg)}
+.illus{position:relative}
+.illus svg{width:100%;height:auto;max-height:280px;display:block}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr}.illus{max-width:420px}}
+
+/* étapes */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:1000px){.lab{grid-template-columns:1fr}}
+.colonne-ed{position:sticky;top:16px}
+@media(max-width:1000px){.colonne-ed{position:static}}
+.etapes{counter-reset:etape}
+.etape{border-top:1px solid var(--line);padding:22px 0 26px;counter-increment:etape}
+.etape:first-child{border-top:0;padding-top:0}
+.etape.sans-num{counter-increment:none}
+.etape>h3{display:flex;align-items:center;gap:12px}
+.etape>h3::before{content:counter(etape);flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;font:700 23px Fredoka,sans-serif}
+.etape:nth-child(3n+2)>h3::before{background:var(--purple)}
+.etape:nth-child(3n)>h3::before{background:var(--orange)}
+.etape.sans-num>h3::before{display:none}
+.etape p,.etape li{max-width:68ch}
+.exemple{background:#1a1a1a;color:#f3f3f3;border-radius:12px;padding:14px 16px;margin:12px 0 8px;white-space:pre;font-size:14px;line-height:1.55}
+.question{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.question strong{color:var(--tealDeep)}
+.defi{background:var(--card);border:2px dashed var(--purple);border-radius:14px;padding:16px 18px;margin:16px 0}
+.defi h4{margin:0 0 6px;font:600 19px Fredoka,sans-serif;color:var(--purple)}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--tealDeep);min-height:32px;padding:4px 0}
+details pre{background:#1a1a1a;color:#f3f3f3;border-radius:10px;padding:12px 14px;white-space:pre;font-size:14px}
+.attention{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:12px 0}
+
+/* boutons */
+button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover{border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--tealDeep);outline-offset:2px}
+button.plein{background:var(--teal);color:#fff;border-color:var(--teal)}
+button.plein:hover{background:#0E7F78;border-color:#0E7F78}
+button.petit{min-height:40px;font-size:14px;padding:0 14px}
+
+/* éditeur */
+.editeur{background:#1a1a1a;color:#f3f3f3;border-radius:18px;overflow:hidden;border:2px solid #1a1a1a;box-shadow:8px 10px 0 rgba(123,92,250,.25)}
+.ed-barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 8px 8px 16px;background:#000}
+.ed-barre .titre{font:600 14px "JetBrains Mono",monospace;color:var(--yellow);margin-right:auto}
+.ed-barre button{background:transparent;color:#f3f3f3;border-color:#444}
+.ed-barre button:hover{border-color:#fff}
+.ed-barre button.plein{background:var(--teal);border-color:var(--teal);color:#fff}
+textarea.code{display:block;width:100%;min-height:300px;resize:vertical;background:#1a1a1a;color:#f3f3f3;border:0;padding:14px 16px;line-height:1.55;tab-size:4;font-size:15px}
+.entrees{padding:10px 14px;border-top:1px solid #333;font-size:14px}
+.entrees label{display:block;margin-bottom:4px;color:#ddd}
+.entrees code{background:#333;color:#fff}
+.entrees textarea{width:100%;min-height:52px;background:#0b0c0d;color:#f3f3f3;border:1px solid #444;border-radius:8px;padding:8px;font:15px "JetBrains Mono",monospace}
+.etat{font-size:13px;color:#bbb;padding:6px 16px;border-top:1px solid #333;min-height:30px}
+.console{margin:0;padding:12px 16px;min-height:90px;max-height:320px;overflow:auto;background:#0b0c0d;color:#bff3df;white-space:pre-wrap;font-size:14px;border-top:1px solid #333}
+.console .err{color:#ff9d8a}
+.console .aide{color:var(--yellow)}
+.console .bravo{color:#6ff0a6}
+.graph{background:#fff;color:#1a1a1a;display:none;padding:10px}
+.graph.actif{display:block}
+.graph .fig{position:relative;height:300px}
+.graph .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.galerie{display:flex;flex-wrap:wrap;gap:10px}
+.galerie figure{margin:0;width:120px;text-align:center;font-size:12px}
+.galerie svg{width:120px;height:120px}
+.resultat{overflow:auto;max-height:340px;background:#fff;color:#1a1a1a}
+.resultat table{border-collapse:collapse;width:100%;font-size:14px}
+.resultat th,.resultat td{border-bottom:1px solid #e6e6e6;padding:6px 10px;text-align:left;white-space:nowrap}
+.resultat th{background:#FFF1C7;position:sticky;top:0;font-family:Fredoka,sans-serif;font-weight:600}
+.resultat td.num{text-align:right}
+
+.tables-ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.tables-ref div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.tables-ref b{font-family:Fredoka,sans-serif;font-weight:600;color:var(--purple)}
+.tables-ref ul{margin:4px 0 0;padding-left:18px;font-size:14px}
+table.donnees{border-collapse:collapse;font-size:14px}
+table.donnees td,table.donnees th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right}
+
+/* page d'accueil : filtres et cartes */
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 14px Nunito,sans-serif;padding:4px 12px;border-radius:999px;background:var(--lc);color:var(--lc-ink);border:2px solid var(--lc-2)}
+.legende{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.carte{border:2px solid var(--lc);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);transition:transform .15s,box-shadow .15s}
+a.carte:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:6px 8px 0 rgba(123,92,250,.22)}
+.carte .vignette{background:var(--lc);color:var(--lc-ink);aspect-ratio:2.6/1;position:relative;border-bottom:4px solid var(--lc-2)}
+.carte .vignette svg{position:absolute;inset:15% 0;width:100%;height:70%}
+.carte .corps{padding:16px 18px 20px;display:flex;flex-direction:column;flex:1}
+.carte .corps h3{margin-bottom:6px}
+.carte .corps p{margin:0 0 12px;color:var(--soft);font-size:15.5px}
+.carte .pied{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.meta{font:600 14px Fredoka,sans-serif;color:var(--soft)}
+.go{font:700 14px Nunito,sans-serif;background:var(--teal);color:#fff;border-radius:999px;padding:8px 16px}
+.carte.inactive{opacity:.8}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.carte{transition:none}}
+@media(max-width:600px){textarea.code{min-height:240px;font-size:14px}.exemple{font-size:13px}.etape>h3::before{width:40px;height:40px;font-size:20px}}
+.top .wrap>.fete{justify-self:start}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gérer des données avec SQL</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="atelier.css"></head>
+<body class="lang-sql" data-mode="sql" data-cle="sql">
+<nav class="back"><a href="autoguide.html">← Activités autoguidées</a><a href="https://www.mmebernatchez.ca/index.html">Mme Bernatchez</a></nav>
+<header class="band top"><span class="cf" aria-hidden="true" style="top:22px;left:46%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span><span class="cf" aria-hidden="true" style="top:66px;left:55%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span><span class="cf" aria-hidden="true" style="bottom:28px;left:49%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span><span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span><span class="cf" aria-hidden="true" style="bottom:20px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span><span class="cf" aria-hidden="true" style="bottom:16px;right:12%;width:9px;height:9px;background:#FFC93C;border-radius:50%"></span><div class="wrap">
+<div><p class="fete">Fête du code · ESMO</p>
+<h1>Gérer des données avec SQL</h1><p>Interroge la base de données d’une friperie scolaire : filtre, trie, regroupe et relie des tables pour répondre à de vraies questions.</p><ul class="puces"><li class="langue">SQL</li><li>10e–12e année</li><li>Environ 2 h</li><li>SELECT · WHERE · GROUP BY · JOIN</li></ul></div>
+<div class="illus"><svg viewBox="0 0 420 180" role="img" aria-label="Quatre tables reliées : RESERVATION relie ARTICLE et MEMBRE, ARTICLE est relié à CATEGORIE">
+<g font-family="Fredoka,sans-serif" font-size="14" fill="currentColor">
+<path d="M150 46 H 270 M 90 70 V 120 M 330 70 V 120" stroke="currentColor" stroke-width="3" fill="none"/>
+<g><rect x="20" y="20" width="130" height="50" rx="8" fill="#7B5CFA" stroke="#1a1a1a" stroke-width="2"/><text x="85" y="50" text-anchor="middle" font-weight="600" fill="#fff">RESERVATION</text></g>
+<g><rect x="270" y="20" width="130" height="50" rx="8" fill="#7B5CFA" stroke="#1a1a1a" stroke-width="2"/><text x="335" y="50" text-anchor="middle" font-weight="600" fill="#fff">MEMBRE</text></g>
+<g><rect x="20" y="120" width="140" height="50" rx="8" fill="#12A39A" stroke="#1a1a1a" stroke-width="2"/><text x="90" y="150" text-anchor="middle" font-weight="600" fill="#fff">ARTICLE</text></g>
+<g><rect x="260" y="120" width="140" height="50" rx="8" fill="#FF7A3D" stroke="#1a1a1a" stroke-width="2"/><text x="330" y="150" text-anchor="middle" font-weight="600" fill="#fff">CATEGORIE</text></g>
+<path d="M160 145 H 260" stroke="currentColor" stroke-width="3"/>
+<text x="210" y="40" text-anchor="middle" font-size="12">code_carte</text><text x="96" y="100" font-size="12">id_article</text><text x="210" y="138" text-anchor="middle" font-size="12">id_categorie</text>
+</g></svg></div></div></header>
+<main class="band"><div class="wrap lab">
+<div class="etapes">
+<article class="etape sans-num"><h3>Le projet</h3>
+<p>Une friperie scolaire (comme ESMODE) garde ses vêtements dans une <strong>base de données</strong>. Tu vas l’interroger avec <strong>SQL</strong> (Structured Query Language), le langage utilisé par Spotify, Netflix, la NASA… et la plupart des applications de ton téléphone.</p>
+<p>Une base de données <strong>relationnelle</strong> range les données dans des <strong>tables</strong>. Chaque <strong>colonne</strong> est un attribut (la couleur, la taille…) et chaque <strong>ligne</strong> est un objet (un vêtement). Chaque ligne a un identifiant unique : la <strong>clé primaire</strong>.</p>
+<div class="tables-ref">
+<div><b>ARTICLE</b><ul><li>id_article</li><li>description</li><li>id_categorie</li><li>taille</li><li>couleur</li><li>jetons</li><li>semaines_en_ligne</li></ul></div>
+<div><b>CATEGORIE</b><ul><li>id_categorie</li><li>nom_categorie</li></ul></div>
+<div><b>MEMBRE</b><ul><li>code_carte</li><li>type_carte (élève, famille, personnel)</li></ul></div>
+<div><b>RESERVATION</b><ul><li>id_reservation</li><li>id_article</li><li>code_carte</li><li>jour</li></ul></div></div>
+<p style="font-size:14px;color:var(--mute)">Données fictives créées pour cette activité. On ne fait que <em>lire</em> les données : tu ne peux rien briser !</p>
+</article>
+
+<article class="etape"><h3>SELECT : afficher des données</h3>
+<p>Une <strong>requête</strong> est une question posée à la base de données. Elle se lit presque comme une phrase : <code>SELECT</code> (quelles colonnes), <code>FROM</code> (quelle table), et <code>;</code> pour finir. L’étoile <code>*</code> veut dire « toutes les colonnes ».</p>
+<div class="ex"><pre class="exemple"><code>SELECT *
+FROM ARTICLE;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div><div class="ex"><pre class="exemple"><code>SELECT description, jetons
+FROM ARTICLE;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Essaie :</strong> affiche seulement la description et la couleur. Combien y a-t-il d’articles ?</div>
+</article>
+
+<article class="etape"><h3>WHERE : filtrer avec des conditions</h3>
+<p><code>WHERE</code> garde seulement les lignes où la condition est vraie. Opérateurs : <code>=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>&lt;&gt;</code> (différent).</p>
+<div class="ex"><pre class="exemple"><code>SELECT *
+FROM ARTICLE
+WHERE id_article = 5;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div><div class="ex"><pre class="exemple"><code>SELECT *
+FROM ARTICLE
+WHERE jetons &lt;= 2;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<p>Avec <code>AND</code>, les deux conditions doivent être vraies. Avec <code>OR</code>, une seule suffit. Le texte se met entre apostrophes : <code>'M'</code>.</p>
+<div class="ex"><pre class="exemple"><code>SELECT description, taille, couleur
+FROM ARTICLE
+WHERE id_categorie = 1 AND taille = 'M';</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div><div class="ex"><pre class="exemple"><code>SELECT *
+FROM ARTICLE
+WHERE couleur = 'noir';</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Essaie :</strong> remplace <code>'noir'</code> par <code>'Noir'</code>. Que se passe-t-il ? Avec <code>=</code>, les majuscules comptent.</div>
+</article>
+
+<article class="etape"><h3>LIKE : chercher un mot</h3>
+<p><code>LIKE</code> cherche du texte, sans tenir compte des majuscules. Le <strong>joker</strong> <code>%</code> remplace n’importe quels caractères :</p>
+<ul><li><code>'chandail%'</code> : commence par « chandail »</li><li><code>'%jean'</code> : finit par « jean »</li><li><code>'%jean%'</code> : contient « jean » n’importe où</li></ul>
+<div class="ex"><pre class="exemple"><code>SELECT *
+FROM ARTICLE
+WHERE description LIKE '%jean%';</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div><div class="ex"><pre class="exemple"><code>SELECT *
+FROM ARTICLE
+WHERE description LIKE 'chandail%';</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>À toi :</strong> choisis un mot (robe, hiver, laine…) et cherche-le dans les descriptions.</div>
+</article>
+
+<article class="etape"><h3>ORDER BY : trier</h3>
+<p><code>ORDER BY</code> trie les résultats : <code>ASC</code> du plus petit au plus grand (ou de A à Z), <code>DESC</code> du plus grand au plus petit.</p>
+<div class="ex"><pre class="exemple"><code>SELECT description, jetons
+FROM ARTICLE
+WHERE description LIKE '%jean%'
+ORDER BY jetons DESC;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div><div class="ex"><pre class="exemple"><code>SELECT description, jetons
+FROM ARTICLE
+WHERE description LIKE '%jean%'
+ORDER BY description ASC;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>GROUP BY : regrouper et calculer</h3>
+<p><code>GROUP BY</code> forme des groupes, puis une <strong>fonction</strong> calcule un résultat pour chaque groupe : <code>COUNT(*)</code> (nombre de lignes), <code>AVG()</code> (moyenne), <code>SUM()</code> (somme), <code>MIN()</code>, <code>MAX()</code>. <code>AS</code> donne un nom à la colonne calculée.</p>
+<div class="ex"><pre class="exemple"><code>SELECT id_categorie, COUNT(*) AS nb_articles
+FROM ARTICLE
+GROUP BY id_categorie;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div><div class="ex"><pre class="exemple"><code>SELECT taille, AVG(jetons) AS moyenne_jetons
+FROM ARTICLE
+GROUP BY taille;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Question :</strong> quelle taille coûte le plus de jetons en moyenne ? Trie le résultat pour le voir tout de suite.</div>
+</article>
+
+<article class="etape"><h3>JOIN : relier deux tables</h3>
+<p>ARTICLE contient <code>id_categorie</code>, un nombre. Le nom de la catégorie est dans la table CATEGORIE. <code>JOIN … ON</code> relie les lignes dont les identifiants correspondent.</p>
+<div class="ex"><pre class="exemple"><code>SELECT description, nom_categorie
+FROM ARTICLE
+JOIN CATEGORIE ON ARTICLE.id_categorie = CATEGORIE.id_categorie;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<p>Pour écrire moins, donne un <strong>alias</strong> (un surnom) à chaque table : <code>a</code> pour ARTICLE, <code>c</code> pour CATEGORIE.</p>
+<div class="ex"><pre class="exemple"><code>SELECT a.description, c.nom_categorie, a.jetons
+FROM ARTICLE a
+JOIN CATEGORIE c ON a.id_categorie = c.id_categorie
+WHERE c.nom_categorie = 'Chaussures';</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>Pour aller plus loin</h3>
+<p><strong>Deux JOIN :</strong> qui a réservé quoi ? La table RESERVATION relie un article et une carte de membre.</p>
+<div class="ex"><pre class="exemple"><code>SELECT r.jour, a.description, m.type_carte
+FROM RESERVATION r
+JOIN ARTICLE a ON r.id_article = a.id_article
+JOIN MEMBRE m ON r.code_carte = m.code_carte;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<p><strong>Des maths dans SQL :</strong> on peut calculer avec <code>+ - * /</code>. Dans ESMODE, un article perd un jeton après 4 semaines en ligne.</p>
+<div class="ex"><pre class="exemple"><code>SELECT description, jetons, jetons - 1 AS apres_rabais
+FROM ARTICLE
+WHERE semaines_en_ligne &gt;= 4;</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>Défis de la friperie</h3>
+<p>Écris ta requête dans l’éditeur, puis clique sur <strong>✔ Vérifier ma requête</strong>. Les noms des colonnes peuvent être différents, mais les données doivent être les bonnes.</p>
+<div class="defi" data-solution="SELECT nom_categorie, COUNT(*) AS nb_articles
+FROM ARTICLE a
+JOIN CATEGORIE c ON a.id_categorie = c.id_categorie
+GROUP BY c.id_categorie
+ORDER BY nb_articles DESC;"><h4>Défi 1 · L’inventaire</h4><p>La direction veut la liste des catégories (par nom) avec le nombre d’articles dans chacune, de la plus grande à la plus petite.</p><details><summary>Indices</summary><ul><li>Le nom des catégories est dans quelle table ?</li><li>Quelle fonction compte les lignes ?</li><li>Il faut un JOIN, un GROUP BY et un ORDER BY … DESC.</li></ul></details><p><button class="verifier plein petit" type="button">✔ Vérifier ma requête</button> <span class="verdict" aria-live="polite"></span></p><details><summary>Voir une solution</summary><pre><code>SELECT nom_categorie, COUNT(*) AS nb_articles
+FROM ARTICLE a
+JOIN CATEGORIE c ON a.id_categorie = c.id_categorie
+GROUP BY c.id_categorie
+ORDER BY nb_articles DESC;</code></pre></details></div>
+<div class="defi" data-solution="SELECT description, couleur, jetons
+FROM ARTICLE
+WHERE id_categorie = 3
+  AND couleur LIKE &#x27;%bleu%&#x27;
+  AND jetons &lt;= 3
+ORDER BY jetons ASC;"><h4>Défi 2 · Je veux du bleu</h4><p>Une élève cherche un manteau (catégorie 3) qui contient « bleu » dans sa couleur et qui coûte au plus 3 jetons. Affiche la description, la couleur et les jetons, du moins cher au plus cher.</p><details><summary>Indices</summary><ul><li>Trois conditions reliées par AND.</li><li>Utilise LIKE avec des % pour la couleur.</li><li>« Au plus 3 » s’écrit &lt;= 3.</li></ul></details><p><button class="verifier plein petit" type="button">✔ Vérifier ma requête</button> <span class="verdict" aria-live="polite"></span></p><details><summary>Voir une solution</summary><pre><code>SELECT description, couleur, jetons
+FROM ARTICLE
+WHERE id_categorie = 3
+  AND couleur LIKE '%bleu%'
+  AND jetons &lt;= 3
+ORDER BY jetons ASC;</code></pre></details></div>
+<div class="defi" data-solution="SELECT description, jetons, jetons - 1 AS nouveau_prix
+FROM ARTICLE
+WHERE semaines_en_ligne &gt;= 4 AND semaines_en_ligne &lt; 6;"><h4>Défi 3 · La règle des 4 semaines</h4><p>Liste les articles en ligne depuis au moins 4 semaines, mais moins de 6 (après 6 semaines, ils sont retirés). Affiche la description, les jetons et le nouveau prix (un jeton de moins).</p><details><summary>Indices</summary><ul><li>Deux conditions sur semaines_en_ligne.</li><li>Une colonne calculée : jetons - 1 AS nouveau_prix.</li></ul></details><p><button class="verifier plein petit" type="button">✔ Vérifier ma requête</button> <span class="verdict" aria-live="polite"></span></p><details><summary>Voir une solution</summary><pre><code>SELECT description, jetons, jetons - 1 AS nouveau_prix
+FROM ARTICLE
+WHERE semaines_en_ligne &gt;= 4 AND semaines_en_ligne &lt; 6;</code></pre></details></div>
+<div class="defi" data-solution="SELECT m.type_carte, COUNT(*) AS nb_reservations
+FROM RESERVATION r
+JOIN MEMBRE m ON r.code_carte = m.code_carte
+GROUP BY m.type_carte
+ORDER BY nb_reservations DESC;"><h4>Défi 4 · Qui réserve le plus ?</h4><p>Combien de réservations pour chaque type de carte (élève, famille, personnel) ? Du plus grand nombre au plus petit.</p><details><summary>Indices</summary><ul><li>Le type de carte est dans MEMBRE, les réservations dans RESERVATION.</li><li>Quelle colonne ont-elles en commun ?</li></ul></details><p><button class="verifier plein petit" type="button">✔ Vérifier ma requête</button> <span class="verdict" aria-live="polite"></span></p><details><summary>Voir une solution</summary><pre><code>SELECT m.type_carte, COUNT(*) AS nb_reservations
+FROM RESERVATION r
+JOIN MEMBRE m ON r.code_carte = m.code_carte
+GROUP BY m.type_carte
+ORDER BY nb_reservations DESC;</code></pre></details></div>
+<div class="defi" data-solution="SELECT SUM(a.jetons) AS total_jetons
+FROM RESERVATION r
+JOIN ARTICLE a ON r.id_article = a.id_article
+JOIN MEMBRE m ON r.code_carte = m.code_carte
+WHERE m.type_carte = &#x27;élève&#x27;;"><h4>Défi 5 · Bonus</h4><p>Combien de jetons au total les cartes élèves ont-elles dépensés pour leurs réservations ?</p><details><summary>Indices</summary><ul><li>Il faut relier trois tables.</li><li>SUM() additionne une colonne.</li></ul></details><p><button class="verifier plein petit" type="button">✔ Vérifier ma requête</button> <span class="verdict" aria-live="polite"></span></p><details><summary>Voir une solution</summary><pre><code>SELECT SUM(a.jetons) AS total_jetons
+FROM RESERVATION r
+JOIN ARTICLE a ON r.id_article = a.id_article
+JOIN MEMBRE m ON r.code_carte = m.code_carte
+WHERE m.type_carte = 'élève';</code></pre></details></div>
+</article>
+
+<article class="etape sans-num"><h3>Réfléchir aux données</h3>
+<p>Les données ne sont jamais neutres : il faut toujours se demander <strong>d’où elles viennent</strong> et <strong>qui les contrôle</strong>. Par exemple, au Canada, des recherches qui ont influencé les premières politiques de nutrition ont été menées sur des enfants autochtones dans les pensionnats, sans leur consentement.
+La chercheuse Abigail Echo-Hawk explique que c’est la communauté elle-même qui devrait décider quelles informations sont recueillies à son sujet.</p>
+<p>Remarque : la table MEMBRE ne contient aucun nom, seulement un code secret. Pourquoi est-ce un bon choix pour une friperie scolaire ? Quelles données sur toi les applications que tu utilises gardent-elles ?</p>
+</article>
+</div>
+<div class="colonne-ed"><section class="editeur" aria-label="Éditeur de code">
+<div class="ed-barre"><span class="titre">Ton code SQL</span><button id="reset" class="petit" type="button">Recommencer</button><button id="run" class="plein" type="button">▶ Exécuter</button></div>
+<textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Éditeur de code">SELECT *
+FROM ARTICLE;</textarea>
+<div class="etat" id="etat" aria-live="polite">Astuce : Ctrl+Entrée pour exécuter. Ton code est gardé dans ce navigateur.</div>
+<div class="resultat" id="resultat"></div><pre class="console" id="console" aria-live="polite"></pre></section></div>
+</div></main>
+<footer>Codage autoguidé · ESMO — activité adaptée par Mme Bernatchez à partir des ressources libres de <a href="https://www.canadalearningcode.ca/fr/">Canada en programmation / Canada Learning Code</a> (licence Creative Commons).</footer>
+<script type="text/sql" id="schema">
+CREATE TABLE CATEGORIE (id_categorie INTEGER PRIMARY KEY, nom_categorie TEXT);
+CREATE TABLE ARTICLE (id_article INTEGER PRIMARY KEY, description TEXT, id_categorie INTEGER, taille TEXT, couleur TEXT, jetons INTEGER, semaines_en_ligne INTEGER);
+CREATE TABLE MEMBRE (code_carte TEXT PRIMARY KEY, type_carte TEXT);
+CREATE TABLE RESERVATION (id_reservation INTEGER PRIMARY KEY, id_article INTEGER, code_carte TEXT, jour TEXT);
+INSERT INTO CATEGORIE VALUES (1, 'Chandails');
+INSERT INTO CATEGORIE VALUES (2, 'Pantalons');
+INSERT INTO CATEGORIE VALUES (3, 'Manteaux');
+INSERT INTO CATEGORIE VALUES (4, 'Robes et jupes');
+INSERT INTO CATEGORIE VALUES (5, 'Chaussures');
+INSERT INTO CATEGORIE VALUES (6, 'Accessoires');
+INSERT INTO ARTICLE VALUES (1, 'Chandail à capuchon', 1, 'M', 'gris', 3, 1);
+INSERT INTO ARTICLE VALUES (2, 'Chandail en tricot', 1, 'S', 'vert', 2, 5);
+INSERT INTO ARTICLE VALUES (3, 'T-shirt de groupe de musique', 1, 'L', 'noir', 2, 2);
+INSERT INTO ARTICLE VALUES (4, 'Chandail ESMO officiel', 1, 'M', 'bleu', 4, 0);
+INSERT INTO ARTICLE VALUES (5, 'Chemise à carreaux', 1, 'L', 'rouge', 3, 4);
+INSERT INTO ARTICLE VALUES (6, 'Blouse fleurie', 1, 'S', 'blanc', 2, 6);
+INSERT INTO ARTICLE VALUES (7, 'Chandail col roulé', 1, 'XS', 'noir', 2, 3);
+INSERT INTO ARTICLE VALUES (8, 'Coton ouaté de sport', 1, 'XL', 'bleu', 3, 7);
+INSERT INTO ARTICLE VALUES (9, 'Camisole à paillettes', 1, 'M', 'argent', 2, 1);
+INSERT INTO ARTICLE VALUES (10, 'Jean droit', 2, 'M', 'bleu', 3, 2);
+INSERT INTO ARTICLE VALUES (11, 'Jean large délavé', 2, 'S', 'bleu', 4, 4);
+INSERT INTO ARTICLE VALUES (12, 'Pantalon cargo', 2, 'L', 'kaki', 3, 5);
+INSERT INTO ARTICLE VALUES (13, 'Pantalon de jogging', 2, 'M', 'gris', 2, 1);
+INSERT INTO ARTICLE VALUES (14, 'Jean noir ajusté', 2, 'XS', 'noir', 3, 6);
+INSERT INTO ARTICLE VALUES (15, 'Short en jean', 2, 'M', 'bleu', 2, 3);
+INSERT INTO ARTICLE VALUES (16, 'Pantalon habillé', 2, 'L', 'noir', 3, 0);
+INSERT INTO ARTICLE VALUES (17, 'Manteau d''hiver', 3, 'L', 'bleu marine', 4, 2);
+INSERT INTO ARTICLE VALUES (18, 'Veste en jean', 3, 'M', 'bleu', 2, 4);
+INSERT INTO ARTICLE VALUES (19, 'Coupe-vent', 3, 'S', 'bleu ciel', 3, 1);
+INSERT INTO ARTICLE VALUES (20, 'Parka', 3, 'XL', 'noir', 5, 3);
+INSERT INTO ARTICLE VALUES (21, 'Veste en polar', 3, 'M', 'gris', 2, 6);
+INSERT INTO ARTICLE VALUES (22, 'Imperméable', 3, 'S', 'jaune', 3, 5);
+INSERT INTO ARTICLE VALUES (23, 'Robe d''été à fleurs', 4, 'S', 'jaune', 3, 2);
+INSERT INTO ARTICLE VALUES (24, 'Jupe plissée', 4, 'M', 'noir', 2, 4);
+INSERT INTO ARTICLE VALUES (25, 'Robe de soirée', 4, 'M', 'rouge', 5, 1);
+INSERT INTO ARTICLE VALUES (26, 'Jupe en jean', 4, 'S', 'bleu', 2, 7);
+INSERT INTO ARTICLE VALUES (27, 'Robe chandail', 4, 'L', 'gris', 3, 0);
+INSERT INTO ARTICLE VALUES (28, 'Bottes d''hiver', 5, '8', 'noir', 4, 3);
+INSERT INTO ARTICLE VALUES (29, 'Espadrilles', 5, '7', 'blanc', 3, 1);
+INSERT INTO ARTICLE VALUES (30, 'Sandales', 5, '6', 'brun', 2, 5);
+INSERT INTO ARTICLE VALUES (31, 'Souliers de soccer', 5, '9', 'noir', 3, 4);
+INSERT INTO ARTICLE VALUES (32, 'Tuque en laine', 6, 'unique', 'rouge', 2, 2);
+INSERT INTO ARTICLE VALUES (33, 'Foulard à motifs', 6, 'unique', 'vert', 2, 6);
+INSERT INTO ARTICLE VALUES (34, 'Sac à dos en toile', 6, 'unique', 'kaki', 3, 1);
+INSERT INTO MEMBRE VALUES ('K7Q2', 'élève');
+INSERT INTO MEMBRE VALUES ('M3TX', 'élève');
+INSERT INTO MEMBRE VALUES ('P9AF', 'élève');
+INSERT INTO MEMBRE VALUES ('R2LB', 'élève');
+INSERT INTO MEMBRE VALUES ('T8WD', 'élève');
+INSERT INTO MEMBRE VALUES ('B1YU', 'élève');
+INSERT INTO MEMBRE VALUES ('F4ZN', 'famille');
+INSERT INTO MEMBRE VALUES ('H6CJ', 'famille');
+INSERT INTO MEMBRE VALUES ('S5VE', 'personnel');
+INSERT INTO RESERVATION VALUES (1, 3, 'K7Q2', 'lundi');
+INSERT INTO RESERVATION VALUES (2, 10, 'K7Q2', 'lundi');
+INSERT INTO RESERVATION VALUES (3, 29, 'M3TX', 'mardi');
+INSERT INTO RESERVATION VALUES (4, 19, 'P9AF', 'mardi');
+INSERT INTO RESERVATION VALUES (5, 32, 'R2LB', 'mercredi');
+INSERT INTO RESERVATION VALUES (6, 13, 'T8WD', 'jeudi');
+INSERT INTO RESERVATION VALUES (7, 25, 'B1YU', 'vendredi');
+INSERT INTO RESERVATION VALUES (8, 17, 'F4ZN', 'lundi');
+INSERT INTO RESERVATION VALUES (9, 27, 'F4ZN', 'lundi');
+INSERT INTO RESERVATION VALUES (10, 28, 'H6CJ', 'jeudi');
+INSERT INTO RESERVATION VALUES (11, 16, 'S5VE', 'mardi');
+INSERT INTO RESERVATION VALUES (12, 34, 'S5VE', 'vendredi');
+</script><script src="atelier.js"></script>
+</body></html>

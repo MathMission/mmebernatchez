@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polygones et Python</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="atelier.css"></head>
+<body class="lang-py" data-mode="python" data-cle="polygones">
+<nav class="back"><a href="autoguide.html">← Activités autoguidées</a><a href="https://www.mmebernatchez.ca/index.html">Mme Bernatchez</a></nav>
+<header class="band top"><span class="cf" aria-hidden="true" style="top:22px;left:46%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span><span class="cf" aria-hidden="true" style="top:66px;left:55%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span><span class="cf" aria-hidden="true" style="bottom:28px;left:49%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span><span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span><span class="cf" aria-hidden="true" style="bottom:20px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span><span class="cf" aria-hidden="true" style="bottom:16px;right:12%;width:9px;height:9px;background:#FFC93C;border-radius:50%"></span><div class="wrap">
+<div><p class="fete">Fête du code · ESMO</p>
+<h1>Polygones et Python : trouve la régularité</h1><p>Programme Python pour calculer les angles des polygones réguliers, puis découvre la règle de la somme des angles intérieurs.</p><ul class="puces"><li class="langue">Python</li><li>9e–10e année</li><li>Environ 60 min</li><li>Variables · boucles · conditions</li></ul></div>
+<div class="illus"><svg viewBox="0 0 420 150" role="img" aria-label="Triangle, carré, pentagone, hexagone et octogone avec la somme de leurs angles"><polygon points="40.0,36.0 69.4,87.0 10.6,87.0" fill="#12A39A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><text x="40" y="134" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor" font-family="Fredoka,sans-serif">180°</text><polygon points="124.0,36.0 158.0,70.0 124.0,104.0 90.0,70.0" fill="#7B5CFA" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><text x="124" y="134" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor" font-family="Fredoka,sans-serif">360°</text><polygon points="208.0,36.0 240.3,59.5 228.0,97.5 188.0,97.5 175.7,59.5" fill="#FF7A3D" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><text x="208" y="134" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor" font-family="Fredoka,sans-serif">540°</text><polygon points="292.0,36.0 321.4,53.0 321.4,87.0 292.0,104.0 262.6,87.0 262.6,53.0" fill="#FFC93C" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><text x="292" y="134" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor" font-family="Fredoka,sans-serif">720°</text><polygon points="376.0,36.0 400.0,46.0 410.0,70.0 400.0,94.0 376.0,104.0 352.0,94.0 342.0,70.0 352.0,46.0" fill="#12A39A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><text x="376" y="134" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor" font-family="Fredoka,sans-serif">1080°</text></svg></div></div></header>
+<main class="band"><div class="wrap lab">
+<div class="etapes">
+<article class="etape sans-num"><h3>Avant de coder</h3>
+<p>Tu sais déjà que la somme des angles d’un triangle est 180°. Mais pour un pentagone ? Un décagone ? Un polygone à 100 côtés ?
+Dans cette activité, Python fait les calculs et dessine les polygones. <strong>Toi, tu cherches la régularité.</strong></p>
+<p>Garde une feuille ou ton cahier à côté pour noter tes observations. Notation utilisée :</p>
+<ul><li><strong>n</strong> : nombre de côtés du polygone régulier</li><li><strong>S</strong> : somme des angles intérieurs, en degrés</li></ul>
+<p>Comment ça marche : clique sur <em>↧ Mettre dans l’éditeur</em>, puis sur <em>▶ Exécuter</em>. Modifie ensuite le code pour expérimenter.</p>
+</article>
+
+<article class="etape"><h3>Dire bonjour à Python</h3>
+<p><code>print()</code> affiche un message dans la console. Une <strong>variable</strong> garde une valeur en mémoire : ici, <code>n</code> garde le nombre de côtés.
+Dans le code Python, le signe <code>=</code> veut dire « ranger cette valeur dans la variable ».</p>
+<div class="ex"><pre class="exemple"><code># Mon premier programme
+n = 5
+print("Un polygone régulier à", n, "côtés")
+dessiner_polygone(n)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Essaie :</strong> change le 5 pour 3, puis 8, puis 12. Que se passe-t-il ?</div>
+</article>
+
+<article class="etape"><h3>Calculer un angle</h3>
+<p>Imagine que tu marches autour d’un polygone régulier. À chaque sommet, tu tournes du même angle : l’<strong>angle extérieur</strong>.
+Après un tour complet, tu as tourné de 360° en tout. Donc chaque angle extérieur vaut 360 ÷ n.</p>
+<p>L’angle intérieur et l’angle extérieur forment une ligne droite : ils sont supplémentaires (180°).</p>
+<div class="ex"><pre class="exemple"><code>n = 5
+angle_ext = 360 / n
+angle_int = 180 - angle_ext
+print("Angle extérieur :", angle_ext, "°")
+print("Angle intérieur :", angle_int, "°")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Vérifie :</strong> avec n = 3, obtiens-tu 60° ? Avec n = 4, 90° ? Pourquoi est-ce logique ?</div>
+</article>
+
+<article class="etape"><h3>La somme des angles intérieurs</h3>
+<p>Un polygone régulier a n angles intérieurs, tous égaux. La somme, c’est donc n fois l’angle intérieur.</p>
+<div class="ex"><pre class="exemple"><code>n = 5
+angle_int = 180 - 360 / n
+somme = n * angle_int
+print("Somme des angles intérieurs :", somme, "°")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>Une boucle pour tout calculer</h3>
+<p>Au lieu de changer <code>n</code> à la main, une <strong>boucle <code>for</code></strong> répète le calcul pour n = 3, 4, 5… jusqu’à 10.
+<code>range(3, 11)</code> donne les nombres de 3 à 10 (le 11 n’est pas inclus).</p>
+<p>Les lignes décalées de 4 espaces (touche Tab) sont répétées à chaque tour de boucle : c’est l’<strong>indentation</strong>.</p>
+<div class="ex"><pre class="exemple"><code>print("côtés | angle intérieur | somme")
+for n in range(3, 11):
+    angle_int = 180 - 360 / n
+    somme = n * angle_int
+    print(n, "|", round(angle_int, 2), "|", round(somme))
+    dessiner_polygone(n)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Note dans ton cahier</strong> le tableau des valeurs de n et de S.</div>
+</article>
+
+<article class="etape"><h3>Trouver la régularité</h3>
+<p>Regarde ton tableau.</p>
+<ol><li>De combien augmente S chaque fois qu’on ajoute un côté ?</li>
+<li>La relation entre n et S est-elle linéaire ? Comment le sais-tu ?</li>
+<li>Écris une règle pour S en fonction de n.</li></ol>
+<details><summary>Un indice</summary><p>Choisis un sommet et trace toutes les diagonales qui en partent. Combien de triangles obtiens-tu dans un pentagone ? Dans un hexagone ? Dans un polygone à n côtés ?</p></details>
+<p>Quand tu as une règle, vérifie-la avec Python : remplace les <code>???</code> par ta règle (exemple d’écriture : <code>3 * (n + 1)</code>). La condition <code>if</code> compare le calcul et ta règle.</p>
+<div class="ex"><pre class="exemple"><code># Remplace ??? par ta règle, puis exécute
+for n in range(3, 21):
+    somme = round(n * (180 - 360 / n))
+    regle = ???
+    if somme == regle:
+        print(n, "côtés : ça marche !", regle)
+    else:
+        print(n, "côtés : différent…", somme, regle)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<details><summary>Voir la règle et la solution</summary><pre><code>for n in range(3, 21):
+    somme = round(n * (180 - 360 / n))
+    regle = 180 * (n - 2)
+    if somme == regle:
+        print(n, "côtés : ça marche !", regle)
+    else:
+        print(n, "côtés : différent…", somme, regle)</code></pre></details>
+</article>
+
+<article class="etape"><h3>Défis</h3>
+<div class="defi"><h4>Défi 1 · Mystère à 1800°</h4><p>Quel polygone a une somme des angles intérieurs de 1800° ? Utilise une boucle <code>while</code> (« tant que ») qui augmente n jusqu’à ce que la somme atteigne 1800°.</p><details><summary>Voir une solution</summary><pre><code>n = 3
+while 180 * (n - 2) &lt; 1800:
+    n = n + 1
+print("Le polygone a", n, "côtés")</code></pre></details></div>
+<div class="defi"><h4>Défi 2 · Presque un cercle</h4><p>Combien de côtés faut-il pour que l’angle intérieur atteigne 179° ? Dessine ce polygone : ressemble-t-il à un cercle ?</p><details><summary>Voir une solution</summary><pre><code>n = 3
+while 180 - 360 / n &lt; 179:
+    n = n + 1
+print("Il faut", n, "côtés")</code></pre></details></div>
+<div class="defi"><h4>Défi 3 · Ta propre fonction</h4><p>Crée une fonction <code>somme_angles(n)</code> avec <code>def</code> et <code>return</code>, puis calcule la somme pour 100 côtés et pour 1000 côtés.</p><details><summary>Voir une solution</summary><pre><code>def somme_angles(n):
+    return 180 * (n - 2)
+
+print(somme_angles(100))
+print(somme_angles(1000))</code></pre></details></div>
+<div class="defi"><h4>Défi 4 · Angles impossibles</h4><p>Existe-t-il un polygone régulier dont l’angle intérieur est 100° ? Écris un programme qui affiche tous les angles intérieurs entiers possibles. Indice : <code>%</code> donne le reste d’une division.</p><details><summary>Voir une solution</summary><pre><code>for angle in range(60, 180):
+    ext = 180 - angle
+    if 360 % ext == 0:
+        n = 360 // ext
+        print(angle, "° → polygone régulier à", n, "côtés")</code></pre></details></div>
+</article>
+
+<article class="etape sans-num"><h3>Pour aller plus loin</h3>
+<p>Cette activité vient de la Semaine Canada en programmation 2018 : une classe de mathématiques du Collège français a découvert cette régularité avec Python et a été la seule école secondaire de l’Ontario à gagner un prix.</p>
+<p>Et toi ? Explique dans tes mots pourquoi la règle fonctionne, en utilisant les triangles.</p>
+</article>
+</div>
+<div class="colonne-ed"><section class="editeur" aria-label="Éditeur de code">
+<div class="ed-barre"><span class="titre">Ton code Python</span><button id="reset" class="petit" type="button">Recommencer</button><button id="run" class="plein" type="button">▶ Exécuter</button></div>
+<textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Éditeur de code"># Mon premier programme
+n = 5
+print("Un polygone régulier à", n, "côtés")
+dessiner_polygone(n)</textarea>
+<div class="etat" id="etat" aria-live="polite">Astuce : Ctrl+Entrée pour exécuter. Ton code est gardé dans ce navigateur.</div>
+<div class="graph" id="graph"></div><pre class="console" id="console" aria-live="polite"></pre></section></div>
+</div></main>
+<footer>Codage autoguidé · ESMO — activité adaptée par Mme Bernatchez à partir des ressources libres de <a href="https://www.canadalearningcode.ca/fr/">Canada en programmation / Canada Learning Code</a> (licence Creative Commons).</footer>
+<script src="atelier.js"></script>
+</body></html>

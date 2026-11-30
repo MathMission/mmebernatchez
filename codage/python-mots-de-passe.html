@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Générateur de mot de passe</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="atelier.css"></head>
+<body class="lang-py" data-mode="python" data-cle="motsdepasse">
+<nav class="back"><a href="autoguide.html">← Activités autoguidées</a><a href="https://www.mmebernatchez.ca/index.html">Mme Bernatchez</a></nav>
+<header class="band top"><span class="cf" aria-hidden="true" style="top:22px;left:46%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span><span class="cf" aria-hidden="true" style="top:66px;left:55%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span><span class="cf" aria-hidden="true" style="bottom:28px;left:49%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span><span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span><span class="cf" aria-hidden="true" style="bottom:20px;left:3%;width:14px;height:6px;background:#7B5CFA;transform:rotate(-20deg)"></span><span class="cf" aria-hidden="true" style="bottom:16px;right:12%;width:9px;height:9px;background:#FFC93C;border-radius:50%"></span><div class="wrap">
+<div><p class="fete">Fête du code · ESMO</p>
+<h1>Programmer des mots : un générateur de mot de passe</h1><p>Programme Python pour transformer un mot de passe faible en mot de passe plus fort, puis réfléchis à ce qui rend un mot de passe vraiment sécuritaire.</p><ul class="puces"><li class="langue">Python</li><li>13 ans et +</li><li>Environ 60 min</li><li>Entrées · boucles · conditions · listes</li></ul></div>
+<div class="illus"><svg viewBox="0 0 420 170" role="img" aria-label="Le mot HelloWorld devient He1!oWor!d">
+<g font-family="JetBrains Mono,monospace" font-size="26" text-anchor="middle">
+<rect x="20" y="16" width="380" height="50" rx="10" fill="#FFF1C7" stroke="#1a1a1a" stroke-width="2"/>
+<text x="210" y="50" fill="#1a1a1a">HelloWorld</text>
+<path d="M210 74 v34" stroke="#7B5CFA" stroke-width="4"/><path d="M198 100 l12 14 l12 -14" fill="none" stroke="#7B5CFA" stroke-width="4" stroke-linejoin="round"/>
+<rect x="20" y="118" width="380" height="50" rx="10" fill="#12A39A" stroke="#1a1a1a" stroke-width="2"/>
+<text x="210" y="152" fill="#fff">He<tspan fill="#FFC93C">1!</tspan>oWor<tspan fill="#FFC93C">!</tspan>d</text></g></svg></div></div></header>
+<main class="band"><div class="wrap lab">
+<div class="etapes">
+<article class="etape sans-num"><h3>Avant de coder : qu’est-ce qu’un mot de passe fort ?</h3>
+<p>Classe ces mots de passe du plus faible au plus fort, dans ta tête ou sur une feuille :
+<code>soleil</code> · <code>Soleil2009</code> · <code>s0l3il!</code> · <code>girafe-tambour-neige-42</code></p>
+<p>Un mot de passe fort mélange des <strong>mots</strong>, des <strong>nombres</strong> et des <strong>caractères spéciaux</strong>, et il est <strong>long</strong>.
+Aujourd’hui, tu programmes un générateur qui transforme un mot de passe faible en mot de passe plus fort.</p>
+<p class="attention"><strong>Important :</strong> n’écris jamais ton vrai mot de passe dans cette activité. Invente des exemples.</p>
+</article>
+
+<article class="etape"><h3>Dire « salut »</h3>
+<p><code>print()</code> affiche dans la console ce qui est entre les guillemets.</p>
+<div class="ex"><pre class="exemple"><code>print("Hello World!")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>Planifier avec des commentaires</h3>
+<p>Le programme va : 1) demander un mot de passe faible, 2) en générer un fort, 3) l’afficher.
+Écris ces étapes en <strong>commentaires</strong> : les lignes qui commencent par <code>#</code> sont lues par les humains, l’ordinateur les ignore.</p>
+<div class="ex"><pre class="exemple"><code># Dire à l'ordinateur de demander un mot de passe faible
+# Dire à l'ordinateur de générer un mot de passe fort
+# Dire à l'ordinateur d'afficher le mot de passe fort</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Pourquoi</strong> écrire du code seulement pour les humains ? Qui d’autre pourrait lire ton code ?</div>
+</article>
+
+<article class="etape"><h3>Demander le mot de passe faible</h3>
+<p><code>input()</code> pose une question à la personne qui utilise le programme. Ici, la réponse vient de la case <strong>« Réponses à input() »</strong> sous l’éditeur : écris-y un mot de passe inventé.</p>
+<p>On range la réponse dans une <strong>variable</strong>, <code>motdepasse_faible</code>. On crée aussi une <strong>chaîne vide</strong>, <code>""</code>, qui va contenir le nouveau mot de passe.
+Le texte entre guillemets est une <strong>chaîne de caractères</strong>.</p>
+<div class="ex"><pre class="exemple"><code># Dire à l'ordinateur de demander un mot de passe faible
+motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+
+print("Tu as écrit :", motdepasse_faible)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<p>Documentation (en français avec le globe en haut) : <a href="https://www.w3schools.com/python/python_user_input.asp">W3Schools · input()</a></p>
+</article>
+
+<article class="etape"><h3>Lire chaque caractère avec une boucle</h3>
+<p>Un mot est une suite de caractères. Une boucle <code>for</code> lit les caractères un par un. Avec « HelloWorld », <code>ancien_caractere</code> vaut « H », puis « e », puis « l »…</p>
+<p>Les lignes dans la boucle sont décalées de 4 espaces : c’est l’<strong>indentation</strong>.</p>
+<div class="ex"><pre class="exemple"><code>motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+
+# Dire à l'ordinateur de générer un mot de passe fort
+for ancien_caractere in motdepasse_faible:
+    print(ancien_caractere)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+</article>
+
+<article class="etape"><h3>Prendre une décision avec <code>if</code></h3>
+<p>Une <strong>condition</strong> est vraie ou fausse. Avec <code>if</code>, le code décalé s’exécute seulement si la condition est vraie.
+Attention : <code>==</code> compare, alors que <code>=</code> range une valeur.</p>
+<div class="ex"><pre class="exemple"><code>motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+
+for ancien_caractere in motdepasse_faible:
+    if ancien_caractere == "l":
+        print("J'ai trouvé un l !")</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Essaie :</strong> combien de fois le message s’affiche-t-il avec « HelloWorld » ? Et avec ton propre mot ?</div>
+</article>
+
+<article class="etape"><h3>Remplacer au hasard avec une liste</h3>
+<p>Une <strong>liste</strong>, entre crochets, garde plusieurs valeurs. On veut que Python en choisisse une <strong>au hasard</strong>.
+Le hasard est difficile à programmer, alors on <strong>importe</strong> le module <code>random</code>, écrit par d’autres programmeurs.</p>
+<p><code>random.choice(options)</code> choisit un élément de la liste. On l’ajoute à la fin de <code>motdepasse_fort</code> avec <code>+</code>.</p>
+<div class="ex"><pre class="exemple"><code>import random
+
+motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+
+for ancien_caractere in motdepasse_faible:
+    if ancien_caractere == "l":
+        options = ["1", "l", "!"]
+        nouveau_caractere = random.choice(options)
+        motdepasse_fort = motdepasse_fort + nouveau_caractere
+
+print(motdepasse_fort)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Joue à l’ordinateur :</strong> avec « HelloWorld », qu’affiche ce programme ? Pourquoi manque-t-il des lettres ?</div>
+</article>
+
+<article class="etape"><h3>Garder les autres caractères avec <code>else</code></h3>
+<p><code>else</code> (« sinon ») s’exécute quand la condition du <code>if</code> est fausse. Ici, on garde le caractère tel quel. On ajoute aussi un message d’accueil.</p>
+<div class="ex"><pre class="exemple"><code>import random
+
+print("Bienvenue au générateur de mot de passe fort !")
+
+# Demander un mot de passe faible
+motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+
+# Générer un mot de passe fort
+for ancien_caractere in motdepasse_faible:
+    if ancien_caractere == "l":
+        options = ["1", "l", "!"]
+        nouveau_caractere = random.choice(options)
+        motdepasse_fort = motdepasse_fort + nouveau_caractere
+    else:
+        motdepasse_fort = motdepasse_fort + ancien_caractere
+
+# Afficher le mot de passe fort
+print("Ton mot de passe fort est : " + motdepasse_fort)</code></pre><button class="charger petit" type="button">↧ Mettre dans l’éditeur</button></div>
+<div class="question"><strong>Exécute plusieurs fois.</strong> Obtiens-tu toujours le même mot de passe ? Pourquoi ?</div>
+</article>
+
+<article class="etape"><h3>Défis</h3>
+<div class="defi"><h4>Défi 1 · Plus de remplacements avec <code>elif</code></h4><p>Remplace aussi les « o » (par 0, o ou O) et les « e » (par 3, E ou e). <code>elif</code> veut dire « sinon, si… » et se place entre <code>if</code> et <code>else</code>.</p><details><summary>Voir une solution</summary><pre><code>import random
+
+print("Bienvenue au générateur de mot de passe fort !")
+motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+
+for ancien_caractere in motdepasse_faible:
+    if ancien_caractere == "l":
+        options = ["1", "l", "!"]
+        nouveau_caractere = random.choice(options)
+        motdepasse_fort = motdepasse_fort + nouveau_caractere
+    elif ancien_caractere == "o":
+        options = ["0", "o", "O"]
+        nouveau_caractere = random.choice(options)
+        motdepasse_fort = motdepasse_fort + nouveau_caractere
+    elif ancien_caractere == "e":
+        options = ["3", "E", "e"]
+        nouveau_caractere = random.choice(options)
+        motdepasse_fort = motdepasse_fort + nouveau_caractere
+    else:
+        motdepasse_fort = motdepasse_fort + ancien_caractere
+
+print("Ton mot de passe fort est : " + motdepasse_fort)</code></pre></details></div>
+<div class="defi"><h4>Défi 2 · La longueur compte</h4><p>Avec <code>len()</code>, avertis la personne si son mot de passe a moins de 12 caractères. Ensuite, ajoute un symbole et un nombre au hasard à la fin (<code>random.randint(10, 99)</code>).</p><details><summary>Voir une solution</summary><pre><code>import random
+
+motdepasse_faible = input("Écris un mot de passe faible : ")
+
+if len(motdepasse_faible) &lt; 12:
+    print("Attention : ton mot de passe a seulement", len(motdepasse_faible), "caractères.")
+
+symboles = ["!", "?", "#", "$", "%", "&amp;"]
+motdepasse_fort = motdepasse_faible + random.choice(symboles) + str(random.randint(10, 99))
+print("Ton mot de passe fort est : " + motdepasse_fort)</code></pre></details></div>
+<div class="defi"><h4>Défi 3 · Un dictionnaire de remplacements</h4><p>Pour aller plus loin : un <strong>dictionnaire</strong> associe chaque lettre à sa liste d’options. Ton code devient plus court et facile à modifier.</p><details><summary>Voir une solution</summary><pre><code>import random
+
+substitutions = {
+    "l": ["1", "l", "!"],
+    "o": ["0", "o", "O"],
+    "e": ["3", "E", "e"],
+    "a": ["@", "a", "A"],
+    "s": ["$", "s", "S"],
+}
+
+motdepasse_faible = input("Écris un mot de passe faible : ")
+motdepasse_fort = ""
+for ancien_caractere in motdepasse_faible:
+    if ancien_caractere in substitutions:
+        motdepasse_fort = motdepasse_fort + random.choice(substitutions[ancien_caractere])
+    else:
+        motdepasse_fort = motdepasse_fort + ancien_caractere
+print(motdepasse_fort)</code></pre></details></div>
+</article>
+
+<article class="etape sans-num"><h3>Réfléchir comme une ou un spécialiste en cybersécurité</h3>
+<p>Les pirates connaissent les remplacements comme l → 1 ou o → 0, et leurs logiciels les essaient automatiquement. Ton générateur rend-il vraiment un mot de passe impossible à deviner ?</p>
+<p>Compare <code>He1!oWor!d</code> et <code>girafe-tambour-neige-42</code>. Lequel est le plus facile à retenir ? Lequel est le plus long ? Aujourd’hui, les spécialistes recommandent souvent une <strong>phrase de passe</strong> : plusieurs mots au hasard, différente pour chaque compte.</p>
+</article>
+</div>
+<div class="colonne-ed"><section class="editeur" aria-label="Éditeur de code">
+<div class="ed-barre"><span class="titre">Ton code Python</span><button id="reset" class="petit" type="button">Recommencer</button><button id="run" class="plein" type="button">▶ Exécuter</button></div>
+<textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Éditeur de code">print("Hello World!")</textarea>
+<div class="entrees"><label for="stdin">Réponses à <code>input()</code> — une par ligne</label><textarea id="stdin" spellcheck="false">HelloWorld</textarea></div><div class="etat" id="etat" aria-live="polite">Astuce : Ctrl+Entrée pour exécuter. Ton code est gardé dans ce navigateur.</div>
+<div class="graph" id="graph"></div><pre class="console" id="console" aria-live="polite"></pre></section></div>
+</div></main>
+<footer>Codage autoguidé · ESMO — activité adaptée par Mme Bernatchez à partir des ressources libres de <a href="https://www.canadalearningcode.ca/fr/">Canada en programmation / Canada Learning Code</a> (licence Creative Commons).</footer>
+<script src="atelier.js"></script>
+</body></html>
