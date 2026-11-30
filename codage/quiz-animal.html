@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quel animal es-tu ? · Codage · Mme Bernatchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: self-guided creative workshop in the Fête du code style, same family as Chatons partout
+   IDEA: the quiz students build, playable at the top, with its points shown behind the scenes
+   PICTURE: a working personality quiz beside live point bars for each animal
+   COLOUR and TYPE: white, ink, turquoise, purple, orange, yellow; Fredoka titles, Nunito body
+   LAYOUT: hero, mini-lesson, five phases of numbered steps, bonus, troubleshooting */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--teal:#12A39A;--tealDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;
+--card:light-dark(#ffffff,#1d2023);--line:light-dark(#e6e6e6,#30343a);--code:light-dark(#1a1a1a,#0b0c0d);--tip:light-dark(#FFF1C7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}
+.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:var(--yellow)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.hero h1 .t{color:var(--purple)}.hero h1 .x{color:var(--orange)}
+.hero p{font-size:17px;max-width:46ch}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{border:2px solid var(--teal);border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif;transform:rotate(-2deg)}
+.meta span:nth-child(2){border-color:var(--purple);transform:rotate(1.5deg)}.meta span:nth-child(3){border-color:var(--orange);transform:rotate(2deg)}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--tip)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+.lead{font-size:17px;max-width:68ch}
+.phase{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;background:var(--teal);color:#fff;font:700 15px Fredoka,sans-serif}
+.phase.p2{background:var(--purple)}.phase.p3{background:var(--orange)}.phase.p4{background:var(--yellow);color:#1a1a1a}.phase.p5{background:#1a1a1a}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.idea b.n{width:40px;height:40px;border-radius:12px;border:2px dashed var(--teal);color:var(--tealDeep);display:grid;place-items:center;font:700 20px Fredoka,sans-serif}
+.idea p{margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.step:nth-of-type(3n+2) .num{background:var(--purple)}.step:nth-of-type(3n) .num{background:var(--orange)}
+.step p{margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);color:#f3f3f3}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;font:600 14px "JetBrains Mono",monospace;background:#000;color:var(--yellow);min-height:44px}
+.copy{font:700 14px Nunito,sans-serif;border:0;border-radius:8px;background:var(--teal);color:#fff;padding:10px 16px;min-height:40px;cursor:pointer;flex:none}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre.wrapit{white-space:pre-wrap;word-break:break-all}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:#8fd19e}.q{background:var(--yellow);color:#1a1a1a;border-radius:4px;padding:0 3px}
+.read{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:12px 0}
+.read h4{margin:0 0 4px;font:700 17px Fredoka,sans-serif}
+.read ul{margin:0;padding-left:18px}.read li{margin:4px 0}
+.tip{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.tip strong{color:var(--tealDeep)}
+.alt .tip{background:var(--card)}
+.warn{border:2px solid var(--orange);background:var(--card)}
+.warn strong{color:var(--orange)}
+kbd{font:700 13px Nunito,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:var(--card)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px Fredoka,sans-serif}
+td:first-child{white-space:nowrap}
+.editors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.ed{border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.ed .bar{padding:8px 12px;font:700 14px Nunito,sans-serif;background:var(--tip)}
+.ed pre{font-size:13.5px}
+.ed.plain pre{background:#fff;color:#111}
+.ed.ide pre{background:#1e1e1e;color:#d4d4d4}
+.t1{color:#569cd6}.t2{color:#9cdcfe}.t3{color:#ce9178}.t4{color:#6a9955}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:12px 0}
+.pick{display:grid;grid-template-columns:auto auto;gap:10px 12px;align-items:center;justify-content:start}
+.pick label{font-weight:800}
+.pick input{width:64px;height:44px;border:2px solid var(--line);border-radius:10px;padding:2px;background:var(--card);cursor:pointer}
+.preview{border-radius:12px;border:2px solid var(--line);padding:18px;font-family:Arial,sans-serif;min-height:170px}
+.preview h1{font:700 26px Arial,sans-serif;margin:0 0 6px}.preview h2{font:700 18px Arial,sans-serif;margin:10px 0 4px}.preview p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font:700 13px "JetBrains Mono",monospace;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips i{display:inline-block;width:18px;height:18px;border-radius:5px}
+.out{font:600 14px Nunito,sans-serif;color:var(--soft);min-height:1.5em}
+.makeband{background:var(--purple);color:#fff}
+.makeband .step{border-color:rgba(255,255,255,.25)}
+.makeband code{background:rgba(255,255,255,.18);color:#fff}.makeband pre code{background:none}
+.makeband .tip{background:rgba(255,255,255,.14)}.makeband .tip strong{color:var(--yellow)}
+.makeband .warn{border-color:var(--yellow)}.makeband .warn strong{color:var(--yellow)}
+.makeband .read{border-color:var(--yellow)}
+.makeband a{color:var(--yellow)}
+.makeband .num,.makeband .step:nth-of-type(n) .num{background:var(--yellow);color:#1a1a1a}
+.fix dt{font-weight:800;margin-top:14px}.fix dd{margin:4px 0 0;color:var(--soft)}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--tealDeep);outline-offset:2px}
+@media(max-width:600px){.hero .wrap,.builder{grid-template-columns:1fr}.fig{min-height:250px}.step{grid-template-columns:1fr;gap:8px}td:first-child{white-space:normal}table{font-size:14px}}
+
+.demo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.quiz{background:#FFF1C7;color:#1a1a1a;border:3px solid #1a1a1a;border-radius:18px;padding:18px;text-align:center;font-family:Arial,sans-serif;box-shadow:8px 10px 0 rgba(123,92,250,.25)}
+.quiz h4{margin:0 0 4px;color:#7B5CFA;font:700 22px Arial,sans-serif}
+.quiz .qq{font:700 18px Arial,sans-serif;margin:6px 0 10px;min-height:2.4em}
+.quiz button{display:block;width:100%;margin:8px 0;padding:11px;font:600 16px Arial,sans-serif;border:0;border-radius:12px;background:#12A39A;color:#fff;cursor:pointer;min-height:44px}
+.quiz button:hover{background:#0E7F78}
+.quiz .res{font:700 17px Arial,sans-serif;margin:8px 0 0;min-height:1.4em}
+.behind{background:var(--card);border:2px dashed var(--purple);border-radius:14px;padding:12px 16px}
+.behind b{font:600 15px Fredoka,sans-serif}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 1.5em;gap:8px;align-items:center;font:700 14px "JetBrains Mono",monospace;margin:4px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--purple);width:0;transition:width .3s}
+.bar i.w{background:var(--orange)}
+.themes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.themes span{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font:600 15px Fredoka,sans-serif;background:var(--card)}
+.match{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.match div{background:var(--card);border:2px solid var(--orange);border-radius:12px;padding:10px;font-size:14px}
+.match code{font-size:12.5px}
+@media(max-width:600px){.match{grid-template-columns:1fr}}
+.makeband .themes span{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+.makeband .match div{background:rgba(255,255,255,.14);border-color:var(--yellow);color:#fff}
+</style>
+</head>
+<body>
+
+<div class="back"><a href="./">&larr; Codage</a><a href="../index.html">Mme Bernatchez</a></div>
+
+<header class="band hero">
+  <span class="cf" aria-hidden="true" style="top:24px;left:44%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:70px;left:52%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span>
+  <span class="cf" aria-hidden="true" style="bottom:30px;left:47%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span>
+  <div class="wrap">
+    <div>
+      <p class="badge">Codage autoguidé · ESMO</p>
+      <h1>Crée ton <span class="t">quiz</span> «&nbsp;Quel animal es-tu&nbsp;?&nbsp;»<span class="x">!</span></h1>
+      <p>Joue à ce quiz, puis apprends à le coder toi-même en JavaScript. À la fin, tu le transformes en <em>ton</em> quiz&nbsp;: quelle saison, quel sport, quel personnage es-tu&nbsp;? Tes amis pourront y jouer.</p>
+      <div class="meta"><span>HTML · CSS · JavaScript</span><span>Bloc-notes</span><span>Environ 75 min</span></div>
+    </div>
+    <div class="demo">
+      <div class="quiz" aria-live="polite">
+        <h4>Quel animal es-tu ?</h4>
+        <div class="qq" id="dq"></div>
+        <div id="dr"></div>
+        <div class="res" id="dres"></div>
+      </div>
+      <div class="behind"><b>Dans les coulisses&nbsp;: la variable <code>points</code></b><div id="bars"></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#lecon">Mini-leçon</a>
+  <a href="#phase1">1 · Une question</a>
+  <a href="#phase2">2 · Les points</a>
+  <a href="#phase3">3 · Plus de questions</a>
+  <a href="#phase4">4 · Le résultat</a>
+  <a href="#phase5">5 · Ton quiz</a>
+  <a href="#depannage">Dépannage</a>
+</nav>
+
+<main>
+<section class="band" id="lecon"><div class="wrap">
+  <h2>Mini-leçon&nbsp;: comment marche un quiz&nbsp;?</h2>
+  <p class="lead">Joue au quiz en haut de la page et regarde les barres. Chaque réponse donne <strong>1 point</strong> à un animal. À la fin, l'animal qui a le plus de points, c'est toi&nbsp;! Pour coder ça, il te faut 4 idées&nbsp;:</p>
+  <div class="idea"><b class="n">1</b><div>
+    <h3>Une variable garde une valeur</h3>
+    <p>Une <strong>variable</strong>, c'est une boîte avec un nom. Notre boîte <code>points</code> garde le score de chaque animal&nbsp;: <code>{ chat: 0, chien: 0, … }</code>.</p>
+  </div></div>
+  <div class="idea"><b class="n">2</b><div>
+    <h3>Un événement déclenche du code</h3>
+    <p>Un clic sur un bouton est un <strong>événement</strong>. Avec <code>onclick</code>, on dit au navigateur quoi faire quand on clique.</p>
+  </div></div>
+  <div class="idea"><b class="n">3</b><div>
+    <h3>Une fonction regroupe des instructions</h3>
+    <p>Une <strong>fonction</strong> est un bloc de code avec un nom, comme <code>choisir()</code>. On l'écrit une fois et on l'utilise autant qu'on veut.</p>
+  </div></div>
+  <div class="idea"><b class="n">4</b><div>
+    <h3>Une condition fait un choix</h3>
+    <p><code>if</code> veut dire «&nbsp;si&nbsp;». <em>Si</em> il reste des questions, on affiche la suivante. <em>Sinon</em> (<code>else</code>), on montre le résultat.</p>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="phase1" style="background:var(--tip)"><div class="wrap">
+  <p class="phase">Phase 1</p>
+  <h2>Une question, quatre boutons</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Crée ton fichier</h3>
+    <p>Crée un dossier <code>mon-quiz</code> sur le Bureau. Ouvre le Bloc-notes, colle ce code, puis <strong>Fichier → Enregistrer sous</strong>&nbsp;: <code>quiz.html</code>, type <strong>Tous les fichiers</strong>, encodage <strong>UTF-8</strong>.</p>
+    <div class="codebox"><div class="codehead">quiz.html<button class="copy" data-t="k_p1">Copier</button></div><pre><code id="k_p1">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Quel animal es-tu ?&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FFF1C7;
+      color: #1A1A1A;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #7B5CFA; }
+    <span class="c">/* Les boutons de réponse */</span>
+    button {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 10px auto;
+      padding: 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #12A39A;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background-color: #0E7F78; }
+    #resultat { font-size: 22px; font-weight: bold; margin-top: 20px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  <span class="c">&lt;!-- Le titre du quiz --&gt;</span>
+  &lt;h1&gt;Quel animal es-tu ?&lt;/h1&gt;
+
+  <span class="c">&lt;!-- La question --&gt;</span>
+  &lt;h2 id="question"&gt;Quel est ton samedi idéal ?&lt;/h2&gt;
+
+  <span class="c">&lt;!-- Les réponses : onclick dit quoi faire quand on clique --&gt;</span>
+  &lt;div id="reponses"&gt;
+    &lt;button onclick="choisir('chat')"&gt;Une sieste au soleil&lt;/button&gt;
+    &lt;button onclick="choisir('chien')"&gt;Jouer dehors avec mes amis&lt;/button&gt;
+    &lt;button onclick="choisir('dauphin')"&gt;Nager à la plage&lt;/button&gt;
+    &lt;button onclick="choisir('hibou')"&gt;Lire un bon livre&lt;/button&gt;
+  &lt;/div&gt;
+
+  <span class="c">&lt;!-- Ici, le JavaScript va écrire le résultat --&gt;</span>
+  &lt;p id="resultat"&gt;&lt;/p&gt;
+
+  &lt;script&gt;
+    <span class="c">// Une fonction : un bloc de code qui s'exécute quand on l'appelle</span>
+    function choisir(animal) {
+      document.getElementById("resultat").textContent = "Tu as choisi : " + animal;
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Ouvre-le et clique</h3>
+    <p>Double-clique sur <code>quiz.html</code>. Clique sur une réponse&nbsp;: le texte «&nbsp;Tu as choisi&nbsp;: …&nbsp;» apparaît. C'est ton premier événement&nbsp;!</p>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>onclick="choisir('chat')"</code>&nbsp;: quand on clique, on appelle la fonction <code>choisir</code> en lui donnant le mot <code>'chat'</code>.</li>
+      <li><code>function choisir(animal)</code>&nbsp;: la fonction reçoit ce mot dans sa variable <code>animal</code>.</li>
+      <li><code>document.getElementById("resultat")</code>&nbsp;: trouve la balise qui a <code>id="resultat"</code>. <code>.textContent =</code> change son texte.</li>
+      <li>Le <code>+</code> colle deux textes ensemble&nbsp;: <code>"Tu as choisi : " + animal</code>.</li>
+    </ul></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="phase2"><div class="wrap">
+  <p class="phase p2">Phase 2</p>
+  <h2>Compter les points</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Remplace ton script</h3>
+    <p>Dans <code>quiz.html</code>, sélectionne tout de <code>&lt;script&gt;</code> jusqu'à <code>&lt;/script&gt;</code> et remplace-le par ceci&nbsp;:</p>
+    <div class="codebox"><div class="codehead">quiz.html — le script<button class="copy" data-t="k_p2">Copier</button></div><pre><code id="k_p2">  &lt;script&gt;
+    <span class="c">// Une variable qui garde les points de chaque animal (tout commence à 0)</span>
+    let points = { chat: 0, chien: 0, dauphin: 0, hibou: 0 };
+
+    function choisir(animal) {
+      <span class="c">// On ajoute 1 point à l'animal choisi</span>
+      points[animal] = points[animal] + 1;
+
+      <span class="c">// On affiche tous les points pour voir ce qui se passe</span>
+      document.getElementById("resultat").textContent =
+        "chat : " + points.chat + " · chien : " + points.chien +
+        " · dauphin : " + points.dauphin + " · hibou : " + points.hibou;
+    }
+  &lt;/script&gt;</code></pre></div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Clique plusieurs fois</h3>
+    <p>Enregistre et rafraîchis (<kbd>F5</kbd>). Clique plusieurs fois sur les réponses&nbsp;: les points montent&nbsp;!</p>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>let points = { … }</code>&nbsp;: une variable qui contient 4 scores, un par animal.</li>
+      <li><code>points[animal] = points[animal] + 1</code>&nbsp;: «&nbsp;le nouveau score, c'est l'ancien score plus 1&nbsp;».</li>
+      <li><code>points.chat</code>&nbsp;: lit le score du chat.</li>
+    </ul></div>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="phase3" style="background:var(--tip)"><div class="wrap">
+  <p class="phase p3">Phase 3</p>
+  <h2>Plusieurs questions</h2>
+  <p class="lead">Un vrai quiz a plusieurs questions. Au lieu d'écrire chaque bouton à la main, on met les questions dans une <strong>liste</strong> et le JavaScript crée les boutons pour nous.</p>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Vide la zone des réponses</h3>
+    <p>Remplace tout le bloc <code>&lt;div id="reponses"&gt; … &lt;/div&gt;</code> (avec ses 4 boutons) par&nbsp;:</p>
+    <div class="codebox"><div class="codehead">quiz.html — dans le body<button class="copy" data-t="k_p3html">Copier</button></div><pre><code id="k_p3html">  <span class="c">&lt;!-- Les boutons seront créés par le JavaScript --&gt;</span>
+  &lt;div id="reponses"&gt;&lt;/div&gt;</code></pre></div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Remplace ton script</h3>
+    <div class="codebox"><div class="codehead">quiz.html — le script<button class="copy" data-t="k_p3">Copier</button></div><pre><code id="k_p3">  &lt;script&gt;
+    <span class="c">// La liste des questions. Chaque réponse donne 1 point à un animal.</span>
+    const questions = [
+      {
+        texte: "Quel est ton samedi idéal ?",
+        reponses: [
+          { texte: "Une sieste au soleil", animal: "chat" },
+          { texte: "Jouer dehors avec mes amis", animal: "chien" },
+          { texte: "Nager à la plage", animal: "dauphin" },
+          { texte: "Lire un bon livre", animal: "hibou" }
+        ]
+      },
+      {
+        texte: "Quelle est ta collation préférée ?",
+        reponses: [
+          { texte: "Un bol de céréales", animal: "chat" },
+          { texte: "Une pizza à partager", animal: "chien" },
+          { texte: "Des sushis", animal: "dauphin" },
+          { texte: "Un chocolat chaud, tard le soir", animal: "hibou" }
+        ]
+      },
+      {
+        texte: "Tes amis te décrivent comme…",
+        reponses: [
+          { texte: "Calme et indépendant·e", animal: "chat" },
+          { texte: "Loyal·e et plein·e d'énergie", animal: "chien" },
+          { texte: "Drôle et sociable", animal: "dauphin" },
+          { texte: "Sage et curieux·se", animal: "hibou" }
+        ]
+      },
+      {
+        texte: "Ton moment préféré de la journée ?",
+        reponses: [
+          { texte: "L'après-midi, bien tranquille", animal: "chat" },
+          { texte: "Le matin, plein d'énergie", animal: "chien" },
+          { texte: "Midi, quand il fait chaud", animal: "dauphin" },
+          { texte: "La nuit, sous les étoiles", animal: "hibou" }
+        ]
+      }
+    ];
+
+    let points = { chat: 0, chien: 0, dauphin: 0, hibou: 0 };
+    let numero = 0;  <span class="c">// le numéro de la question affichée (on compte à partir de 0!)</span>
+
+    <span class="c">// Affiche la question numéro « numero » et crée ses boutons</span>
+    function afficherQuestion() {
+      const q = questions[numero];
+      document.getElementById("question").textContent = q.texte;
+
+      const zone = document.getElementById("reponses");
+      zone.innerHTML = "";  <span class="c">// on efface les anciens boutons</span>
+
+      <span class="c">// Pour chaque réponse, on crée un bouton</span>
+      q.reponses.forEach(function (reponse) {
+        const bouton = document.createElement("button");
+        bouton.textContent = reponse.texte;
+        bouton.onclick = function () { choisir(reponse.animal); };
+        zone.appendChild(bouton);
+      });
+    }
+
+    function choisir(animal) {
+      points[animal] = points[animal] + 1;
+      numero = numero + 1;
+
+      <span class="c">// SI il reste des questions, on affiche la suivante. SINON, c'est fini.</span>
+      if (numero &lt; questions.length) {
+        afficherQuestion();
+      } else {
+        document.getElementById("question").textContent = "Fini!";
+        document.getElementById("reponses").innerHTML = "";
+        document.getElementById("resultat").textContent =
+          "chat : " + points.chat + " · chien : " + points.chien +
+          " · dauphin : " + points.dauphin + " · hibou : " + points.hibou;
+      }
+    }
+
+    afficherQuestion();  <span class="c">// au départ, on affiche la première question</span>
+  &lt;/script&gt;</code></pre></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>const questions = [ … ]</code>&nbsp;: une <strong>liste</strong> (entre <code>[ ]</code>) de questions. Chaque question est entre <code>{ }</code>, et elles sont séparées par des virgules.</li>
+      <li><code>numero</code>&nbsp;: le numéro de la question affichée. En code, on compte à partir de 0&nbsp;: la 1<sup>re</sup> question est <code>questions[0]</code>.</li>
+      <li><code>forEach</code>&nbsp;: «&nbsp;pour chaque réponse&nbsp;», on crée un bouton avec <code>createElement</code> et on l'ajoute à la page.</li>
+      <li><code>if (numero &lt; questions.length)</code>&nbsp;: <em>si</em> le numéro est plus petit que le nombre de questions, il en reste.</li>
+    </ul></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="phase4"><div class="wrap">
+  <p class="phase p4">Phase 4</p>
+  <h2>Le grand résultat</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Ajoute les résultats</h3>
+    <p>Colle ce code dans ton script, juste <strong>au-dessus</strong> de la dernière ligne <code>afficherQuestion();</code>.</p>
+    <div class="codebox"><div class="codehead">quiz.html — dans le script<button class="copy" data-t="k_p4a">Copier</button></div><pre><code id="k_p4a">    <span class="c">// Le texte de chaque résultat</span>
+    const resultats = {
+      chat: "Tu es un CHAT! Calme et indépendant·e, tu sais profiter des petits moments.",
+      chien: "Tu es un CHIEN! Loyal·e et plein·e d'énergie, tu adores tes amis.",
+      dauphin: "Tu es un DAUPHIN! Drôle et sociable, tu mets de l'ambiance partout.",
+      hibou: "Tu es un HIBOU! Sage et curieux·se, tu poses toujours de bonnes questions."
+    };
+
+    <span class="c">// Trouve l'animal qui a le plus de points et affiche son résultat</span>
+    function afficherResultat() {
+      let gagnant = "chat";
+      for (const animal in points) {
+        <span class="c">// SI cet animal a plus de points que le gagnant actuel, il devient le gagnant</span>
+        if (points[animal] &gt; points[gagnant]) {
+          gagnant = animal;
+        }
+      }
+      document.getElementById("question").textContent = "Ton résultat";
+      document.getElementById("reponses").innerHTML = '&lt;button onclick="rejouer()"&gt;Rejouer&lt;/button&gt;';
+      document.getElementById("resultat").textContent = resultats[gagnant];
+    }
+
+    <span class="c">// Remet tout à zéro</span>
+    function rejouer() {
+      points = { chat: 0, chien: 0, dauphin: 0, hibou: 0 };
+      numero = 0;
+      document.getElementById("resultat").textContent = "";
+      afficherQuestion();
+    }</code></pre></div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Appelle le résultat à la fin</h3>
+    <p>Dans la fonction <code>choisir</code>, remplace tout le bloc <code>} else { … }</code> par&nbsp;:</p>
+    <div class="codebox"><div class="codehead">quiz.html — dans choisir()<button class="copy" data-t="k_p4b">Copier</button></div><pre><code id="k_p4b">      } else {
+        afficherResultat();
+      }</code></pre></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>for (const animal in points)</code>&nbsp;: une <strong>boucle</strong> qui regarde chaque animal, un à la fois.</li>
+      <li><code>if (points[animal] &gt; points[gagnant])</code>&nbsp;: <em>si</em> cet animal a plus de points, il devient le nouveau gagnant. C'est comme chercher la plus grande valeur dans un tableau en maths&nbsp;!</li>
+      <li><code>resultats[gagnant]</code>&nbsp;: va chercher le texte qui correspond au gagnant.</li>
+      <li><code>rejouer()</code> remet tous les points et le numéro à 0.</li>
+    </ul></div>
+    <div class="tip"><strong>Teste&nbsp;:</strong> fais le quiz plusieurs fois en visant un animal différent. Obtiens-tu les 4 résultats&nbsp;? Et en cas d'égalité, qui gagne&nbsp;? Pourquoi&nbsp;?</div>
+  </div></div>
+</div></section>
+
+<section class="band makeband" id="phase5"><div class="wrap">
+  <p class="phase p5">Phase 5</p>
+  <h2>Transforme-le en TON quiz</h2>
+  <p class="lead">Choisis ton propre thème. Quelques idées&nbsp;:</p>
+  <div class="themes"><span>Quelle saison es-tu&nbsp;?</span><span>Quel sport te ressemble&nbsp;?</span><span>Quel dessert es-tu&nbsp;?</span><span>Quelle planète es-tu&nbsp;?</span><span>Quel personnage de ton livre préféré&nbsp;?</span><span>Quelle matière scolaire es-tu&nbsp;?</span></div>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Change tes 4 résultats</h3>
+    <p>Remplace <code>chat</code>, <code>chien</code>, <code>dauphin</code> et <code>hibou</code> par tes 4 choix. Attention&nbsp;: chaque nom apparaît à <strong>trois endroits</strong>, et il doit être écrit exactement pareil partout (sans espace ni accent, c'est plus sûr).</p>
+    <div class="match">
+      <div><strong>1.</strong> Dans <code>points</code> (2 fois&nbsp;: au début et dans <code>rejouer</code>)</div>
+      <div><strong>2.</strong> Dans chaque réponse&nbsp;: <code>animal: "chat"</code></div>
+      <div><strong>3.</strong> Dans <code>resultats</code>&nbsp;: <code>chat: "Tu es…"</code></div>
+    </div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Écris tes questions</h3>
+    <p>Change le texte des questions et des réponses. Pour ajouter une 5<sup>e</sup> question, colle ce bloc dans la liste <code>questions</code>, juste après le <code>}</code> d'une autre question&nbsp;:</p>
+    <div class="codebox"><div class="codehead">quiz.html — une question de plus<button class="copy" data-t="k_p5q">Copier</button></div><pre><code id="k_p5q">      {
+        texte: "Ta nouvelle question ?",
+        reponses: [
+          { texte: "Réponse 1", animal: "chat" },
+          { texte: "Réponse 2", animal: "chien" },
+          { texte: "Réponse 3", animal: "dauphin" },
+          { texte: "Réponse 4", animal: "hibou" }
+        ]
+      },</code></pre></div>
+    <div class="tip warn"><strong>Les virgules&nbsp;!</strong> Chaque question est séparée de la suivante par une virgule. La dernière question n'en a pas besoin. Une virgule oubliée, et le quiz ne s'affiche plus.</div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Ajoute ton style</h3>
+    <p>Change les couleurs dans le <code>&lt;style&gt;</code>&nbsp;: le fond (<code>background-color</code>), le titre (<code>h1</code>) et les boutons. Change aussi le titre dans <code>&lt;title&gt;</code> et <code>&lt;h1&gt;</code>.</p>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Fais-le tester</h3>
+    <p>Demande à une amie ou un ami de faire ton quiz sur ton ordinateur. Est-ce que tous les résultats sont possibles&nbsp;? Est-ce que les questions sont claires&nbsp;?</p>
+  </div></div>
+</div></section>
+
+<section class="band" id="bonus"><div class="wrap">
+  <h2>Défis bonus</h2>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+    <div class="card"><h3>1. Affiche la progression</h3><p>Montre «&nbsp;Question 2 sur 4&nbsp;» pendant le quiz&nbsp;:</p><div class="codebox"><div class="codehead">quiz.html<button class="copy" data-t="k_b_prog">Copier</button></div><pre><code id="k_b_prog">      <span class="c">// Dans afficherQuestion(), juste après la ligne const q = ...</span>
+      document.getElementById("resultat").textContent =
+        "Question " + (numero + 1) + " sur " + questions.length;</code></pre></div></div>
+    <div class="card"><h3>2. Une image par résultat</h3><p>Mets 4 images dans ton dossier, nommées comme tes résultats (<code>chat.jpg</code>, <code>chien.jpg</code>…), puis&nbsp;:</p><div class="codebox"><div class="codehead">quiz.html<button class="copy" data-t="k_b_img">Copier</button></div><pre><code id="k_b_img">    <span class="c">// Dans afficherResultat(), à la place de la dernière ligne</span>
+    document.getElementById("resultat").innerHTML =
+      resultats[gagnant] + '&lt;br&gt;&lt;img src="' + gagnant + '.jpg" width="250"&gt;';</code></pre></div></div>
+    <div class="card"><h3>3. Relie-le à ta page Web</h3><p>Tu as fait l'activité «&nbsp;Ma page Web à moi&nbsp;»&nbsp;? Mets <code>quiz.html</code> dans le même dossier et ajoute un lien&nbsp;: <code>&lt;a href="quiz.html"&gt;Fais mon quiz!&lt;/a&gt;</code></p></div>
+    <div class="card"><h3>4. Un quiz de maths</h3><p>Et si chaque réponse était <strong>bonne</strong> ou <strong>mauvaise</strong>&nbsp;? Remplace les 4 animaux par un seul compteur <code>score</code>, et affiche «&nbsp;Tu as 3 sur 4&nbsp;!&nbsp;» à la fin.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="depannage" style="background:var(--tip)"><div class="wrap">
+  <h2>Ça ne marche pas&nbsp;?</h2>
+  <dl class="fix">
+    <dt>Je clique et rien ne se passe</dt>
+    <dd>Il y a sûrement une petite erreur dans le script&nbsp;: une virgule, un guillemet ou une accolade <code>}</code> oubliés. Compare ton code ligne par ligne avec celui de la page. Si ton ordinateur le permet, <kbd>F12</kbd> → <strong>Console</strong> montre l'erreur en rouge, avec le numéro de la ligne.</dd>
+    <dt>La page reste vide après la phase 3</dt>
+    <dd>Vérifie les virgules entre les questions et la ligne <code>afficherQuestion();</code> tout en bas du script.</dd>
+    <dt>J'obtiens toujours le même résultat</dt>
+    <dd>Un nom est mal écrit à un des trois endroits (par exemple <code>Chat</code> au lieu de <code>chat</code>). Les majuscules comptent&nbsp;!</dd>
+    <dt>Les accents s'affichent mal</dt>
+    <dd>Réenregistre avec l'encodage <strong>UTF-8</strong>.</dd>
+    <dt>Ma page affiche le code</dt>
+    <dd>Ton fichier s'appelle sûrement <code>quiz.html.txt</code>. Réenregistre-le avec le type «&nbsp;Tous les fichiers&nbsp;».</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer>Codage autoguidé · ESMO · Mme Bernatchez</footer>
+
+<script>
+{
+  const Q = [
+    ["Quel est ton samedi idéal ?", [["Une sieste au soleil", "chat"], ["Jouer dehors avec mes amis", "chien"], ["Nager à la plage", "dauphin"], ["Lire un bon livre", "hibou"]]],
+    ["Quelle est ta collation préférée ?", [["Un bol de céréales", "chat"], ["Une pizza à partager", "chien"], ["Des sushis", "dauphin"], ["Un chocolat chaud, tard le soir", "hibou"]]],
+    ["Tes amis te décrivent comme…", [["Calme et indépendant·e", "chat"], ["Loyal·e et plein·e d'énergie", "chien"], ["Drôle et sociable", "dauphin"], ["Sage et curieux·se", "hibou"]]],
+    ["Ton moment préféré de la journée ?", [["L'après-midi, bien tranquille", "chat"], ["Le matin, plein d'énergie", "chien"], ["Midi, quand il fait chaud", "dauphin"], ["La nuit, sous les étoiles", "hibou"]]]
+  ];
+  const R = { chat: "Tu es un CHAT! Calme et indépendant·e.", chien: "Tu es un CHIEN! Loyal·e et plein·e d'énergie.", dauphin: "Tu es un DAUPHIN! Drôle et sociable.", hibou: "Tu es un HIBOU! Sage et curieux·se." };
+  let pts, n;
+  const dq = document.getElementById("dq"), dr = document.getElementById("dr"), dres = document.getElementById("dres"), bars = document.getElementById("bars");
+  const drawBars = win => {
+    const max = Math.max(1, ...Object.values(pts));
+    bars.innerHTML = Object.keys(pts).map(k => '<div class="bar"><span>' + k + '</span><i class="' + (k === win ? "w" : "") + '" style="width:' + (pts[k] / Q.length * 100) + '%"></i><span>' + pts[k] + '</span></div>').join("");
+  };
+  const btn = (txt, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.addEventListener("click", fn); dr.appendChild(b); };
+  const ask = () => { dq.textContent = Q[n][0]; dr.innerHTML = ""; Q[n][1].forEach(([t, a]) => btn(t, () => pick(a))); };
+  const pick = a => {
+    pts[a]++; n++; 
+    if (n < Q.length) { drawBars(); ask(); }
+    else {
+      let g = "chat"; for (const k in pts) if (pts[k] > pts[g]) g = k;
+      drawBars(g); dq.textContent = "Ton résultat"; dr.innerHTML = ""; dres.textContent = R[g]; btn("Rejouer", start);
+    }
+  };
+  const start = () => { pts = { chat: 0, chien: 0, dauphin: 0, hibou: 0 }; n = 0; dres.textContent = ""; drawBars(); ask(); };
+  start();
+
+  document.querySelectorAll(".copy").forEach(b => {
+    b.addEventListener("click", async () => {
+      const e = document.getElementById(b.dataset.t);
+      try { await navigator.clipboard.writeText(e.innerText); b.textContent = "Copié!"; }
+      catch (err) { const r = document.createRange(); r.selectNodeContents(e); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Ctrl+C"; }
+      setTimeout(() => b.textContent = "Copier", 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>
