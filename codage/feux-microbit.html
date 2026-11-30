@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feux de circulation micro:bit · Codage · Mme Bernatchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: self-guided science and coding workshop in the Fête du code style
+   IDEA: a real traffic light: build the circuit, then give it a brain with code
+   PICTURE: a traffic light wired to a micro:bit, cycling red, green, yellow on the real timing
+   COLOUR and TYPE: white, ink, turquoise, purple, orange, yellow; Fredoka titles, Nunito body
+   LAYOUT: hero, circuit lesson with breadboard explorer and series/parallel simulator, two challenges, bonus, common errors */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--teal:#12A39A;--tealDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;
+--card:light-dark(#ffffff,#1d2023);--line:light-dark(#e6e6e6,#30343a);--code:light-dark(#1a1a1a,#0b0c0d);--tip:light-dark(#FFF1C7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}
+.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:var(--yellow)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.hero h1 .t{color:var(--teal)}.hero h1 .x{color:var(--orange)}
+.hero p{font-size:17px;max-width:46ch}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{border:2px solid var(--teal);border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif;transform:rotate(-2deg)}
+.meta span:nth-child(2){border-color:var(--purple);transform:rotate(1.5deg)}.meta span:nth-child(3){border-color:var(--orange);transform:rotate(2deg)}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--tip)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+.lead{font-size:17px;max-width:68ch}
+.phase{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;background:var(--teal);color:#fff;font:700 15px Fredoka,sans-serif}
+.phase.p2{background:var(--orange)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.card h3{font-size:19px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:14px 0}
+.part{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.part svg{flex:none;width:52px;height:52px}
+.part b{display:block;font:600 17px Fredoka,sans-serif}
+.part span{font-size:14px;color:var(--soft)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.step:nth-of-type(3n+2) .num{background:var(--purple)}.step:nth-of-type(3n) .num{background:var(--orange)}
+.step p{margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);color:#f3f3f3}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;font:600 14px "JetBrains Mono",monospace;background:#000;color:var(--yellow);min-height:44px}
+.copy{font:700 14px Nunito,sans-serif;border:0;border-radius:8px;background:var(--teal);color:#fff;padding:10px 16px;min-height:40px;cursor:pointer;flex:none}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:#8fd19e}
+.lang{display:inline-flex;gap:4px;margin-left:auto}
+.lang button{font:700 13px Nunito,sans-serif;border:1px solid #555;border-radius:999px;background:transparent;color:#ccc;padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--yellow);color:#1a1a1a;border-color:var(--yellow)}
+html.js-mode .py,html:not(.js-mode) .js{display:none}
+@media(max-width:600px){.codehead>span.py,.codehead>span.js{display:none}}
+.langbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.read{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:12px 0}
+.read h4{margin:0 0 4px;font:700 17px Fredoka,sans-serif}
+.read ul,.read ol{margin:0;padding-left:20px}.read li{margin:4px 0}
+.tip{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.tip strong{color:var(--tealDeep)}
+.alt .tip,.alt .sim{background:var(--card)}
+kbd{font:700 13px Nunito,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:var(--card)}
+.sim{border:2px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--card)}
+.sim svg{display:block;width:100%;height:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tbtn{font:700 15px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:9px 16px;min-height:44px;cursor:pointer}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{font:700 15px Nunito,sans-serif;min-height:1.6em;margin-top:8px}
+.hole{cursor:pointer}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px Fredoka,sans-serif}
+.pins{font:700 15px "JetBrains Mono",monospace;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pins span{padding:4px 10px;border-radius:8px;border:2px solid var(--line)}
+.pins span.on{color:#1a1a1a}
+.final{background:var(--purple);color:#fff}
+.final .card{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.final code{background:rgba(255,255,255,.18);color:#fff}.final pre code{background:none}
+.final a{color:var(--yellow)}
+.fix dt{font-weight:800;margin-top:14px}.fix dd{margin:4px 0 0;color:var(--soft)}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tealDeep);outline-offset:2px}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:260px}.step{grid-template-columns:1fr;gap:8px}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="back"><a href="./">&larr; Codage</a><a href="../index.html">Mme Bernatchez</a></div>
+
+<header class="band hero">
+  <span class="cf" aria-hidden="true" style="top:24px;left:44%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:70px;left:52%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span>
+  <span class="cf" aria-hidden="true" style="bottom:30px;left:47%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span>
+  <div class="wrap">
+    <div>
+      <p class="badge">Codage autoguidé · ESMO</p>
+      <h1>Des <span class="t">feux de circulation</span> avec micro:bit<span class="x">!</span></h1>
+      <p>Construis un vrai circuit électrique sur une platine, puis donne-lui un cerveau&nbsp;: un petit ordinateur, le micro:bit, que tu programmes pour allumer tes lumières au bon moment.</p>
+      <div class="meta"><span>Circuits</span><span>micro:bit · MicroPython</span><span>Environ 75 min</span></div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 440 340" preserveAspectRatio="xMidYMid meet">
+        <rect x="186" y="300" width="20" height="40" fill="#555"/>
+        <rect x="140" y="22" width="112" height="280" rx="26" fill="#1a1a1a"/>
+        <rect x="150" y="32" width="92" height="260" rx="20" fill="#2b2b2b"/>
+        <circle id="hR" cx="196" cy="82" r="32" fill="#4a1d1d"/>
+        <circle id="hY" cx="196" cy="162" r="32" fill="#4a3d14"/>
+        <circle id="hG" cx="196" cy="242" r="32" fill="#123d33"/>
+        <path d="M252 82 C 300 82, 300 120, 330 150" fill="none" stroke="#FF7A3D" stroke-width="4"/>
+        <path d="M252 162 C 290 162, 300 170, 330 175" fill="none" stroke="#FFC93C" stroke-width="4"/>
+        <path d="M252 242 C 300 242, 300 220, 330 200" fill="none" stroke="#12A39A" stroke-width="4"/>
+        <rect x="318" y="118" width="110" height="110" rx="14" fill="#7B5CFA"/>
+        <g fill="#2b1f6b"><rect x="342" y="140" width="10" height="10" rx="2"/><rect x="368" y="140" width="10" height="10" rx="2"/><rect x="394" y="140" width="10" height="10" rx="2"/><rect x="355" y="166" width="10" height="10" rx="2"/><rect x="381" y="166" width="10" height="10" rx="2"/></g>
+        <g id="hM" fill="#FFC93C"></g>
+        <rect x="318" y="208" width="110" height="20" fill="#d9a520"/>
+        <text x="330" y="222" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1a1a1a">0   1   2  GND</text>
+        <text id="hT" x="40" y="330" font-family="Fredoka, sans-serif" font-size="20" font-weight="600" fill="currentColor"></text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#materiel">Matériel</a>
+  <a href="#circuit">Le circuit</a>
+  <a href="#platine">La platine</a>
+  <a href="#serie">Série et parallèle</a>
+  <a href="#defi1">Défi 1</a>
+  <a href="#defi2">Défi 2</a>
+  <a href="#bonus">Bonus</a>
+  <a href="#erreurs">Erreurs communes</a>
+</nav>
+
+<main>
+<section class="band" id="materiel"><div class="wrap">
+  <h2>Ton matériel</h2>
+  <div class="parts">
+    <div class="part"><svg viewBox="0 0 52 52"><rect x="4" y="8" width="44" height="36" rx="6" fill="#7B5CFA"/><rect x="4" y="38" width="44" height="6" fill="#d9a520"/><g fill="#2b1f6b"><rect x="14" y="16" width="5" height="5"/><rect x="24" y="16" width="5" height="5"/><rect x="34" y="16" width="5" height="5"/><rect x="19" y="26" width="5" height="5"/><rect x="29" y="26" width="5" height="5"/></g></svg><div><b>micro:bit</b><span>et son câble USB</span></div></div>
+    <div class="part"><svg viewBox="0 0 52 52"><rect x="4" y="10" width="44" height="32" rx="4" fill="#eee" stroke="#bbb"/><line x1="8" y1="15" x2="44" y2="15" stroke="#e33" stroke-width="2"/><line x1="8" y1="37" x2="44" y2="37" stroke="#36c" stroke-width="2"/><g fill="#999"><circle cx="12" cy="22" r="1.6"/><circle cx="18" cy="22" r="1.6"/><circle cx="24" cy="22" r="1.6"/><circle cx="30" cy="22" r="1.6"/><circle cx="36" cy="22" r="1.6"/><circle cx="12" cy="30" r="1.6"/><circle cx="18" cy="30" r="1.6"/><circle cx="24" cy="30" r="1.6"/><circle cx="30" cy="30" r="1.6"/><circle cx="36" cy="30" r="1.6"/></g></svg><div><b>Une platine</b><span>(breadboard)</span></div></div>
+    <div class="part"><svg viewBox="0 0 52 52"><path d="M14 30 a8 8 0 0 1 16 0 v6 h-16Z" fill="#ff4d4d"/><path d="M24 30 a8 8 0 0 1 16 0 v6 h-16Z" fill="#FFC93C" transform="translate(4 -6)"/><line x1="18" y1="36" x2="18" y2="48" stroke="#999" stroke-width="2"/><line x1="26" y1="36" x2="26" y2="44" stroke="#999" stroke-width="2"/></svg><div><b>3 DEL</b><span>rouge, jaune, verte</span></div></div>
+    <div class="part"><svg viewBox="0 0 52 52"><line x1="4" y1="26" x2="48" y2="26" stroke="#999" stroke-width="2"/><rect x="14" y="20" width="24" height="12" rx="6" fill="#e6c79c"/><rect x="19" y="20" width="3" height="12" fill="#7a3"/><rect x="25" y="20" width="3" height="12" fill="#a40"/><rect x="31" y="20" width="3" height="12" fill="#333"/></svg><div><b>3 résistances</b><span>de 220 à 470 Ω</span></div></div>
+    <div class="part"><svg viewBox="0 0 52 52"><path d="M6 40 C 18 10, 34 44, 46 12" fill="none" stroke="#12A39A" stroke-width="4" stroke-linecap="round"/><path d="M6 30 C 18 4, 34 36, 46 4" fill="none" stroke="#FF7A3D" stroke-width="4" stroke-linecap="round"/></svg><div><b>Des fils</b><span>et des pinces crocodiles</span></div></div>
+  </div>
+  <div class="tip"><strong>Pas de micro:bit sous la main&nbsp;?</strong> Tu peux quand même faire toute la partie code&nbsp;: les éditeurs en ligne ont un simulateur qui montre ton micro:bit à l'écran.</div>
+</div></section>
+
+<section class="band alt" id="circuit" style="background:var(--tip)"><div class="wrap">
+  <h2>Mini-leçon&nbsp;: c'est quoi, un circuit&nbsp;?</h2>
+  <p class="lead">Un <strong>circuit</strong> est un chemin <strong>fermé</strong> que l'électricité parcourt, de la borne + de la source jusqu'à la borne −. Si le chemin est coupé à un seul endroit, plus rien ne passe.</p>
+  <div class="cols">
+    <div class="card"><h3>La source d'énergie</h3><p>Une pile, ou ici le micro:bit. Elle pousse le courant dans le circuit.</p></div>
+    <div class="card"><h3>La résistance</h3><p>Elle freine le courant pour protéger la DEL. Sans elle, ta DEL pourrait brûler.</p></div>
+    <div class="card"><h3>La DEL</h3><p>Une diode électroluminescente&nbsp;: elle s'allume quand le courant la traverse… dans le bon sens.</p></div>
+    <div class="card"><h3>Les fils</h3><p>Ils relient tout pour fermer le chemin.</p></div>
+  </div>
+  <div class="sim">
+    <div class="cols" style="align-items:center;margin:0">
+      <svg viewBox="0 0 220 180" style="max-width:260px;margin:auto" aria-label="Une DEL : la patte longue est le côté positif, la patte courte le côté négatif">
+        <path d="M80 100 a30 30 0 0 1 60 0 v18 h-60Z" fill="#ff4d4d" opacity=".9"/>
+        <rect x="74" y="116" width="72" height="8" rx="2" fill="#d33"/>
+        <line x1="95" y1="124" x2="95" y2="176" stroke="#888" stroke-width="5"/>
+        <line x1="125" y1="124" x2="125" y2="156" stroke="#888" stroke-width="5"/>
+        <text x="20" y="168" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" fill="currentColor">+ longue</text>
+        <text x="134" y="152" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" fill="currentColor">− courte</text>
+      </svg>
+      <div>
+        <h3>Le sens de la DEL compte&nbsp;!</h3>
+        <p>Regarde bien ta DEL&nbsp;: une patte est plus longue que l'autre. La <strong>patte longue</strong> va du côté <strong>positif (+)</strong>. La <strong>patte courte</strong> va du côté <strong>négatif (−)</strong>. À l'envers, la DEL ne s'allume pas.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="platine"><div class="wrap">
+  <h2>Comprendre la platine</h2>
+  <p class="lead">La platine (breadboard) permet de brancher des pièces sans soudure. Sous les trous, des bandes de métal relient certains trous entre eux. <strong>Clique sur un trou</strong> pour voir tous ceux qui y sont reliés.</p>
+  <div class="sim">
+    <svg id="bb" viewBox="0 0 640 300" aria-label="Platine interactive : clique sur un trou pour voir les trous reliés"></svg>
+    <div class="status" id="bbOut" aria-live="polite">Clique sur un trou.</div>
+  </div>
+  <div class="cols">
+    <div class="card"><h3>Les rangées d'alimentation</h3><p>En haut et en bas, chaque ligne rouge (+) ou bleue (−) est reliée <strong>sur toute la longueur</strong>. On y branche la source d'énergie.</p></div>
+    <div class="card"><h3>Les demi-colonnes</h3><p>Au centre, les 5 trous d'une même demi-colonne sont reliés <strong>entre eux</strong>. Le rail du milieu coupe chaque colonne en deux&nbsp;: on y place les pièces «&nbsp;à cheval&nbsp;».</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="serie" style="background:var(--tip)"><div class="wrap">
+  <h2>Circuit en série ou en parallèle&nbsp;?</h2>
+  <p class="lead">Il y a deux façons de brancher plusieurs lumières. Choisis un type de circuit, puis <strong>clique sur une ampoule</strong> pour la dévisser. Que se passe-t-il avec les autres&nbsp;?</p>
+  <div class="sim">
+    <div class="toolbar">
+      <button class="tbtn" id="mSerie" aria-pressed="true">En série</button>
+      <button class="tbtn" id="mPar" aria-pressed="false">En parallèle</button>
+      <button class="tbtn" id="mReset">Revisser tout</button>
+    </div>
+    <svg id="sp" viewBox="0 0 640 300" aria-label="Simulateur de circuit en série ou en parallèle"></svg>
+    <div class="status" id="spOut" aria-live="polite"></div>
+  </div>
+  <table>
+    <thead><tr><th></th><th>En série</th><th>En parallèle</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chemins</strong></td><td>Un seul chemin pour tout le courant</td><td>Chaque lumière a son propre chemin</td></tr>
+      <tr><td><strong>Une lumière brûle</strong></td><td>Tout s'éteint</td><td>Les autres restent allumées</td></tr>
+      <tr><td><strong>Intensité</strong></td><td>Les lumières se partagent l'énergie&nbsp;: elles éclairent moins</td><td>Chaque lumière éclaire autant</td></tr>
+      <tr><td><strong>Exemple</strong></td><td>Les vieilles guirlandes de lumières</td><td>Les prises et les lumières d'une maison</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><strong>Réfléchis&nbsp;:</strong> dans un vrai feu de circulation, une lumière brûlée ne doit pas éteindre les autres. Alors, série ou parallèle&nbsp;? Tu vas le construire au défi 2.</div>
+</div></section>
+
+<section class="band" id="defi1"><div class="wrap">
+  <p class="phase">Défi 1</p>
+  <h2>Allume une DEL avec le micro:bit</h2>
+  <div class="langbar"><strong>Mon langage&nbsp;:</strong><div class="toolbar" style="margin:0"><button class="tbtn" data-lang="py" aria-pressed="true">MicroPython</button><button class="tbtn" data-lang="js" aria-pressed="false">JavaScript</button></div></div>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Construis le circuit</h3>
+    <ol>
+      <li>Place la DEL sur la platine, une patte dans chaque demi-colonne. Repère la <strong>patte longue (+)</strong>.</li>
+      <li>Place une résistance entre une autre demi-colonne et celle de la <strong>patte longue</strong>.</li>
+      <li>Relie la <strong>patte courte</strong> à la rangée bleue (−) avec un fil.</li>
+      <li>Avec des pinces crocodiles, relie la broche <strong>0</strong> du micro:bit à l'autre bout de la résistance, et la broche <strong>GND</strong> à la rangée bleue (−).</li>
+    </ol>
+    <div class="sim"><svg id="w1" viewBox="0 0 640 220" aria-label="Schéma du défi 1 : broche 0, résistance, DEL, puis GND"></svg></div>
+    <p><strong>Sur la platine, ça ressemble à ceci&nbsp;:</strong></p>
+    <div class="sim"><svg id="bb1" viewBox="0 0 640 440" aria-label="Le circuit du défi 1 monté sur la platine"></svg></div>
+    <p class="hint" style="font-size:15px;color:var(--soft)">Résistance&nbsp;: c3 à c7 · DEL&nbsp;: patte longue en a7, patte courte en a8 · fil bleu&nbsp;: c8 vers la rangée − · pince 0&nbsp;: e3 · pince GND&nbsp;: rangée −</p>
+    <div class="tip"><strong>Suis le courant&nbsp;:</strong> broche 0 → fil orange → résistance → patte longue de la DEL → patte courte → fil bleu → rangée bleue (−) → GND. Le chemin est fermé&nbsp;!</div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Écris le programme</h3>
+    <p class="py">Va sur <a href="https://python.microbit.org" target="_blank" rel="noopener">python.microbit.org</a>, l'éditeur MicroPython du micro:bit. Efface tout le code déjà présent, puis colle celui-ci&nbsp;:</p>
+    <p class="js">Va sur <a href="https://makecode.microbit.org" target="_blank" rel="noopener">makecode.microbit.org</a> et clique sur <strong>Nouveau projet</strong>. En haut, passe de <strong>Blocs</strong> à <strong>JavaScript</strong>. Efface le code, puis colle celui-ci&nbsp;:</p>
+    <div class="codebox"><div class="codehead"><span class="lang"><button data-lang="py" aria-pressed="true">MicroPython</button><button data-lang="js" aria-pressed="false">JavaScript</button></span><button class="copy" data-t="p_d1 k_d1">Copier</button></div><pre class="py"><code id="p_d1"><span class="c"># Défi 1 : allume la DEL branchée sur la broche 0</span>
+from microbit import *
+
+while True:
+    pin0.write_digital(1)  <span class="c"># 1 = allumée</span></code></pre><pre class="js"><code id="k_d1"><span class="c">// Défi 1 : allume la DEL branchée sur la broche P0</span>
+basic.forever(function () {
+    pins.digitalWritePin(DigitalPin.P0, 1)  <span class="c">// 1 = allumée</span>
+})</code></pre></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li class="py"><code>from microbit import *</code>&nbsp;: va chercher tous les outils du micro:bit.</li>
+      <li><span class="py"><code>while True:</code></span><span class="js"><code>basic.forever</code></span>&nbsp;: «&nbsp;répète pour toujours&nbsp;». Le micro:bit refait ces lignes sans arrêt.</li>
+      <li><span class="py"><code>pin0.write_digital(1)</code></span><span class="js"><code>pins.digitalWritePin(DigitalPin.P0, 1)</code></span>&nbsp;: envoie du courant (1) dans la broche 0. Avec 0, il n'en envoie plus.</li>
+      <li>Ce qui suit <span class="py"><code>#</code></span><span class="js"><code>//</code></span> est un commentaire&nbsp;: une note pour les humains.</li>
+      <li class="py">En Python, les lignes <strong>décalées vers la droite</strong> (l'indentation) font partie de la boucle <code>while True</code>. Garde bien les espaces&nbsp;!</li>
+    </ul></div>
+    <div class="tip js"><strong>Astuce&nbsp;:</strong> repasse à l'onglet <strong>Blocs</strong>. Ton code est maintenant des blocs&nbsp;! C'est le même programme, écrit de deux façons.</div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Envoie-le dans le micro:bit</h3>
+    <p>Branche le micro:bit à l'ordinateur avec le câble USB.</p>
+    <p class="py">Clique sur <strong>Send to micro:bit</strong> (Envoyer au micro:bit) et suis les étapes pour connecter ton micro:bit. Tu peux aussi cliquer sur <strong>Save</strong> pour télécharger un fichier <code>.hex</code>, puis le glisser sur le lecteur <strong>MICROBIT</strong>, comme une clé USB. Ta DEL s'allume&nbsp;!</p>
+    <p class="js">Clique sur <strong>Télécharger</strong>. Si MakeCode te propose de <strong>connecter l'appareil</strong>, accepte&nbsp;: le programme est envoyé directement. Sinon, un fichier <code>.hex</code> est téléchargé&nbsp;: glisse-le sur le lecteur <strong>MICROBIT</strong>, comme une clé USB. Ta DEL s'allume&nbsp;!</p>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h3>Fais-la clignoter</h3>
+    <p>Remplace ton code par celui-ci, puis télécharge-le de nouveau.</p>
+    <div class="codebox"><div class="codehead"><span class="lang"><button data-lang="py" aria-pressed="true">MicroPython</button><button data-lang="js" aria-pressed="false">JavaScript</button></span><button class="copy" data-t="p_blink k_blink">Copier</button></div><pre class="py"><code id="p_blink"><span class="c"># Défi 1+ : fais clignoter la DEL</span>
+from microbit import *
+
+while True:
+    pin0.write_digital(1)  <span class="c"># allume</span>
+    sleep(500)             <span class="c"># attends 500 ms (une demi-seconde)</span>
+    pin0.write_digital(0)  <span class="c"># éteins</span>
+    sleep(500)</code></pre><pre class="js"><code id="k_blink"><span class="c">// Défi 1+ : fais clignoter la DEL</span>
+basic.forever(function () {
+    pins.digitalWritePin(DigitalPin.P0, 1)  <span class="c">// allume</span>
+    basic.pause(500)                        <span class="c">// attends 500 ms (une demi-seconde)</span>
+    pins.digitalWritePin(DigitalPin.P0, 0)  <span class="c">// éteins</span>
+    basic.pause(500)
+})</code></pre></div>
+    <div class="tip"><strong>Essaie&nbsp;:</strong> change <code>500</code> pour <code>100</code>. Puis pour <code>2000</code>. Que remarques-tu&nbsp;?</div>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="defi2" style="background:var(--tip)"><div class="wrap">
+  <p class="phase p2">Défi 2</p>
+  <h2>Programme des feux de circulation</h2>
+
+  <div class="step"><div class="num">1</div><div>
+    <h3>Ajoute deux DEL</h3>
+    <p>Construis la même chose deux autres fois sur ta platine&nbsp;: chaque DEL a sa propre résistance et sa propre broche. Toutes les pattes courtes vont à la <strong>même rangée bleue (−)</strong>, reliée à GND.</p>
+    <table>
+      <thead><tr><th>DEL</th><th>Broche du micro:bit</th></tr></thead>
+      <tbody>
+        <tr><td>Rouge</td><td><code>0</code> (P0)</td></tr>
+        <tr><td>Jaune</td><td><code>1</code> (P1)</td></tr>
+        <tr><td>Verte</td><td><code>2</code> (P2)</td></tr>
+        <tr><td>Toutes les pattes courtes</td><td><code>GND</code>, par la rangée bleue</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Sur la platine, ça ressemble à ceci&nbsp;:</strong></p>
+    <div class="sim"><svg id="bb2" viewBox="0 0 640 440" aria-label="Les trois DEL du défi 2 montées sur la platine"></svg></div>
+    <p class="hint" style="font-size:15px;color:var(--soft)">Même montage que le défi 1, trois fois&nbsp;: rouge en colonnes 1 à 6 (pince 0), jaune en colonnes 7 à 12 (pince 1), verte en colonnes 13 à 18 (pince 2). Un seul fil GND pour toute la rangée −.</p>
+    <div class="tip"><strong>As-tu remarqué&nbsp;?</strong> Chaque DEL a son propre chemin vers GND&nbsp;: c'est un circuit <strong>en parallèle</strong>&nbsp;! Si une DEL brûle, les autres continuent de fonctionner.</div>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h3>Colle le programme des feux</h3>
+    <div class="codebox"><div class="codehead"><span class="lang"><button data-lang="py" aria-pressed="true">MicroPython</button><button data-lang="js" aria-pressed="false">JavaScript</button></span><button class="copy" data-t="p_d2 k_d2">Copier</button></div><pre class="py"><code id="p_d2"><span class="c"># Défi 2 : feux de circulation</span>
+<span class="c"># pin0 = rouge, pin1 = jaune, pin2 = vert</span>
+<span class="c"># 1 = allumée, 0 = éteinte. Le temps est en millisecondes (1000 ms = 1 s).</span>
+from microbit import *
+
+while True:
+    <span class="c"># ROUGE pendant 4 secondes</span>
+    pin0.write_digital(1)
+    pin1.write_digital(0)
+    pin2.write_digital(0)
+    sleep(4000)
+
+    <span class="c"># VERT pendant 4 secondes</span>
+    pin0.write_digital(0)
+    pin2.write_digital(1)
+    sleep(4000)
+
+    <span class="c"># JAUNE pendant 1 seconde</span>
+    pin2.write_digital(0)
+    pin1.write_digital(1)
+    sleep(1000)</code></pre><pre class="js"><code id="k_d2"><span class="c">// Défi 2 : feux de circulation</span>
+<span class="c">// P0 = rouge, P1 = jaune, P2 = vert</span>
+<span class="c">// 1 = allumée, 0 = éteinte. Le temps est en millisecondes (1000 ms = 1 s).</span>
+
+basic.forever(function () {
+    <span class="c">// ROUGE pendant 4 secondes</span>
+    pins.digitalWritePin(DigitalPin.P0, 1)
+    pins.digitalWritePin(DigitalPin.P1, 0)
+    pins.digitalWritePin(DigitalPin.P2, 0)
+    basic.pause(4000)
+
+    <span class="c">// VERT pendant 4 secondes</span>
+    pins.digitalWritePin(DigitalPin.P0, 0)
+    pins.digitalWritePin(DigitalPin.P2, 1)
+    basic.pause(4000)
+
+    <span class="c">// JAUNE pendant 1 seconde</span>
+    pins.digitalWritePin(DigitalPin.P2, 0)
+    pins.digitalWritePin(DigitalPin.P1, 1)
+    basic.pause(1000)
+})</code></pre></div>
+    <p>Voici ce que ton code va faire. Regarde quelles broches reçoivent 1&nbsp;:</p>
+    <div class="sim">
+      <svg id="w2" viewBox="0 0 640 260" aria-label="Simulation du défi 2 : les trois DEL s'allument à tour de rôle"></svg>
+      <div class="pins" id="pinState"></div>
+    </div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li>Le code est en <strong>3 groupes</strong>, un par couleur. Chaque groupe allume une broche, éteint les autres, puis attend.</li>
+      <li><span class="py"><code>sleep(4000)</code></span><span class="js"><code>basic.pause(4000)</code></span>&nbsp;: attends 4000 millisecondes, donc 4 secondes.</li>
+      <li>L'ordre est celui des feux au Canada&nbsp;: rouge, vert, jaune, puis on recommence au rouge.</li>
+    </ul></div>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h3>Télécharge et teste</h3>
+    <p>Télécharge ton programme dans le micro:bit. Tes feux fonctionnent&nbsp;? Bravo, tu as construit un circuit <strong>et</strong> programmé un microcontrôleur&nbsp;!</p>
+  </div></div>
+</div></section>
+
+<section class="band final" id="bonus"><div class="wrap">
+  <h2>Défis bonus</h2>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div class="card"><h3>1. Change le rythme</h3><p>Une rue très passante a besoin d'un feu vert plus long. Change les nombres dans <span class="py"><code>sleep()</code></span><span class="js"><code>basic.pause()</code></span> pour donner 6 secondes au vert et 2 au jaune.</p></div>
+    <div class="card"><h3>2. Ajoute l'écran</h3><p>Le micro:bit a 25 petites lumières. Affiche une icône différente pour chaque couleur&nbsp;:</p><div class="codebox"><div class="codehead"><span class="lang"><button data-lang="py" aria-pressed="true">MicroPython</button><button data-lang="js" aria-pressed="false">JavaScript</button></span><button class="copy" data-t="p_icons k_icons">Copier</button></div><pre class="py"><code id="p_icons"><span class="c"># Ajoute une ligne dans chaque groupe, juste avant sleep(...)</span>
+
+display.show(Image.NO)     <span class="c"># ROUGE : un X, on arrête</span>
+display.show(Image.YES)    <span class="c"># VERT : un crochet, on avance</span>
+display.show(Image.SAD)    <span class="c"># JAUNE : attention!</span></code></pre><pre class="js"><code id="k_icons"><span class="c">// Ajoute une ligne dans chaque groupe, juste avant basic.pause(...)</span>
+
+basic.showIcon(IconNames.No)      <span class="c">// ROUGE : un X, on arrête</span>
+basic.showIcon(IconNames.Yes)     <span class="c">// VERT : un crochet, on avance</span>
+basic.showIcon(IconNames.Sad)     <span class="c">// JAUNE : attention!</span></code></pre></div></div>
+
+  </div>
+</div></section>
+
+<section class="band" id="erreurs"><div class="wrap">
+  <h2>Erreurs communes</h2>
+  <dl class="fix">
+    <dt>Ma DEL ne s'allume pas</dt>
+    <dd>Vérifie le sens&nbsp;: la patte longue doit être du côté de la résistance et de la broche, la patte courte du côté de GND.</dd>
+    <dt>Les deux pattes sont dans la même demi-colonne</dt>
+    <dd>Elles sont alors reliées entre elles et le courant contourne la DEL. Mets chaque patte dans une demi-colonne différente.</dd>
+    <dt>J'ai oublié GND</dt>
+    <dd>Sans GND, le chemin n'est pas fermé. La pince sur GND doit aller à la rangée bleue (−), et chaque patte courte aussi.</dd>
+    <dt>Pas de résistance</dt>
+    <dd>La DEL reçoit trop de courant et peut brûler. Chaque DEL a besoin de sa propre résistance.</dd>
+    <dt>Les pinces crocodiles se touchent</dt>
+    <dd>Deux pinces qui se touchent font un court-circuit. Écarte-les bien sur le bord du micro:bit.</dd>
+    <dt>Le mauvais feu s'allume</dt>
+    <dd>Vérifie le tableau du défi 2&nbsp;: rouge sur 0, jaune sur 1, vert sur 2. Tu peux aussi changer les numéros dans ton code plutôt que les fils.</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer>Codage autoguidé · ESMO · Mme Bernatchez</footer>
+
+<script>
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const ink = () => getComputedStyle(document.body).color;
+
+  /* ---------- Hero traffic light ---------- */
+  const seq = [["R", 4000], ["G", 4000], ["Y", 1000]];
+  const offC = { R: "#4a1d1d", Y: "#4a3d14", G: "#123d33" }, onC = { R: "#ff4d4d", Y: "#FFC93C", G: "#2fe0a8" };
+  const names = { R: "ROUGE", Y: "JAUNE", G: "VERT" };
+  const pinOf = { R: "P0", Y: "P1", G: "P2" };
+  let si = 0;
+  const listeners = [];
+  const show = () => {
+    const k = seq[si][0];
+    ["R", "Y", "G"].forEach(c => { const n = document.getElementById("h" + c); n.setAttribute("fill", c === k ? onC[c] : offC[c]); });
+    document.getElementById("hT").textContent = names[k] + " · " + pinOf[k] + " = 1";
+    listeners.forEach(f => f(k));
+  };
+  const tick = () => { show(); setTimeout(() => { si = (si + 1) % seq.length; tick(); }, seq[si][1]); };
+
+  /* ---------- Breadboard explorer ---------- */
+  const bb = document.getElementById("bb"), bbOut = document.getElementById("bbOut");
+  el("rect", { x: 10, y: 10, width: 620, height: 280, rx: 14, fill: "#f2f2f2", stroke: "#cfcfcf", "stroke-width": 2 }, bb);
+  el("rect", { x: 20, y: 146, width: 600, height: 10, rx: 3, fill: "#dcdcdc" }, bb);
+  const holes = [];
+  const COLS = 20, x0 = 52, dx = 28;
+  const rails = [["top+", 30, "#e33"], ["top-", 50, "#36c"], ["bot+", 252, "#e33"], ["bot-", 272, "#36c"]];
+  rails.forEach(([id, y, c]) => {
+    el("line", { x1: 30, y1: y + (id.endsWith("+") ? -9 : 9), x2: 610, y2: y + (id.endsWith("+") ? -9 : 9), stroke: c, "stroke-width": 2 }, bb);
+    for (let i = 0; i < COLS; i++) holes.push({ x: x0 + i * dx, y, g: id, label: id.endsWith("+") ? "rangée d'alimentation (+)" : "rangée d'alimentation (−)" });
+  });
+  const rowsTop = [72, 88, 104, 120, 136], rowsBot = [166, 182, 198, 214, 230];
+  for (let i = 0; i < COLS; i++) {
+    rowsTop.forEach(y => holes.push({ x: x0 + i * dx, y, g: "t" + i, label: "demi-colonne " + (i + 1) + " (haut)" }));
+    rowsBot.forEach(y => holes.push({ x: x0 + i * dx, y, g: "b" + i, label: "demi-colonne " + (i + 1) + " (bas)" }));
+  }
+  holes.forEach(h => { h.n = el("rect", { x: h.x - 5, y: h.y - 5, width: 10, height: 10, rx: 2, fill: "#555" }, bb); const hit = el("rect", { x: h.x - 14, y: h.y - 8, width: 28, height: 16, fill: "transparent", class: "hole" }, bb); hit.addEventListener("click", () => pick(h.g, h.label)); });
+  const pick = (g, label) => {
+    let n = 0;
+    holes.forEach(h => { const on = h.g === g; if (on) n++; h.n.setAttribute("fill", on ? "#12A39A" : "#555"); h.n.setAttribute("width", on ? 12 : 10); h.n.setAttribute("height", on ? 12 : 10); h.n.setAttribute("x", h.x - (on ? 6 : 5)); h.n.setAttribute("y", h.y - (on ? 6 : 5)); });
+    bbOut.textContent = n + " trous reliés : " + label + ".";
+  };
+
+  /* ---------- Series / parallel ---------- */
+  const sp = document.getElementById("sp"), spOut = document.getElementById("spOut");
+  let mode = "serie", out = [false, false, false];
+  const bulb = (g, x, y, i, lit, dim) => {
+    const grp = el("g", { style: "cursor:pointer", tabindex: 0, role: "button", "aria-label": "Ampoule " + (i + 1) }, g);
+    if (lit) el("circle", { cx: x, cy: y, r: 34, fill: "#FFC93C", opacity: dim ? .25 : .55 }, grp);
+    el("circle", { cx: x, cy: y, r: 20, fill: out[i] ? "#cfcfcf" : (lit ? (dim ? "#ffe08a" : "#FFC93C") : "#fff6d6"), stroke: "#1a1a1a", "stroke-width": 3, "stroke-dasharray": out[i] ? "5 4" : "none" }, grp);
+    el("rect", { x: x - 10, y: y + 18, width: 20, height: 12, fill: out[i] ? "#ddd" : "#888", stroke: "#1a1a1a", "stroke-width": 2 }, grp);
+    const t = el("text", { x, y: y + 52, "text-anchor": "middle", "font-family": "Fredoka, sans-serif", "font-size": 16, "font-weight": 600, fill: ink() }, grp);
+    t.textContent = out[i] ? "dévissée" : "ampoule " + (i + 1);
+    const tog = () => { out[i] = !out[i]; drawSP(); };
+    grp.addEventListener("click", tog);
+    grp.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
+  };
+  const battery = g => {
+    el("rect", { x: 40, y: 110, width: 50, height: 90, rx: 8, fill: "#1a1a1a" }, g);
+    el("rect", { x: 55, y: 100, width: 20, height: 10, fill: "#1a1a1a" }, g);
+    const t1 = el("text", { x: 65, y: 145, "text-anchor": "middle", fill: "#FFC93C", "font-family": "Fredoka", "font-size": 22, "font-weight": 700 }, g); t1.textContent = "+";
+    const t2 = el("text", { x: 65, y: 188, "text-anchor": "middle", fill: "#fff", "font-family": "Fredoka", "font-size": 22, "font-weight": 700 }, g); t2.textContent = "−";
+  };
+  const drawSP = () => {
+    sp.innerHTML = "";
+    const g = el("g", {}, sp);
+    const W = { stroke: ink(), "stroke-width": 4, fill: "none", "stroke-linejoin": "round" };
+    battery(g);
+    if (mode === "serie") {
+      const ok = !out.includes(true);
+      el("path", Object.assign({ d: "M65 100 V40 H580 V255 H65 V200" }, W), g);
+      [220, 360, 500].forEach((x, i) => { el("rect", { x: x - 24, y: 30, width: 48, height: 20, fill: getComputedStyle(sp.parentNode).backgroundColor }, g); bulb(g, x, 70, i, ok, true); });
+      spOut.textContent = ok ? "Un seul chemin : le courant traverse les 3 ampoules, qui se partagent l'énergie." : "Le chemin est coupé : toutes les ampoules s'éteignent!";
+    } else {
+      el("path", Object.assign({ d: "M65 100 V40 H520 M65 200 V255 H520" }, W), g);
+      [220, 360, 500].forEach((x, i) => {
+        el("path", Object.assign({ d: "M" + x + " 40 V110 M" + x + " 200 V255" }, W), g);
+        bulb(g, x, 140, i, !out[i], false);
+      });
+      const n = out.filter(v => !v).length;
+      spOut.textContent = n === 3 ? "Chaque ampoule a son propre chemin : elles brillent toutes autant." : n + " ampoule" + (n > 1 ? "s restent allumées" : " reste allumée") + " : les autres chemins fonctionnent encore!";
+    }
+  };
+  const setMode = m => { mode = m; document.getElementById("mSerie").setAttribute("aria-pressed", m === "serie"); document.getElementById("mPar").setAttribute("aria-pressed", m === "par"); drawSP(); };
+  document.getElementById("mSerie").addEventListener("click", () => setMode("serie"));
+  document.getElementById("mPar").addEventListener("click", () => setMode("par"));
+  document.getElementById("mReset").addEventListener("click", () => { out = [false, false, false]; drawSP(); });
+
+  /* ---------- Wiring diagrams ---------- */
+  const microbit = (g, x, y, pins) => {
+    el("rect", { x, y, width: 150, height: 120, rx: 14, fill: "#7B5CFA" }, g);
+    el("rect", { x, y: y + 92, width: 150, height: 28, fill: "#d9a520" }, g);
+    const t = el("text", { x: x + 75, y: y + 52, "text-anchor": "middle", fill: "#fff", "font-family": "Fredoka", "font-size": 20, "font-weight": 600 }, g); t.textContent = "micro:bit";
+    pins.forEach(p => { const tt = el("text", { x: p.x, y: y + 112, "text-anchor": "middle", fill: "#1a1a1a", "font-family": "JetBrains Mono, monospace", "font-size": 13, "font-weight": 700 }, g); tt.textContent = p.l; });
+  };
+  const resistor = (g, x, y) => {
+    el("line", { x1: x, y1: y, x2: x + 70, y2: y, stroke: "#888", "stroke-width": 3 }, g);
+    el("rect", { x: x + 15, y: y - 9, width: 40, height: 18, rx: 9, fill: "#e6c79c", stroke: "#a98a5f" }, g);
+    [24, 32, 40].forEach((d, i) => el("rect", { x: x + d, y: y - 9, width: 4, height: 18, fill: ["#7a3", "#a40", "#333"][i] }, g));
+  };
+  const led = (g, x, y, color, id) => {
+    const glow = el("circle", { cx: x, cy: y, r: 26, fill: color, opacity: 0, id: id ? id + "g" : null }, g);
+    el("path", { d: "M" + (x - 14) + " " + (y + 10) + " v-10 a14 14 0 0 1 28 0 v10Z", fill: color, stroke: "#1a1a1a", "stroke-width": 2, id: id || null, opacity: .45 }, g);
+    return glow;
+  };
+  const w1 = document.getElementById("w1");
+  { const g = el("g", {}, w1);
+    microbit(g, 20, 40, [{ x: 50, l: "0" }, { x: 140, l: "GND" }]);
+    const W = { stroke: "#FF7A3D", "stroke-width": 4, fill: "none" };
+    el("path", Object.assign({ d: "M50 160 V190 H260" }, W), g);
+    resistor(g, 260, 190);
+    el("path", Object.assign({ d: "M330 190 H400 V120" }, W), g);
+    led(g, 410, 100, "#ff4d4d").setAttribute("opacity", .5);
+    el("path", { d: "M420 120 V140 H560 V200 H140 V160", stroke: "#36c", "stroke-width": 4, fill: "none" }, g);
+    const lab = (x, y, s, a) => { const t = el("text", { x, y, "text-anchor": a || "start", "font-family": "Fredoka, sans-serif", "font-size": 15, "font-weight": 600, fill: ink() }, g); t.textContent = s; };
+    lab(295, 175, "résistance", "middle"); lab(440, 92, "DEL"); lab(460, 192, "vers GND (−)", "middle");
+  }
+  const w2 = document.getElementById("w2");
+  const glows = {};
+  { const g = el("g", {}, w2);
+    microbit(g, 20, 70, [{ x: 40, l: "0" }, { x: 75, l: "1" }, { x: 110, l: "2" }, { x: 145, l: "GND" }]);
+    const rows = [["R", 40, 50, "#ff4d4d"], ["Y", 75, 120, "#FFC93C"], ["G", 110, 190, "#2fe0a8"]];
+    rows.forEach(([k, px, y, c]) => {
+      el("path", { d: "M" + px + " 70 V30 H" + (200 + (y - 50) / 7) + " V" + y + " H240", stroke: c, "stroke-width": 4, fill: "none", "stroke-linejoin": "round" }, g);
+      resistor(g, 240, y);
+      el("path", { d: "M310 " + y + " H380", stroke: c, "stroke-width": 4, fill: "none" }, g);
+      glows[k] = led(g, 392, y - 6, c, "L" + k);
+      el("path", { d: "M402 " + (y + 4) + " H520", stroke: "#36c", "stroke-width": 4, fill: "none" }, g);
+    });
+    el("path", { d: "M520 40 V240 H145 V190", stroke: "#36c", "stroke-width": 4, fill: "none" }, g);
+    const t = el("text", { x: 540, y: 140, "font-family": "Fredoka, sans-serif", "font-size": 15, "font-weight": 600, fill: ink() }, g); t.textContent = "GND (−)";
+  }
+  const pinState = document.getElementById("pinState");
+  listeners.push(k => {
+    ["R", "Y", "G"].forEach(c => {
+      glows[c].setAttribute("opacity", c === k ? .45 : 0);
+      document.getElementById("L" + c).setAttribute("opacity", c === k ? 1 : .35);
+    });
+    pinState.innerHTML = ["R", "Y", "G"].map(c => '<span class="' + (c === k ? "on" : "") + '" style="' + (c === k ? "background:" + onC[c] + ";border-color:" + onC[c] : "") + '">' + pinOf[c] + " = " + (c === k ? 1 : 0) + "</span>").join("") + "<span>" + names[k] + "</span>";
+  });
+
+
+  /* ---------- Breadboard pictures ---------- */
+  const BX = c => 52 + (c - 1) * 28, BY = { tp: 30, tm: 50, a: 72, b: 88, c: 104, d: 120, e: 136 };
+  const board = svg => {
+    const g = el("g", {}, svg);
+    el("rect", { x: 10, y: 10, width: 620, height: 280, rx: 14, fill: "#f2f2f2", stroke: "#cfcfcf", "stroke-width": 2 }, g);
+    el("rect", { x: 20, y: 146, width: 600, height: 10, rx: 3, fill: "#dcdcdc" }, g);
+    [[21, "#e33"], [59, "#36c"], [243, "#e33"], [281, "#36c"]].forEach(([y, c]) => el("line", { x1: 30, y1: y, x2: 610, y2: y, stroke: c, "stroke-width": 2 }, g));
+    const lab = (x, y, t, c) => { const e = el("text", { x, y, "text-anchor": "middle", "font-family": "Nunito, sans-serif", "font-size": 13, "font-weight": 800, fill: c }, g); e.textContent = t; };
+    lab(22, 34, "+", "#e33"); lab(22, 55, "−", "#36c");
+    [30, 50, 252, 272].forEach(y => { for (let c = 1; c <= 20; c++) el("rect", { x: BX(c) - 4, y: y - 4, width: 8, height: 8, rx: 2, fill: "#777" }, g); });
+    [72, 88, 104, 120, 136, 166, 182, 198, 214, 230].forEach(y => { for (let c = 1; c <= 20; c++) el("rect", { x: BX(c) - 4, y: y - 4, width: 8, height: 8, rx: 2, fill: "#777" }, g); });
+    ["a", "b", "c", "d", "e"].forEach(r => lab(36, BY[r] + 4, r, "#999"));
+    [1, 5, 10, 15, 20].forEach(c => lab(BX(c), 160, String(c), "#999"));
+    return g;
+  };
+  const dot = (g, x, y, c) => el("circle", { cx: x, cy: y, r: 4.5, fill: c, stroke: "#1a1a1a", "stroke-width": 1 }, g);
+  const bres = (g, c1, c2, y) => {
+    const x1 = BX(c1), x2 = BX(c2), m = (x1 + x2) / 2;
+    el("path", { d: "M" + x1 + " " + y + " V" + (y - 10) + " H" + x2 + " V" + y, stroke: "#888", "stroke-width": 3, fill: "none" }, g);
+    el("rect", { x: m - 22, y: y - 19, width: 44, height: 18, rx: 9, fill: "#e6c79c", stroke: "#a98a5f" }, g);
+    [-12, -4, 4].forEach((d, i) => el("rect", { x: m + d, y: y - 19, width: 4, height: 18, fill: ["#c33", "#c33", "#7a3a10"][i] }, g));
+    dot(g, x1, y, "#888"); dot(g, x2, y, "#888");
+  };
+  const bled = (g, cLong, color, id) => {
+    const xl = BX(cLong), xs = BX(cLong + 1), y = BY.a, m = (xl + xs) / 2, top = y - 44;
+    el("line", { x1: xl, y1: y, x2: m - 5, y2: top + 22, stroke: "#999", "stroke-width": 3 }, g);
+    el("line", { x1: xs, y1: y, x2: m + 5, y2: top + 22, stroke: "#999", "stroke-width": 3 }, g);
+    const glow = el("circle", { cx: m, cy: top + 6, r: 24, fill: color, opacity: 0 }, g);
+    const body = el("path", { d: "M" + (m - 12) + " " + (top + 22) + " v-14 a12 12 0 0 1 24 0 v14Z", fill: color, stroke: "#1a1a1a", "stroke-width": 2, opacity: .55 }, g);
+    el("rect", { x: m - 15, y: top + 20, width: 30, height: 5, rx: 2, fill: color, stroke: "#1a1a1a", "stroke-width": 1.5 }, g);
+    dot(g, xl, y, "#999"); dot(g, xs, y, "#999");
+    const t = el("text", { x: xl - 8, y: top + 2, "text-anchor": "end", "font-family": "Fredoka, sans-serif", "font-size": 13, "font-weight": 700, fill: "#1a1a1a" }, g); t.textContent = "+";
+    return { glow, body };
+  };
+  const wire = (g, d, c, a, b) => { el("path", { d, stroke: c, "stroke-width": 5, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, g); dot(g, a[0], a[1], c); if (b) dot(g, b[0], b[1], c); };
+  const mbit = (g, pins) => {
+    el("rect", { x: 180, y: 336, width: 280, height: 96, rx: 14, fill: "#7B5CFA" }, g);
+    el("rect", { x: 180, y: 336, width: 280, height: 30, fill: "#d9a520" }, g);
+    const t = el("text", { x: 320, y: 410, "text-anchor": "middle", fill: "#fff", "font-family": "Fredoka, sans-serif", "font-size": 20, "font-weight": 600 }, g); t.textContent = "micro:bit";
+    pins.forEach(([x, l]) => { el("rect", { x: x - 14, y: 340, width: 28, height: 22, rx: 4, fill: "#f0c94a", stroke: "#a77d10" }, g); const p = el("text", { x, y: 356, "text-anchor": "middle", fill: "#1a1a1a", "font-family": "JetBrains Mono, monospace", "font-size": 11, "font-weight": 700 }, g); p.textContent = l; });
+  };
+  const PIN = { "0": 214, "1": 262, "2": 310, "GND": 420 };
+  const clip = (g, x) => el("rect", { x: x - 7, y: 330, width: 14, height: 16, rx: 3, fill: "#444" }, g);
+  const ORANGE = "#FF7A3D", BLUE = "#3b6fe0";
+
+  { const svg = document.getElementById("bb1"), g = board(svg);
+    bres(g, 3, 7, BY.c);
+    const L = bled(g, 7, "#ff4d4d"); L.glow.setAttribute("opacity", .4); L.body.setAttribute("opacity", 1);
+    wire(g, "M" + BX(8) + " " + BY.c + " C " + BX(8) + " 80, " + BX(10) + " 80, " + BX(10) + " " + BY.tm, BLUE, [BX(8), BY.c], [BX(10), BY.tm]);
+    mbit(g, [[214, "0"], [262, "1"], [310, "2"], [365, "3V"], [420, "GND"]]);
+    wire(g, "M" + BX(3) + " " + BY.e + " C " + BX(3) + " 300, " + PIN["0"] + " 280, " + PIN["0"] + " 338", ORANGE, [BX(3), BY.e]); clip(g, PIN["0"]);
+    wire(g, "M" + BX(20) + " " + BY.tm + " C 640 120, 600 320, " + PIN.GND + " 338", "#1a1a1a", [BX(20), BY.tm]); clip(g, PIN.GND);
+    const lab = (x, y, s) => { const e = el("text", { x, y, "font-family": "Fredoka, sans-serif", "font-size": 14, "font-weight": 600, fill: "#1a1a1a" }, g); e.textContent = s; };
+  }
+
+  const bbLeds = {};
+  { const svg = document.getElementById("bb2"), g = board(svg);
+    const groups = [["R", 1, "#ff4d4d", "0"], ["Y", 7, "#FFC93C", "1"], ["G", 13, "#2fe0a8", "2"]];
+    mbit(g, [[214, "0"], [262, "1"], [310, "2"], [365, "3V"], [420, "GND"]]);
+    groups.forEach(([k, c0, color, pin]) => {
+      bres(g, c0, c0 + 4, BY.c);
+      bbLeds[k] = bled(g, c0 + 4, color);
+      wire(g, "M" + BX(c0 + 5) + " " + BY.c + " C " + BX(c0 + 5) + " 80, " + BX(c0 + 6) + " 80, " + BX(c0 + 6) + " " + BY.tm, BLUE, [BX(c0 + 5), BY.c], [BX(c0 + 6), BY.tm]);
+      const wc = { R: "#ff4d4d", Y: "#e0a800", G: "#12A39A" }[k];
+      wire(g, "M" + BX(c0) + " " + BY.e + " C " + BX(c0) + " 300, " + PIN[pin] + " 280, " + PIN[pin] + " 338", wc, [BX(c0), BY.e]); clip(g, PIN[pin]);
+    });
+    wire(g, "M" + BX(20) + " " + BY.tm + " C 640 120, 600 320, " + PIN.GND + " 338", "#1a1a1a", [BX(20), BY.tm]); clip(g, PIN.GND);
+  }
+  listeners.push(k => ["R", "Y", "G"].forEach(c => { bbLeds[c].glow.setAttribute("opacity", c === k ? .45 : 0); bbLeds[c].body.setAttribute("opacity", c === k ? 1 : .45); }));
+
+  /* ---------- Language toggle ---------- */
+  const setLang = l => {
+    document.documentElement.classList.toggle("js-mode", l === "js");
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+    try { localStorage.setItem("mbLang", l); } catch (e) {}
+  };
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let sl = "py"; try { sl = localStorage.getItem("mbLang") || "py"; } catch (e) {}
+  setLang(sl);
+  drawSP(); tick();
+
+  document.querySelectorAll(".copy").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const ids = btn.dataset.t.split(" ");
+      const e = ids.map(i => document.getElementById(i)).find(x => x.offsetParent !== null) || document.getElementById(ids[0]);
+      try { await navigator.clipboard.writeText(e.innerText); btn.textContent = "Copié!"; }
+      catch (err) { const r = document.createRange(); r.selectNodeContents(e); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Ctrl+C"; }
+      setTimeout(() => btn.textContent = "Copier", 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>
