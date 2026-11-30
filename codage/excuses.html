@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le générateur d'excuses · Codage · Mme Bernatchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: self-guided, playful spreadsheet workshop in the Fête du code style
+   IDEA: a spreadsheet where numbers become a drawing and formulas write a funny wish
+   PICTURE: a paintable pixel grid where each number gets its colour, like conditional formatting
+   COLOUR and TYPE: white, ink, turquoise, purple, orange, yellow; Fredoka titles, Nunito body
+   LAYOUT: hero, mini-lesson, five phases of numbered steps, bonus, troubleshooting */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141618);--ink:light-dark(#1a1a1a,#f3f3f3);--soft:light-dark(#555555,#b8b8b8);
+--teal:#12A39A;--tealDeep:light-dark(#0E7F78,#3fd1c6);--purple:#7B5CFA;--orange:#FF7A3D;--yellow:#FFC93C;
+--card:light-dark(#ffffff,#1d2023);--line:light-dark(#e6e6e6,#30343a);--code:light-dark(#1a1a1a,#0b0c0d);--tip:light-dark(#FFF1C7,#2a2614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.back{display:flex;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:#1a1a1a;font:700 15px Nunito,sans-serif}
+.back a{color:#fff;text-decoration:none;padding:6px 0}.back a:hover{color:var(--yellow)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px}
+.hero h1 .t{color:var(--purple)}.hero h1 .x{color:var(--orange)}
+.hero p{font-size:17px;max-width:46ch}
+.cf{position:absolute;border-radius:2px;pointer-events:none}
+.badge{display:inline-block;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:#FFF1C7;color:#1a1a1a;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.meta span{border:2px solid var(--teal);border-radius:999px;padding:6px 16px;font:600 16px Fredoka,sans-serif;transform:rotate(-2deg)}
+.meta span:nth-child(2){border-color:var(--purple);transform:rotate(1.5deg)}.meta span:nth-child(3){border-color:var(--orange);transform:rotate(2deg)}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.nav{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;background:var(--tip)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5;justify-content:center}}
+.lead{font-size:17px;max-width:68ch}
+.phase{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:999px;background:var(--teal);color:#fff;font:700 15px Fredoka,sans-serif}
+.phase.p2{background:var(--purple)}.phase.p3{background:var(--orange)}.phase.p4{background:var(--yellow);color:#1a1a1a}.phase.p5{background:#1a1a1a}
+.idea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.idea b.n{width:40px;height:40px;border-radius:12px;border:2px dashed var(--teal);color:var(--tealDeep);display:grid;place-items:center;font:700 20px Fredoka,sans-serif}
+.idea p{margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card p{margin:6px 0 0}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.num{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.step:nth-of-type(3n+2) .num{background:var(--purple)}.step:nth-of-type(3n) .num{background:var(--orange)}
+.step p{margin:8px 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em;background:var(--tip);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+.codebox{margin:12px 0;border-radius:12px;overflow:hidden;background:var(--code);color:#f3f3f3}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 6px 6px 16px;font:600 14px "JetBrains Mono",monospace;background:#000;color:var(--yellow);min-height:44px}
+.copy{font:700 14px Nunito,sans-serif;border:0;border-radius:8px;background:var(--teal);color:#fff;padding:10px 16px;min-height:40px;cursor:pointer;flex:none}
+pre{margin:0;padding:16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace}
+pre.wrapit{white-space:pre-wrap;word-break:break-all}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:#8fd19e}.q{background:var(--yellow);color:#1a1a1a;border-radius:4px;padding:0 3px}
+.read{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:12px 0}
+.read h4{margin:0 0 4px;font:700 17px Fredoka,sans-serif}
+.read ul{margin:0;padding-left:18px}.read li{margin:4px 0}
+.tip{background:var(--tip);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+.tip strong{color:var(--tealDeep)}
+.alt .tip{background:var(--card)}
+.warn{border:2px solid var(--orange);background:var(--card)}
+.warn strong{color:var(--orange)}
+kbd{font:700 13px Nunito,sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:var(--card)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 16px Fredoka,sans-serif}
+td:first-child{white-space:nowrap}
+.editors{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.ed{border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.ed .bar{padding:8px 12px;font:700 14px Nunito,sans-serif;background:var(--tip)}
+.ed pre{font-size:13.5px}
+.ed.plain pre{background:#fff;color:#111}
+.ed.ide pre{background:#1e1e1e;color:#d4d4d4}
+.t1{color:#569cd6}.t2{color:#9cdcfe}.t3{color:#ce9178}.t4{color:#6a9955}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:12px 0}
+.pick{display:grid;grid-template-columns:auto auto;gap:10px 12px;align-items:center;justify-content:start}
+.pick label{font-weight:800}
+.pick input{width:64px;height:44px;border:2px solid var(--line);border-radius:10px;padding:2px;background:var(--card);cursor:pointer}
+.preview{border-radius:12px;border:2px solid var(--line);padding:18px;font-family:Arial,sans-serif;min-height:170px}
+.preview h1{font:700 26px Arial,sans-serif;margin:0 0 6px}.preview h2{font:700 18px Arial,sans-serif;margin:10px 0 4px}.preview p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font:700 13px "JetBrains Mono",monospace;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chips i{display:inline-block;width:18px;height:18px;border-radius:5px}
+.out{font:600 14px Nunito,sans-serif;color:var(--soft);min-height:1.5em}
+.makeband{background:var(--purple);color:#fff}
+.makeband .step{border-color:rgba(255,255,255,.25)}
+.makeband code{background:rgba(255,255,255,.18);color:#fff}.makeband pre code{background:none}
+.makeband .tip{background:rgba(255,255,255,.14)}.makeband .tip strong{color:var(--yellow)}
+.makeband .warn{border-color:var(--yellow)}.makeband .warn strong{color:var(--yellow)}
+.makeband .read{border-color:var(--yellow)}
+.makeband a{color:var(--yellow)}
+.makeband .num,.makeband .step:nth-of-type(n) .num{background:var(--yellow);color:#1a1a1a}
+.fix dt{font-weight:800;margin-top:14px}.fix dd{margin:4px 0 0;color:var(--soft)}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--tealDeep);outline-offset:2px}
+@media(max-width:600px){.hero .wrap,.builder{grid-template-columns:1fr}.fig{min-height:250px}.step{grid-template-columns:1fr;gap:8px}td:first-child{white-space:normal}table{font-size:14px}}
+
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:14px 22px;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font:700 17px Nunito,sans-serif;min-height:48px}
+.cta:hover{background:#0E7F78}
+.painter{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px;box-shadow:8px 10px 0 rgba(123,92,250,.25)}
+.sheetbar{display:flex;gap:8px;align-items:center;font:600 13px "JetBrains Mono",monospace;margin-bottom:10px}
+.sheetbar span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-left:1px solid #c9c9c9;border-top:1px solid #c9c9c9;touch-action:none;user-select:none}
+.pgrid div{aspect-ratio:1;border-right:1px solid #c9c9c9;border-bottom:1px solid #c9c9c9;display:grid;place-items:center;font:600 11px "JetBrains Mono",monospace;color:#888;cursor:pointer;background:#fff}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pal button{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);font:700 15px "JetBrains Mono",monospace;cursor:pointer}
+.pal button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.rowbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rowbtn button{font:700 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+.rowbtn button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:10px 0}
+.fx{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.fx b{flex:none;padding:8px 12px;background:var(--tip);font:italic 700 15px Georgia,serif}
+.fx code{flex:1;background:none;padding:8px 12px;font-size:14.5px;display:flex;align-items:center}
+.fx button{flex:none;border:0;background:var(--teal);color:#fff;font:700 13px Nunito,sans-serif;padding:0 14px;cursor:pointer;min-height:44px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:10px 0}
+.parts div{border:2px dashed var(--purple);border-radius:12px;padding:10px 12px;font-size:15px}
+.parts div:nth-child(2){border-color:var(--teal)}.parts div:nth-child(3){border-color:var(--orange)}.parts div:nth-child(4){border-color:var(--yellow)}
+.parts code{display:inline-block;margin-bottom:4px}
+.makeband .parts div{color:#fff}
+.makeband .fx{background:#fff;border-color:rgba(255,255,255,.6)}
+.makeband .fx code{background:none;color:#1a1a1a}
+.makeband .fx b{color:#1a1a1a}
+
+.sheet{border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;color:#1a1a1a;box-shadow:8px 10px 0 rgba(123,92,250,.25)}
+.sbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#f1f3f4;border-bottom:1px solid #ddd}
+.sbar .dot{width:10px;height:10px;border-radius:50%;background:#ccc}
+.sbar .fname{margin-left:8px;font:600 13px Arial,sans-serif;color:#444}
+.scard{margin:14px;border:1px solid #e3e3e3;background:#FFFBEB;background-image:linear-gradient(#ececec 1px,transparent 1px),linear-gradient(90deg,#ececec 1px,transparent 1px);background-size:100% 24px,64px 100%}
+.stitle{background:#12A39A;color:#fff;text-align:center;font:700 15px Arial,sans-serif;padding:8px;letter-spacing:.03em}
+.sbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;padding:14px;background:rgba(255,251,235,.85)}
+.smsg .msg{font:700 17px/1.3 Arial,sans-serif;color:#7B5CFA;margin:0 0 6px}
+.smsg .sig{font:italic 13px Arial,sans-serif;color:#555;margin:0 0 12px}
+.smsg .bday{font:700 12px Arial,sans-serif;margin:0 0 10px}
+.smsg .ph{font:700 13px Arial,sans-serif;color:#12A39A;margin:0 0 4px}
+.pvb{display:grid;grid-template-columns:9em 1.4em minmax(0,1fr);gap:6px;align-items:center;font:700 12px Arial,sans-serif;margin:3px 0}
+.pvb i{display:block;height:11px;transition:width .4s}
+.spix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-self:start;border:1px solid #ddd}
+.spix span{aspect-ratio:1}
+.snote{margin:0 14px 14px;padding:8px 10px;background:#FFF1C7;font:12px/1.35 Arial,sans-serif;border:1px solid #f0dca0}
+.snote b{display:block;color:#E53935;margin-bottom:2px}
+.stabs{display:flex;gap:2px;padding:0 10px;background:#f1f3f4;border-top:1px solid #ddd;overflow:hidden}
+.stabs span{flex:none;font:600 12px Arial,sans-serif;color:#555;padding:7px 10px}
+.stabs span.on{background:#fff;color:#12A39A;border-bottom:3px solid #12A39A}
+@media(max-width:600px){.sbody{grid-template-columns:1fr}.spix{max-width:180px}}
+
+.excuse{font:700 19px/1.35 Arial,sans-serif;color:#1a1a1a;margin:0 0 12px;min-height:3.9em}
+.cred{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font:700 13px Arial,sans-serif;margin:6px 0}
+.cred i{display:block;height:12px;background:#FF7A3D;transition:width .4s}
+.verdict{font:700 15px Arial,sans-serif;color:#7B5CFA;margin:6px 0 0}
+.wgrid{display:grid;gap:6px;max-width:300px;margin:0 auto}
+.wrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.wrow span{aspect-ratio:1;display:grid;place-items:center;font:700 22px Arial,sans-serif;border:2px solid #d3d6da;color:#1a1a1a;background:#fff;text-transform:uppercase}
+.wrow span.g{background:#6AAA64;border-color:#6AAA64;color:#fff}.wrow span.y{background:#C9B458;border-color:#C9B458;color:#fff}.wrow span.x{background:#787C7E;border-color:#787C7E;color:#fff}
+.wform{display:flex;gap:8px;max-width:300px;margin:12px auto 0}
+.wform input{flex:1;min-width:0;font:700 18px Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em;padding:8px 10px;border:2px solid #1a1a1a;border-radius:10px;min-height:44px}
+.wform button{font:700 14px Nunito,sans-serif;border:0;border-radius:10px;background:#12A39A;color:#fff;padding:0 14px;min-height:44px;cursor:pointer}
+.wmsg{text-align:center;font:700 14px Arial,sans-serif;min-height:1.4em;margin-top:8px;color:#7B5CFA}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.swatches span{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.swatches i{width:28px;height:28px;border-radius:6px;display:inline-block}
+</style>
+</head>
+<body>
+
+<div class="back"><a href="./">&larr; Codage</a><a href="../index.html">Mme Bernatchez</a></div>
+
+<header class="band hero">
+  <span class="cf" aria-hidden="true" style="top:24px;left:44%;width:14px;height:6px;background:#FFC93C;transform:rotate(25deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:70px;left:52%;width:10px;height:10px;background:#7B5CFA;border-radius:50%"></span>
+  <span class="cf" aria-hidden="true" style="bottom:30px;left:47%;width:16px;height:6px;background:#12A39A;transform:rotate(-30deg)"></span>
+  <span class="cf" aria-hidden="true" style="top:30px;right:4%;width:12px;height:5px;background:#FF7A3D;transform:rotate(60deg)"></span>
+  <div class="wrap">
+    <div>
+      <p class="badge">Codage autoguidé · ESMO</p>
+      <h1>Le <span class="t">générateur d'excuses</span><span class="x">!</span></h1>
+      <p>Tu n'as (vraiment) pas fait tes devoirs? Construis dans Google Sheets un générateur qui invente des excuses absurdes au hasard, avec une note de crédibilité et le verdict de ton enseignante.</p>
+      <div class="meta"><span>Google Sheets</span><span>Formules</span><span>Environ 40 min</span></div>
+      <a class="cta" href="https://docs.google.com/spreadsheets/d/1GmTsxD2X-nF_XW-rveG4dT5oC5mmx3cv5eRF7iJHXPc/copy" target="_blank" rel="noopener">Ouvre le modèle et crée ta copie &rarr;</a>
+    </div>
+    <div>
+      <div class="sheet" aria-label="Aperçu du générateur d'excuses">
+        <div class="sbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">Générateur d'excuses</span></div>
+        <div class="scard" style="padding:16px;background:#FFFBEB">
+          <p class="excuse" id="exText"></p>
+          <div class="cred"><span>Crédibilité</span><i id="exBar"></i><span id="exPct"></span></div>
+          <p class="verdict" id="exVerdict"></p>
+        </div>
+        <div class="stabs"><span>Mode d'emploi</span><span class="on">Générateur</span><span>Mes listes</span></div>
+      </div>
+      <div class="rowbtn" style="justify-content:flex-end"><button type="button" id="exNext">Une autre excuse</button></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#lecon">Mini-leçon</a>
+  <a href="#copie">Ta copie</a>
+  <a href="#phase1">1 · Le générateur</a>
+  <a href="#phase2">2 · Tes listes</a>
+  <a href="#phase3">3 · Le verdict</a>
+  <a href="#bonus">Bonus</a>
+  <a href="#depannage">Dépannage</a>
+</nav>
+
+<main>
+<section class="band" id="lecon"><div class="wrap">
+  <h2>Mini-leçon&nbsp;: comment on invente une excuse au hasard&nbsp;?</h2>
+  <p class="lead">Ton générateur a 4 listes de mots&nbsp;: <strong>Qui</strong>, <strong>A fait quoi</strong>, <strong>Avec quoi</strong> et <strong>Quand</strong>. Il pige un mot au hasard dans chaque liste et les colle ensemble pour faire une phrase.</p>
+  <div class="idea"><b class="n">1</b><div>
+    <h3>Une formule commence toujours par =</h3>
+    <p>Dans un chiffrier, une case peut contenir du texte, un nombre… ou une <strong>formule</strong>, qui calcule quelque chose. Elle commence toujours par <code>=</code>.</p>
+  </div></div>
+  <div class="idea"><b class="n">2</b><div>
+    <h3>Le hasard&nbsp;: RANDBETWEEN</h3>
+    <p><code>RANDBETWEEN(1,10)</code> donne un nombre entier au hasard entre 1 et 10. C'est comme lancer un dé à 10 faces. Un nouveau nombre est tiré chaque fois que tu modifies la feuille.</p>
+  </div></div>
+  <div class="idea"><b class="n">3</b><div>
+    <h3>Prendre le mot numéro X&nbsp;: INDEX</h3>
+    <p><code>INDEX(liste, 3)</code> donne le 3<sup>e</sup> mot de la liste. Si on remplace 3 par un nombre au hasard, on obtient un mot au hasard&nbsp;!</p>
+  </div></div>
+  <div class="idea"><b class="n">4</b><div>
+    <h3>Coller du texte&nbsp;: &amp;</h3>
+    <p>Le <code>&amp;</code> colle des morceaux de texte ensemble&nbsp;: <code>"Bon"&amp;"jour"</code> donne «&nbsp;Bonjour&nbsp;». Pour ajouter une espace entre deux mots, on colle <code>" "</code>.</p>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="copie" style="background:var(--tip)"><div class="wrap">
+  <h2>Avant de commencer&nbsp;: ta copie</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Crée ta copie du modèle</h3>
+    <p>Connecte-toi à ton compte Google, puis clique sur <a href="https://docs.google.com/spreadsheets/d/1GmTsxD2X-nF_XW-rveG4dT5oC5mmx3cv5eRF7iJHXPc/copy" target="_blank" rel="noopener"><strong>Ouvre le modèle et crée ta copie</strong></a>. Clique sur <strong>Make a copy</strong>.</p>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Renomme-la</h3>
+    <p>Clique sur le titre en haut à gauche et écris&nbsp;: <code>Générateur d'excuses – ton prénom</code>. Les cases <strong>jaune pâle</strong> sont celles que tu remplis.</p>
+  </div></div>
+</div></section>
+
+<section class="band" id="phase1"><div class="wrap">
+  <p class="phase">Phase 1</p>
+  <h2>Découvre le générateur</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Lance des excuses</h3>
+    <p>Ouvre l'onglet <strong>Générateur</strong>. Lis ton excuse à voix haute. Pour en avoir une nouvelle, écris n'importe quoi dans la case jaune <strong>Nouvelle excuse</strong> et appuie sur <kbd>Entrée</kbd>. Recommence&nbsp;!</p>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Lis la formule</h3>
+    <p>Clique sur l'excuse. Dans la <strong>barre de formule</strong> (à côté de <em>fx</em>), tu vois une longue formule. Elle répète 4 fois le même morceau, une fois par liste&nbsp;:</p>
+    <div class="fx"><b>fx</b><code>INDEX('Mes listes'!$A$4:$A$33,RANDBETWEEN(1,COUNTA('Mes listes'!$A$4:$A$33)))</code><button type="button">Copier</button></div>
+    <div class="parts">
+      <div><code>'Mes listes'!$A$4:$A$33</code><br>La liste <strong>Qui?</strong>, dans l'onglet Mes listes</div>
+      <div><code>COUNTA(…)</code><br>Compte combien de mots il y a dans la liste</div>
+      <div><code>RANDBETWEEN(1,…)</code><br>Pige un numéro au hasard entre 1 et ce nombre</div>
+      <div><code>INDEX(…,…)</code><br>Donne le mot qui porte ce numéro</div>
+    </div>
+    <p>Ensuite, les <code>&amp;" "&amp;</code> collent les 4 mots avec des espaces, et le <code>"."</code> ajoute le point à la fin.</p>
+  </div></div>
+  <div class="step"><div class="num">3</div><div>
+    <h3>La crédibilité</h3>
+    <div class="fx"><b>fx</b><code>=RANDBETWEEN(0,100)</code><button type="button">Copier</button></div>
+    <p>Un nombre au hasard entre 0 et 100. La barre, c'est <code>REPT("█",…)</code>&nbsp;: elle répète le bloc █ une fois par tranche de 10 %.</p>
+  </div></div>
+</div></section>
+
+<section class="band alt" id="phase2" style="background:var(--tip)"><div class="wrap">
+  <p class="phase p2">Phase 2</p>
+  <h2>Écris tes propres listes</h2>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Ajoute tes mots</h3>
+    <p>Ouvre l'onglet <strong>Mes listes</strong>. Sous chaque liste, ajoute au moins 3 idées à toi dans les cases jaunes vides, <strong>sans sauter de ligne</strong>. Plus c'est absurde, mieux c'est&nbsp;!</p>
+    <div class="tip"><strong>Attention à la grammaire&nbsp;:</strong> chaque morceau doit bien s'enchaîner avec les autres. Teste ta phrase dans ta tête&nbsp;: «&nbsp;[Qui] [a fait quoi] [avec quoi] [quand].&nbsp;» Par exemple&nbsp;: <em>Un raton laveur</em> / <em>a mangé</em> / <em>mon devoir</em> / <em>pendant une éclipse</em>.</div>
+    <div class="tip"><strong>La règle d'or&nbsp;:</strong> drôle, jamais méchant. Pas de vraies personnes de l'école dans tes listes.</div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Teste</h3>
+    <p>Retourne dans <strong>Générateur</strong> et relance plusieurs fois. Tes nouveaux mots apparaissent&nbsp;? C'est grâce à <code>COUNTA</code>&nbsp;: la formule compte toute seule les mots que tu ajoutes.</p>
+  </div></div>
+</div></section>
+
+<section class="band makeband" id="phase3"><div class="wrap">
+  <p class="phase p3">Phase 3</p>
+  <h2>Écris ta formule&nbsp;: le verdict</h2>
+  <p class="lead">À toi de coder&nbsp;! La case jaune <strong>Verdict</strong> est vide. Tu vas y écrire une formule qui décide comment Madame réagit, selon la crédibilité.</p>
+  <div class="step"><div class="num">1</div><div>
+    <h3>Écris ta formule</h3>
+    <p>Clique sur la case jaune sous <strong>Verdict</strong> et tape (ou colle) cette formule, puis <kbd>Entrée</kbd>&nbsp;:</p>
+    <div class="fx"><b>fx</b><code>=IF(C9&gt;=80,"Madame te croit… peut-être.",IF(C9&gt;=40,"Madame lève un sourcil.","Madame éclate de rire."))</code><button type="button">Copier</button></div>
+    <div class="read"><h4>Lis ton code</h4><ul>
+      <li><code>IF(condition, si vrai, si faux)</code>&nbsp;: <em>si</em> la condition est vraie, on affiche le 1<sup>er</sup> texte. <em>Sinon</em>, le 2<sup>e</sup>.</li>
+      <li><code>C9&gt;=80</code>&nbsp;: «&nbsp;la crédibilité est-elle de 80 ou plus&nbsp;?&nbsp;»</li>
+      <li>Il y a un <code>IF</code> dans un autre <code>IF</code>&nbsp;: si ce n'est pas 80 ou plus, on vérifie si c'est 40 ou plus. Sinon, c'est le fou rire.</li>
+    </ul></div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div>
+    <h3>Rends-la à toi</h3>
+    <p>Change les phrases entre guillemets pour tes propres réactions. Change aussi les nombres&nbsp;: et si Madame te croyait seulement à 95 % et plus&nbsp;? Ajoute même un 3<sup>e</sup> <code>IF</code> pour une 4<sup>e</sup> réaction&nbsp;!</p>
+  </div></div>
+</div></section>
+
+<section class="band" id="bonus"><div class="wrap">
+  <h2>Défis bonus</h2>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+    <div class="card"><h3>1. Un vrai bouton</h3><p>Clique sur la case jaune <strong>Nouvelle excuse</strong>, puis <strong>Insert → Checkbox</strong>. Maintenant, chaque clic sur la case à cocher lance une nouvelle excuse&nbsp;!</p></div>
+    <div class="card"><h3>2. Une 5<sup>e</sup> liste</h3><p>Dans <strong>Mes listes</strong>, crée une liste <strong>Pourquoi?</strong> en colonne E («&nbsp;parce que la Lune était pleine&nbsp;»). Ajoute-la à la fin de la formule de l'excuse avec <code>&amp;" "&amp;</code> et le même morceau, en changeant les <code>A</code> pour des <code>E</code>.</p></div>
+    <div class="card"><h3>3. L'excuse de retard</h3><p>Dans la formule de l'excuse, remplace <code>"Désolé·e, Madame! "</code> par <code>"Je suis en retard parce que "</code>. Change ensuite tes listes pour qu'elles fonctionnent avec ce début.</p></div>
+    <div class="card"><h3>4. Des couleurs</h3><p>Sélectionne la case de crédibilité, puis <strong>Format → Conditional formatting</strong>&nbsp;: <strong>Greater than or equal to</strong> 80 en vert, et <strong>Less than</strong> 40 en rouge.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="depannage" style="background:var(--tip)"><div class="wrap">
+  <h2>Ça ne marche pas&nbsp;?</h2>
+  <dl class="fix">
+    <dt>Je vois «&nbsp;Formula parse error&nbsp;»</dt>
+    <dd>Il manque un guillemet, une parenthèse ou un <code>&amp;</code>. Compte tes guillemets&nbsp;: ils vont toujours par deux. Ou recopie la formule à partir de cette page.</dd>
+    <dt>Mon excuse a un trou (deux espaces de suite)</dt>
+    <dd>Tu as sauté une ligne dans une liste. Remonte tes mots pour qu'il n'y ait aucune case vide au milieu.</dd>
+    <dt>L'excuse ne change pas</dt>
+    <dd>Elle change seulement quand tu modifies la feuille. Écris quelque chose dans la case <strong>Nouvelle excuse</strong>, puis <kbd>Entrée</kbd>.</dd>
+    <dt>Le verdict ne change jamais</dt>
+    <dd>Vérifie que ta formule parle bien de <code>C9</code>, la case de la crédibilité.</dd>
+    <dt>Je n'arrive pas à modifier le modèle</dt>
+    <dd>Tu es dans le modèle, pas dans ta copie. Fais <strong>File → Make a copy</strong>.</dd>
+  </dl>
+</div></section>
+</main>
+
+<footer>Codage autoguidé · ESMO · Mme Bernatchez</footer>
+
+<script>
+{
+  const L = [
+    ["Mon petit frère","Le chat de ma voisine","Un raton laveur","Mon grand-père","Un extraterrestre","Le Wi-Fi de l'école","Ma tante influenceuse","Un pigeon très fâché","Le chien du concierge","Mon double d'un univers parallèle"],
+    ["a mangé","a fait un avion en papier avec","a caché","a lancé dans la neige","a vendu en ligne","a teint en mauve","a utilisé comme couverture","a enterré dans le jardin","a envoyé dans l'espace","a confondu avec une pizza"],
+    ["mon cahier de maths","ma calculatrice","mes notes de cours","ma clé USB","mon devoir","mon crayon préféré","ma feuille de travail","mon sac d'école","mon projet de sciences","mon agenda"],
+    ["pendant une éclipse solaire","pendant la tempête de neige","à 3 h du matin","pendant mon cours de piano","pendant que je dormais","juste avant l'autobus","pendant un mariage","pendant le souper de famille","pendant une alerte au feu","pendant que je faisais mes devoirs (vraiment!)"]
+  ];
+  const r = a => a[Math.floor(Math.random() * a.length)];
+  const go = () => {
+    document.getElementById("exText").textContent = "Désolé·e, Madame! " + L.map(r).join(" ") + ".";
+    const c = Math.floor(Math.random() * 101);
+    document.getElementById("exBar").style.width = c + "%";
+    document.getElementById("exPct").textContent = c + " %";
+    document.getElementById("exVerdict").textContent = c >= 80 ? "Madame te croit… peut-être." : c >= 40 ? "Madame lève un sourcil." : "Madame éclate de rire.";
+  };
+  document.getElementById("exNext").addEventListener("click", go);
+  go();
+
+  document.querySelectorAll(".fx button").forEach(b => {
+    b.addEventListener("click", async () => {
+      const t = b.previousElementSibling.innerText;
+      try { await navigator.clipboard.writeText(t); b.textContent = "Copié!"; }
+      catch (e) { const rg = document.createRange(); rg.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(rg); b.textContent = "Ctrl+C"; }
+      setTimeout(() => b.textContent = "Copier", 1800);
+    });
+  });
+}
+</script>
+</body>
+</html>
