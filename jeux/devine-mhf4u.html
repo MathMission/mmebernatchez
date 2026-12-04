@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devine! MHF4U</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: classroom game show, loud and readable from the back row
+   IDEA: the classroom chalkboard in its wooden frame
+   PICTURE: the card itself — huge word + chalk drawing on the board
+   COLOUR and TYPE: board green, wood frame, chalk white/yellow/pink/blue; Fredoka
+   LAYOUT: header scoreboard, one full-height screen at a time */
+:root{color-scheme:dark;--bg:#13271f;--board:#1d3a30;--ink:#f3efe2;--dim:#a9b8ad;--y:#ffd84d;--p:#ff7aa2;--c:#7fd6ff;--ok:#2fcf7a;--pass:#ff9f43;--wood:#7a5432}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;color:#10211a;background:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+[hidden]{display:none!important}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+.board{background:radial-gradient(ellipse at 30% 20%,#25483b,var(--board) 70%);border:clamp(8px,1.2vw,16px) solid var(--wood);border-radius:10px;box-shadow:inset 0 0 40px #0006,0 6px 0 #4d331d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(3vw,16px);background:#0d1c16;border-bottom:6px solid var(--wood)}
+.top h1{margin:0;font-size:28px;line-height:1;font-weight:700;color:var(--y)}
+.top h1 small{color:var(--dim);font-size:15px;font-weight:500;margin-left:8px}
+.sb{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.chip{background:#ffffff12;border-radius:999px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.chip b{color:var(--y);margin-left:8px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--y);color:#10211a}.chip.on b{color:#10211a}
+.ghost{background:#ffffff14;color:var(--ink)}
+</style>
+<header class="top">
+  <h1>Devine!<small>Heads Up · MHF4U</small></h1>
+  <div class="sb" id="sb"></div>
+  <button class="ghost" id="fs" type="button">Plein écran</button>
+</header>
+
+<style>
+.wrap{padding:clamp(20px,3vw,44px) max(4vw,16px);max-width:1240px;margin:auto}
+.setup{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.setup .board{padding:clamp(18px,2.4vw,32px)}
+.row{margin-bottom:22px}.row>label,.lab{display:block;font-weight:600;color:var(--y);margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:#ffffff14;color:var(--ink);min-width:56px}
+.seg button[aria-pressed=true]{background:var(--y);color:#10211a}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+input[type=text]{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid #ffffff30;background:#0d1c16;color:var(--ink)}
+.tog{display:flex;align-items:center;gap:10px;cursor:pointer}
+.tog input{width:24px;height:24px;accent-color:var(--y)}
+.go{background:var(--ok);font-size:22px;padding:14px 28px}
+.how ol{padding-left:22px;margin:0}.how li{margin-bottom:10px}
+.how kbd{background:var(--ink);color:#10211a;border-radius:6px;padding:1px 7px;font:600 14px Fredoka,sans-serif}
+.note{color:var(--dim);font-size:14px}
+@media(max-width:800px){.setup{grid-template-columns:1fr}}
+</style>
+<section id="setup" class="wrap">
+  <div class="setup">
+    <div class="board">
+      <h2>Nouvelle partie</h2>
+      <div class="row"><span class="lab">Nombre d'équipes</span>
+        <div class="seg" id="nTeams"></div>
+        <div class="names" id="names"></div>
+      </div>
+      <div class="row"><span class="lab">Durée d'une manche</span>
+        <div class="seg" id="durs"></div>
+      </div>
+      <div class="row"><span class="lab">Thèmes</span>
+        <div class="seg" id="cats"></div>
+        <p class="note" id="nCards"></p>
+      </div>
+      <div class="row"><label class="tog"><input type="checkbox" id="ban" checked> Afficher des mots interdits sur chaque carte</label></div>
+      <div class="seg"><button class="go" id="start" type="button">Commencer la partie</button><button class="ghost" id="resume" type="button" hidden>Reprendre la partie en cours</button></div>
+    </div>
+    <div class="how">
+      <h2>Comment jouer</h2>
+      <ol>
+        <li>Une personne de l'équipe se place <b>dos au tableau</b>. Elle ne doit pas voir l'écran.</li>
+        <li>Ses coéquipiers lui font deviner le mot en le décrivant, sans dire le mot ni les mots interdits.</li>
+        <li>L'arbitre (l'enseignante ou un élève) appuie sur <kbd>→</kbd> ou <kbd>Entrée</kbd> quand c'est trouvé : <b>+1 point</b>.</li>
+        <li>Pour passer, <kbd>←</kbd> ou <kbd>Retour</kbd> : <b>0 point</b>. On peut passer autant de fois qu'on veut.</li>
+        <li>À la fin du temps, on revoit les cartes, on corrige au besoin, et les points s'ajoutent au tableau.</li>
+      </ol>
+      <p class="note">Une télécommande de présentation fonctionne aussi (page suivante = trouvé, page précédente = passer). <kbd>P</kbd> met le jeu en pause.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.ready{text-align:center;display:grid;place-items:center;min-height:calc(100dvh - 80px)}
+.ready .board{padding:clamp(28px,5vw,64px);max-width:900px}
+.ready .who{font-size:clamp(44px,7vw,96px);font-weight:700;color:var(--y);line-height:1.05;margin:8px 0 18px}
+.ready p{font-size:clamp(18px,2vw,24px);margin:0 0 24px}
+</style>
+<section id="ready" class="wrap ready" hidden>
+  <div class="board">
+    <div class="note">Au tour de</div>
+    <div class="who" id="who"></div>
+    <p>Le devineur se place dos au tableau.<br>Prêts? L'arbitre lance la manche.</p>
+    <button class="go" id="goBtn" type="button">C'est parti! (Entrée)</button>
+  </div>
+</section>
+
+<style>
+.play{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px;height:calc(100dvh - 72px);padding:12px max(2vw,12px)}
+.hud{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600;font-size:clamp(18px,2vw,26px)}
+.hud .t{margin-left:auto;font-size:clamp(40px,5vw,72px);line-height:1;font-variant-numeric:tabular-nums;color:var(--y)}
+.hud .t.low{color:var(--p)}
+.bar{height:12px;border-radius:9px;background:#ffffff18;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);width:100%}
+.card{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(10px,1.6vw,22px);text-align:center;min-height:0}
+.cat{color:var(--dim);font-size:clamp(14px,1.4vw,18px)}
+.word{font-size:clamp(40px,6.4vw,104px);font-weight:700;line-height:1.05;margin:2px 0 6px;text-wrap:balance}
+.fig{position:relative;min-height:200px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.eq{color:var(--c);font-size:clamp(16px,1.8vw,24px);min-height:1.2em}
+.banl{font-size:clamp(16px,1.7vw,22px);color:var(--p)}
+.ctr{display:grid;grid-template-columns:1fr 1fr auto;gap:12px}
+.ctr button{font-size:clamp(22px,2.6vw,34px);min-height:clamp(64px,9vh,96px)}
+.bPass{background:var(--pass)}.bOk{background:var(--ok)}
+.flash{animation:fl .35s}@keyframes fl{from{box-shadow:inset 0 0 0 400px var(--f)}}
+.paused{position:absolute;inset:0;display:grid;place-items:center;background:#0d1c16e6;font-size:48px;font-weight:700;color:var(--y)}
+</style>
+<section id="play" class="play" hidden>
+  <div class="hud"><span id="pTeam"></span><span class="chip">Trouvés <b id="pScore">0</b></span><span class="t" id="tm">60</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="board card" id="card" style="position:relative">
+    <div><div class="cat" id="cat"></div><div class="word" id="word"></div></div>
+    <div class="fig"><canvas id="cv"></canvas></div>
+    <div><div class="eq" id="eq"></div><div class="banl" id="banl"></div></div>
+    <div class="paused" id="pz" hidden>Pause — P pour continuer</div>
+  </div>
+  <div class="ctr">
+    <button class="bPass" id="bPass" type="button">← Passer</button>
+    <button class="bOk" id="bOk" type="button">Trouvé! →</button>
+    <button class="ghost" id="bPause" type="button">Pause</button>
+  </div>
+</section>
+
+<style>
+.recap .board{padding:clamp(18px,3vw,40px)}
+.pts{font-size:clamp(48px,7vw,96px);font-weight:700;color:var(--y);line-height:1}
+.list{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.list button{font-size:20px;background:#ffffff14;color:var(--dim);text-decoration:line-through}
+.list button.ok{background:var(--ok);color:#10211a;text-decoration:none}
+</style>
+<section id="recap" class="wrap recap" hidden>
+  <div class="board">
+    <div class="note" id="rTeam"></div>
+    <h2>Temps écoulé!</h2>
+    <div class="pts" id="rPts"></div>
+    <p class="note">Touchez une carte pour corriger : vert = trouvé, barré = passé.</p>
+    <div class="list" id="rList"></div>
+    <div class="seg"><button class="go" id="next" type="button"></button><button class="ghost" id="end" type="button">Terminer la partie</button></div>
+  </div>
+</section>
+
+<style>
+.final{text-align:center}.final .board{padding:clamp(24px,4vw,56px)}
+.pod{display:grid;gap:10px;max-width:640px;margin:20px auto}
+.pod div{display:flex;justify-content:space-between;font-size:clamp(22px,2.6vw,32px);background:#ffffff12;border-radius:14px;padding:12px 20px}
+.pod div:first-child{background:var(--y);color:#10211a;font-weight:700}
+</style>
+<section id="final" class="wrap final" hidden>
+  <div class="board">
+    <div class="note">Fin de la partie</div>
+    <h2 id="win"></h2>
+    <div class="pod" id="pod"></div>
+    <button class="go" id="again" type="button">Nouvelle partie</button>
+  </div>
+</section>
+
+<style>
+#cd{position:fixed;inset:0;display:grid;place-items:center;background:#0d1c16f0;font-size:min(40vw,320px);font-weight:700;color:var(--y);z-index:9}
+</style>
+<div id="cd" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const P=Math.PI;
+const K={y:'#ffd84d',p:'#ff7aa2',c:'#7fd6ff',i:'#f3efe2',d:'#6f8a7d',ok:'#3ddc84',bg:'#1d3a30',grid:'rgba(243,239,226,.10)',ax:'rgba(243,239,226,.55)'};
+const Y=K.y,I=K.i;
+const CATS={poly:'Polynômes',rat:'Fonctions rationnelles',exp:'Exponentielles et logarithmes',trig:'Trigonométrie',gen:'Caractéristiques et transformations'};
+const g=(cat,w,ban,d,eq)=>({cat,w,ban,eq,d:Object.assign({t:'g'},d)});
+const F=(cat,w,ban,l,o)=>({cat,w,ban,d:Object.assign({t:'f',l},o||{})});
+const O=(cat,w,ban,m)=>({cat,w,ban,d:{t:'c',m}});
+const cub=x=>.25*(x+3)*x*(x-3),qua=x=>.15*(x+3)*(x+1)*(x-1)*(x-3),ext=x=>.15*x**3-1.2*x,pa=x=>.25*x*x+.5;
+const T={x:[-.6,2*P+.6],y:[-3,3],trig:1};
+const CARDS=[
+g('poly','Fonction cubique',['degré 3','cube','trois'],{fs:[{f:cub}]},'f(x) = ¼x(x + 3)(x − 3)'),
+g('poly','Fonction polynomiale de degré 4',['quatre','quartique','W'],{fs:[{f:qua}]}),
+g('poly',"Multiplicité d'un zéro",['double','répété','touche'],{fs:[{f:x=>.2*(x+2)**2*(x-2.5)}],pts:[[-2,0,'×2'],[2.5,0,'×1']]}),
+g('poly','Comportement aux extrémités',['infini','bout','flèche'],{x:[-4,4],fs:[{f:ext}],ar:[[3.2,ext(3.2),3.75,ext(3.75),'',K.p],[-3.2,ext(-3.2),-3.75,ext(-3.75),'',K.p]],lb:[[2.4,4.3,'y → +∞'],[-2.4,-4.3,'y → −∞']]}),
+g('poly','Point tournant',['maximum','minimum','sommet'],{fs:[{f:cub}],pts:[[-1.732,2.6],[1.732,-2.6]]}),
+g('poly',"Abscisses à l'origine",['zéro','axe des x','croise'],{fs:[{f:cub}],pts:[[-3,0],[0,0],[3,0]]}),
+g('poly',"Ordonnée à l'origine",['axe des y','croise','début'],{fs:[{f:x=>.2*(x+3)*(x-1)*(x-4)}],pts:[[0,2.4,'(0 ; 2,4)']]}),
+g('poly','Inéquation polynomiale',['plus grand','signe','intervalle'],{fs:[{f:qua}],sh:[[-5,-3],[-1,1],[3,5]],lb:[[0,-3.9,'P(x) > 0']]}),
+F('poly','Division synthétique',['diviser','Horner','tableau'],['2 │ 1  −3   0   4','  │     2  −2  −4','  └──────────────','    1  −1  −2 │ 0'],{mono:1}),
+F('poly','Théorème du reste',['reste','diviser','évaluer'],['P(x) ÷ (x − 2)','reste = P(2)']),
+F('poly','Théorème des facteurs',['facteur','zéro','diviser'],['P(3) = 0','⇔ (x − 3) est un facteur']),
+F('poly','Coefficient dominant',['premier','devant','nombre'],[[['−3',Y],['x⁴ + 2x² − 7',I]]]),
+F('poly',"Degré d'un polynôme",['exposant','puissance','plus grand'],[[['5x',I],['³',Y],[' + 2x − 1',I]]]),
+
+g('rat','Asymptote verticale',['verticale','diviser par zéro','droite'],{fs:[{f:x=>1/(x-1)}],va:[1]},'f(x) = 1 / (x − 1)'),
+g('rat','Asymptote horizontale',['horizontale','approche','droite'],{fs:[{f:x=>1/(x+1)+2}],ha:[2],va:[-1]},'f(x) = 1 / (x + 1) + 2'),
+g('rat','Trou (discontinuité)',['point','manque','vide'],{fs:[{f:x=>x+1}],ho:[[2,3]]},'f(x) = (x² − x − 2) / (x − 2)'),
+g('rat',"Inverse d'une fonction (1/f)",['un sur','fraction','retourner'],{fs:[{f:x=>x/2,c:K.c,dash:1},{f:x=>2/x}]},'y = f(x) et y = 1 / f(x)'),
+g('rat','Fonction rationnelle',['fraction','quotient','asymptote'],{fs:[{f:x=>(2*x+1)/(x-1)}],va:[1],ha:[2]},'f(x) = (2x + 1) / (x − 1)'),
+
+g('exp','Croissance exponentielle',['double','augmente','exposant'],{fs:[{f:x=>2**x}]},'f(x) = 2ˣ'),
+g('exp','Demi-vie',['moitié','radioactif','temps'],{x:[-1,6],y:[-1,9],fs:[{f:x=>8*.5**x}],pts:[[0,8,'8'],[1,4,'4'],[2,2,'2'],[3,1,'1']]},'A(t) = 8(½)ᵗ'),
+g('exp','Fonction logarithmique',['log','exposant','inverse'],{x:[-2,8],y:[-4,4],fs:[{f:Math.log2}],pts:[[1,0],[2,1],[4,2]]},'f(x) = log₂ x'),
+g('exp',"Réciproque d'une fonction",['miroir','y = x','échanger'],{fs:[{f:x=>x,c:K.i,dash:1,w:2},{f:x=>2**x,c:K.c},{f:Math.log2}]},'f(x) = 2ˣ  et  f⁻¹(x) = log₂ x'),
+F('exp',"Logarithme d'un produit",['multiplier','additionner','somme'],['log(ab) = log a + log b']),
+F('exp',"Logarithme d'un quotient",['diviser','soustraire','différence'],['log(a/b) = log a − log b']),
+F('exp',"Logarithme d'une puissance",['exposant','devant','multiplier'],['log(aⁿ) = n · log a']),
+F('exp','Changement de base',['base','diviser','calculatrice'],['log₂ 7 = log 7 / log 2']),
+F('exp',"Base d'un logarithme",['petit','en bas','nombre'],[[['log',I],['₃',Y],[' 81 = 4',I]]]),
+F('exp','Équation exponentielle',['exposant','résoudre','égal'],['2ˣ = 32','x = 5']),
+F('exp','Échelle de pH',['acide','base','citron'],['pH = −log[H⁺]']),
+F('exp','Décibels',['son','bruit','fort'],['β = 10 log(I / I₀)']),
+F('exp','Échelle de Richter',['tremblement','terre','séisme'],['M = log(A / A₀)']),
+F('exp','Intérêt composé',['banque','argent','intérêt'],['A = P(1 + i)ⁿ']),
+
+O('trig','Cercle trigonométrique',['rayon','un','rond'],'unit'),
+O('trig','Radian',['angle','π','degré'],'rad'),
+O('trig','Règle ASTC',['quadrant','positif','tous'],'astc'),
+O('trig','Angle de référence',['aigu','axe des x','quadrant'],'ref'),
+O('trig','Angles coterminaux',['même','tour','360'],'cot'),
+{cat:'trig',w:'Triangles remarquables',ban:['spécial','30','45'],d:{t:'tri'}},
+g('trig','Fonction sinus',['sin','vague','onde'],{...T,y:[-2,2],fs:[{f:Math.sin}]},'f(x) = sin x'),
+g('trig','Fonction cosinus',['cos','vague','onde'],{...T,y:[-2,2],fs:[{f:Math.cos}]},'f(x) = cos x'),
+g('trig','Amplitude',['hauteur','moitié','maximum'],{...T,fs:[{f:x=>2*Math.sin(x)}],ar:[[P/2,0,P/2,2,'a',K.p,1]]},'f(x) = 2 sin x'),
+g('trig','Période',['cycle','répéter','longueur'],{...T,y:[-3.6,3],fs:[{f:x=>2*Math.sin(x)}],ar:[[0,-2.6,2*P,-2.6,'',K.p,1]],lb:[[P,-3.2,'T = 2π']]},'f(x) = 2 sin x'),
+g('trig','Déphasage',['décaler','horizontal','translation'],{...T,fs:[{f:x=>2*Math.sin(x),c:K.c,dash:1},{f:x=>2*Math.sin(x-P/3)}],ar:[[P/2,2.5,P/2+P/3,2.5,'',K.p]]},'f(x) = 2 sin(x − π/3)'),
+g('trig','Axe médian',['milieu','centre','horizontal'],{...T,y:[-1,4],fs:[{f:x=>Math.sin(x)+2}],ha:[2]},'f(x) = sin x + 2'),
+g('trig','Fonction tangente',['tan','asymptote','sinus sur cosinus'],{x:[-P,2*P],y:[-4,4],trig:1,fs:[{f:Math.tan}],va:[-P/2,P/2,3*P/2]},'f(x) = tan x'),
+g('trig','Fonction sécante',['cosinus','inverse','un sur'],{x:[-P,2*P],y:[-4,4],trig:1,fs:[{f:Math.cos,c:K.c,dash:1,w:2},{f:x=>1/Math.cos(x)}],va:[-P/2,P/2,3*P/2]},'f(x) = sec x'),
+g('trig','Fonction cosécante',['sinus','inverse','un sur'],{...T,y:[-4,4],fs:[{f:Math.sin,c:K.c,dash:1,w:2},{f:x=>1/Math.sin(x)}],va:[0,P,2*P]},'f(x) = csc x'),
+F('trig','Identité de Pythagore',['Pythagore','carré','un'],['sin²x + cos²x = 1']),
+F('trig',"Formule d'addition",['somme','plus','addition'],['sin(a + b) =','sin a cos b + cos a sin b']),
+F('trig',"Formule de l'angle double",['double','deux','2x'],['sin 2x = 2 sin x cos x']),
+F('trig','Identité du quotient',['diviser','tangente','fraction'],['tan x = sin x / cos x']),
+
+g('gen','Taux de variation moyen',['pente','sécante','moyenne'],{x:[-4,5],y:[-1,6],fs:[{f:pa}],ln:[[[-1,.75],[3,2.75],K.p,1]],pts:[[-1,.75],[3,2.75]]}),
+g('gen','Taux de variation instantané',['tangente','pente','instant'],{x:[-4,5],y:[-1,6],fs:[{f:pa}],ln:[[[2,1.5],[3,2.5],K.p,1]],pts:[[2,1.5]]}),
+g('gen','Fonction paire',['symétrie','axe des y','miroir'],{fs:[{f:x=>.1*x**4-x*x+1}],ln:[[[0,-5],[0,5],K.c,0,1]]}),
+g('gen','Fonction impaire',['origine','symétrie','rotation'],{fs:[{f:x=>.15*x**3-x}],ln:[[[-2,.8],[2,-.8],K.c,0,1]],pts:[[-2,.8],[2,-.8],[0,0]]}),
+F('gen','Fonction composée',['dans','intérieur','rond'],['f(g(x))','(f ∘ g)(x)']),
+F('gen','Somme de fonctions',['plus','additionner','ensemble'],['(f + g)(x) = f(x) + g(x)']),
+g('gen','Compression horizontale',['serrer','horizontal','facteur'],{x:[-4,4],y:[-1,6],fs:[{f:x=>x*x,c:K.c,dash:1},{f:x=>(2*x)**2}]},'y = x²  →  y = (2x)²'),
+g('gen','Réflexion',['miroir','négatif','symétrie'],{fs:[{f:x=>2**x,c:K.c,dash:1},{f:x=>-(2**x)}]},'y = 2ˣ  →  y = −2ˣ'),
+g('gen','Translation verticale',['monter','haut','déplacer'],{x:[-4,4],y:[-1,8],fs:[{f:x=>x*x,c:K.c,dash:1},{f:x=>x*x+3}],ar:[[2,4.2,2,6.8,'+3',K.p]]},'y = x²  →  y = x² + 3'),
+g('gen','Domaine',['x','valeurs','ensemble'],{x:[-4,6],y:[-2,4],fs:[{f:x=>Math.sqrt(x+2)}],xi:[-2,6],pts:[[-2,0]]},'f(x) = √(x + 2)'),
+g('gen','Image (ensemble image)',['y','valeurs','ensemble'],{fs:[{f:x=>-((x-1)**2)+3}],yi:[-5,3],pts:[[1,3]]},'f(x) = −(x − 1)² + 3'),
+g('gen','Intervalle de croissance',['monte','augmente','intervalle'],{fs:[{f:cub,c:K.d,w:3},{f:cub,c:K.ok,r:[-5,-1.732]},{f:cub,c:K.ok,r:[1.732,5]}]})
+];
+
+/* ---------- drawing ---------- */
+const FONT='Fredoka, system-ui, sans-serif';
+function txt(ctx,s,x,y,size,col,align){ctx.font=`600 ${size}px ${FONT}`;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=6;ctx.strokeStyle=K.bg;ctx.strokeText(s,x,y);ctx.fillStyle=col||K.i;ctx.fillText(s,x,y)}
+function head(ctx,xa,ya,xb,yb,col){const a=Math.atan2(yb-ya,xb-xa),s=18;ctx.beginPath();ctx.moveTo(xb,yb);ctx.lineTo(xb-s*Math.cos(a-.45),yb-s*Math.sin(a-.45));ctx.lineTo(xb-s*Math.cos(a+.45),yb-s*Math.sin(a+.45));ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+function arrow(ctx,x1,y1,x2,y2,col,both){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=col;ctx.lineWidth=4;ctx.setLineDash([]);ctx.stroke();head(ctx,x1,y1,x2,y2,col);if(both)head(ctx,x2,y2,x1,y1,col)}
+function dot(ctx,x,y,col,open){ctx.beginPath();ctx.arc(x,y,9,0,2*P);if(open){ctx.fillStyle=K.bg;ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=col;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill()}}
+function piLab(k){if(!k)return'';const s=k<0?'−':'',a=Math.abs(k);if(a%2===0){const m=a/2;return s+(m===1?'':m)+'π'}return s+(a===1?'':a)+'π/2'}
+
+function drawGraph(ctx,W,H,d){
+  const [x0,x1]=d.x||[-5,5],[y0,y1]=d.y||[-5,5],pad=18,fs=Math.max(14,Math.min(26,H/16));
+  const X=x=>pad+(x-x0)/(x1-x0)*(W-2*pad),Yp=y=>H-pad-(y-y0)/(y1-y0)*(H-2*pad),span=y1-y0;
+  ctx.save();ctx.beginPath();ctx.rect(pad,pad,W-2*pad,H-2*pad);ctx.clip();
+  const sx=d.trig?P/2:1;ctx.lineWidth=1;ctx.strokeStyle=K.grid;
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx){ctx.beginPath();ctx.moveTo(X(x),pad);ctx.lineTo(X(x),H-pad);ctx.stroke()}
+  for(let y=Math.ceil(y0);y<=y1;y++){ctx.beginPath();ctx.moveTo(pad,Yp(y));ctx.lineTo(W-pad,Yp(y));ctx.stroke()}
+  ctx.strokeStyle=K.ax;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(pad,Yp(0));ctx.lineTo(W-pad,Yp(0));ctx.moveTo(X(0),pad);ctx.lineTo(X(0),H-pad);ctx.stroke();
+  (d.sh||[]).forEach(([a,b])=>{const f=d.fs[0].f;ctx.beginPath();ctx.moveTo(X(a),Yp(0));for(let i=0;i<=120;i++){const x=a+(b-a)*i/120;ctx.lineTo(X(x),Yp(Math.max(y0-span,Math.min(y1+span,f(x)))))}ctx.lineTo(X(b),Yp(0));ctx.closePath();ctx.fillStyle='rgba(255,216,77,.28)';ctx.fill()});
+  ctx.setLineDash([12,9]);ctx.lineWidth=3;ctx.strokeStyle=K.p;
+  (d.va||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),pad);ctx.lineTo(X(v),H-pad);ctx.stroke()});
+  (d.ha||[]).forEach(v=>{ctx.beginPath();ctx.moveTo(pad,Yp(v));ctx.lineTo(W-pad,Yp(v));ctx.stroke()});
+  ctx.setLineDash([]);
+  if(d.xi){ctx.strokeStyle=K.p;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(X(d.xi[0]),Yp(0));ctx.lineTo(X(d.xi[1]),Yp(0));ctx.stroke()}
+  if(d.yi){ctx.strokeStyle=K.p;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(X(0),Yp(d.yi[0]));ctx.lineTo(X(0),Yp(d.yi[1]));ctx.stroke()}
+  (d.ln||[]).forEach(([p,q,c,ex,da])=>{let a=p,b=q;if(ex){const m=(q[1]-p[1])/(q[0]-p[0]);a=[x0,p[1]+m*(x0-p[0])];b=[x1,p[1]+m*(x1-p[0])]}ctx.setLineDash(da?[12,9]:[]);ctx.strokeStyle=c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(a[0]),Yp(a[1]));ctx.lineTo(X(b[0]),Yp(b[1]));ctx.stroke();ctx.setLineDash([])});
+  (d.fs||[]).forEach(o=>{const a=o.r?o.r[0]:x0,b=o.r?o.r[1]:x1,N=900;let pen=false,py=null;ctx.beginPath();
+    for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=o.f(x);if(!isFinite(y)){pen=false;py=null;continue}
+      if(py!==null&&Math.abs(y-py)>span*1.5)pen=false;const cy=Math.max(y0-span,Math.min(y1+span,y));
+      if(pen)ctx.lineTo(X(x),Yp(cy));else{ctx.moveTo(X(x),Yp(cy));pen=true}py=y}
+    ctx.setLineDash(o.dash?[12,9]:[]);ctx.strokeStyle=o.c||K.y;ctx.lineWidth=o.w||5;ctx.lineJoin='round';ctx.stroke();ctx.setLineDash([])});
+  (d.ar||[]).forEach(([a,b,c,e,l,col,both])=>{arrow(ctx,X(a),Yp(b),X(c),Yp(e),col,both);if(l)txt(ctx,l,(X(a)+X(c))/2+fs*.9,(Yp(b)+Yp(e))/2,fs*1.1,col)});
+  if(d.xi)dot(ctx,X(d.xi[0]),Yp(0),K.p);if(d.yi)dot(ctx,X(0),Yp(d.yi[1]),K.p);
+  (d.ho||[]).forEach(([a,b])=>dot(ctx,X(a),Yp(b),K.y,1));
+  (d.pts||[]).forEach(([a,b,l])=>{dot(ctx,X(a),Yp(b),K.i);if(l)txt(ctx,l,X(a)+fs*.6,Yp(b)-fs*1.1,fs,K.i,'left')});
+  (d.lb||[]).forEach(([a,b,l])=>txt(ctx,l,X(a),Yp(b),fs*1.1,K.i));
+  if(d.trig)for(let k=Math.ceil(x0/(P/2));k*P/2<=x1;k++){if(k)txt(ctx,piLab(k),X(k*P/2),Math.min(H-pad-fs*.6,Yp(0)+fs*.9),fs*.85,K.dim||'#a9b8ad')}
+  ctx.restore();
+}
+function drawFormula(ctx,W,H,d){
+  const lines=d.l.map(l=>typeof l==='string'?[[l,K.i]]:l),n=lines.length,ff=d.mono?'"Courier New", ui-monospace, monospace':FONT;
+  let size=Math.min(96,H/(n*1.35));
+  const width=s=>Math.max(...lines.map(L=>{ctx.font=`600 ${s}px ${ff}`;return L.reduce((t,[x])=>t+ctx.measureText(x).width,0)}));
+  const w=width(size);if(w>W*.92)size*=W*.92/w;
+  ctx.font=`600 ${size}px ${ff}`;ctx.textBaseline='middle';ctx.textAlign='left';
+  const lh=size*1.3,top=H/2-lh*(n-1)/2;
+  lines.forEach((L,i)=>{const tw=L.reduce((t,[x])=>t+ctx.measureText(x).width,0);let x=d.mono?(W-width(size))/2:(W-tw)/2;L.forEach(([s,c])=>{ctx.fillStyle=c;ctx.fillText(s,x,top+i*lh);x+=ctx.measureText(s).width})});
+}
+function drawCircle(ctx,W,H,d){
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*.38,fs=Math.max(14,Math.min(26,R/6)),pt=t=>[cx+R*Math.cos(t),cy-R*Math.sin(t)];
+  ctx.strokeStyle=K.ax;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(cx-R*1.3,cy);ctx.lineTo(cx+R*1.3,cy);ctx.moveTo(cx,cy-R*1.25);ctx.lineTo(cx,cy+R*1.25);ctx.stroke();
+  ctx.strokeStyle=K.i;ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,R,0,2*P);ctx.stroke();
+  const ray=(t,c)=>{const[a,b]=pt(t);ctx.strokeStyle=c;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(a,b);ctx.stroke()};
+  const arc=(r,a,b,c,w)=>{ctx.strokeStyle=c;ctx.lineWidth=w||4;ctx.beginPath();ctx.arc(cx,cy,r,-a,-b,true);ctx.stroke()};
+  if(d.m==='unit'){
+    [0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330].forEach(a=>{const[x,y]=pt(a*P/180);ctx.beginPath();ctx.arc(x,y,6,0,2*P);ctx.fillStyle=K.y;ctx.fill()});
+    const t=P/6,[x,y]=pt(t);ray(t,K.c);ctx.setLineDash([8,7]);ctx.strokeStyle=K.c;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,cy);ctx.stroke();ctx.setLineDash([]);
+    arc(R*.28,0,t,K.y,3);txt(ctx,'π/6',cx+R*.42,cy-R*.1,fs,K.y);
+    txt(ctx,'(√3/2 ; 1/2)',x+fs*.4,y-fs*1.1,fs,K.i,'left');txt(ctx,'(1 ; 0)',cx+R+fs*.3,cy+fs*.9,fs,K.i,'left');txt(ctx,'(0 ; 1)',cx+fs*.4,cy-R-fs*.8,fs,K.i,'left');
+    txt(ctx,'(−1 ; 0)',cx-R-fs*.3,cy+fs*.9,fs,K.i,'right');txt(ctx,'(0 ; −1)',cx+fs*.4,cy+R+fs*.8,fs,K.i,'left');
+  }else if(d.m==='rad'){
+    ray(0,K.c);ray(1,K.c);arc(R,0,1,K.y,9);arc(R*.25,0,1,K.p,3);
+    txt(ctx,'r',cx+R*.5,cy+fs*.9,fs*1.3,K.c);const[a,b]=pt(.5);txt(ctx,'r',a+fs*1.1,b-fs*.2,fs*1.3,K.y);const[e,f]=pt(1);txt(ctx,'r',(cx+e)/2-fs*.7,(cy+f)/2,fs*1.3,K.c);
+    txt(ctx,'1 rad',cx+R*.42,cy-R*.17,fs,K.p,'left');
+  }else if(d.m==='astc'){
+    [['A','tous',1,-1],['S','sin',-1,-1],['T','tan',-1,1],['C','cos',1,1]].forEach(([L,s,i,j])=>{txt(ctx,L,cx+i*R*.5,cy+j*R*.5-fs*.6,fs*3,K.y);txt(ctx,s,cx+i*R*.5,cy+j*R*.5+fs*1.4,fs,K.i)});
+  }else if(d.m==='ref'){
+    const t=5*P/6;ray(t,K.c);arc(R*.2,0,t,K.i,2.5);
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*.45,-t,-P,true);ctx.closePath();ctx.fillStyle='rgba(255,216,77,.4)';ctx.fill();
+    txt(ctx,'150°',cx+R*.08,cy-R*.32,fs,K.i);txt(ctx,'30°',cx-R*.62,cy-R*.12,fs*1.2,K.y);
+  }else if(d.m==='cot'){
+    const t=P/3;ray(t,K.c);arc(R*.18,0,t,K.c,3);txt(ctx,'60°',cx+R*.28,cy-R*.08,fs,K.c,'left');
+    ctx.strokeStyle=K.y;ctx.lineWidth=4;ctx.beginPath();const T2=7*P/3;let lx,ly,px,py;
+    for(let i=0;i<=200;i++){const a=T2*i/200,r=R*(.3+.35*a/T2);px=lx;py=ly;lx=cx+r*Math.cos(a);ly=cy-r*Math.sin(a);i?ctx.lineTo(lx,ly):ctx.moveTo(lx,ly)}ctx.stroke();head(ctx,px,py,lx,ly,K.y);
+    txt(ctx,'420°',cx-R*.72,cy+R*.62,fs*1.1,K.y);
+  }
+}
+function drawTri(ctx,W,H){
+  const fs=Math.max(14,Math.min(26,H/14)),s=Math.min(W*.5/1.732,H*.7),A=[W*.05,H*.86],B=[A[0]+1.732*s,A[1]],C=[A[0],A[1]-s];
+  const tri=(a,b,c)=>{ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.closePath();ctx.fillStyle='rgba(127,214,255,.12)';ctx.fill();ctx.strokeStyle=K.i;ctx.lineWidth=4;ctx.stroke();const q=fs*.8;ctx.lineWidth=2;ctx.strokeRect(a[0],a[1]-q,q,q)};
+  tri(A,B,C);txt(ctx,'√3',(A[0]+B[0])/2,A[1]+fs,fs*1.2,K.y);txt(ctx,'1',A[0]-fs*.8,(A[1]+C[1])/2,fs*1.2,K.y);txt(ctx,'2',(B[0]+C[0])/2+fs*.8,(B[1]+C[1])/2-fs*.8,fs*1.2,K.y);
+  txt(ctx,'30°',B[0]-fs*2.6,B[1]-fs*.6,fs,K.p);txt(ctx,'60°',C[0]+fs*1.4,C[1]+fs*1.6,fs,K.p);
+  const s2=Math.min(W*.3,H*.7),D=[W*.64,H*.86],E=[D[0]+s2,D[1]],G=[D[0],D[1]-s2];
+  tri(D,E,G);txt(ctx,'1',(D[0]+E[0])/2,D[1]+fs,fs*1.2,K.y);txt(ctx,'1',D[0]-fs*.8,(D[1]+G[1])/2,fs*1.2,K.y);txt(ctx,'√2',(E[0]+G[0])/2+fs*1.1,(E[1]+G[1])/2-fs*.6,fs*1.2,K.y);
+  txt(ctx,'45°',E[0]-fs*2.2,E[1]-fs*.6,fs,K.p);txt(ctx,'45°',G[0]+fs*1.2,G[1]+fs*2,fs,K.p);
+}
+let current=null;
+function draw(){
+  const cv=$('#cv');if(!current||!cv.clientWidth)return;const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const d=current.d;({g:drawGraph,f:drawFormula,c:drawCircle,tri:drawTri})[d.t](ctx,W,H,d);
+}
+const ro=new ResizeObserver(draw);ro.observe($('#cv').parentElement);
+if(document.fonts)document.fonts.ready.then(draw);
+
+/* ---------- sound ---------- */
+let ac=null;
+function tone(f,d,type,v){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),gn=ac.createGain(),t=ac.currentTime;o.type=type||'sine';o.frequency.value=f;gn.gain.setValueAtTime(v||.2,t);gn.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(gn).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+/* ---------- state ---------- */
+const S={n:2,names:['Équipe 1','Équipe 2','Équipe 3','Équipe 4','Équipe 5','Équipe 6'],teams:[],dur:60,cats:new Set(Object.keys(CATS)),ban:true,turn:0,deck:[],di:0,round:[],end:0,left:0,paused:false,iv:null,screen:'setup',last:0};
+const save=()=>{try{localStorage.setItem('devine-mhf4u',JSON.stringify({n:S.n,names:S.names,teams:S.teams,dur:S.dur,cats:[...S.cats],ban:S.ban,turn:S.turn}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('devine-mhf4u')||'null');if(o){Object.assign(S,{n:o.n,names:o.names,teams:o.teams||[],dur:o.dur,ban:o.ban,turn:o.turn||0});S.cats=new Set(o.cats&&o.cats.length?o.cats:Object.keys(CATS))}}catch(e){}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){['setup','ready','play','recap','final'].forEach(s=>$('#'+s).hidden=s!==id);S.screen=id;sb()}
+function sb(){$('#sb').innerHTML=S.screen==='setup'?'':S.teams.map((t,i)=>`<span class="chip${i===S.turn&&S.screen!=='final'?' on':''}">${esc(t.n)}<b>${t.s}</b></span>`).join('')}
+function pool(){return CARDS.filter(c=>S.cats.has(c.cat))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function renderSetup(){
+  $('#nTeams').innerHTML=[2,3,4,5,6].map(n=>`<button type="button" aria-pressed="${n===S.n}" data-n="${n}">${n}</button>`).join('');
+  $('#names').innerHTML=Array.from({length:S.n},(_,i)=>`<input type="text" data-i="${i}" value="${esc(S.names[i])}" aria-label="Nom de l'équipe ${i+1}">`).join('');
+  $('#durs').innerHTML=[45,60,90,120].map(d=>`<button type="button" aria-pressed="${d===S.dur}" data-d="${d}">${d} s</button>`).join('');
+  $('#cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button type="button" aria-pressed="${S.cats.has(k)}" data-c="${k}">${v}</button>`).join('');
+  $('#nCards').textContent=pool().length+' cartes dans le paquet';
+  $('#ban').checked=S.ban;
+  $('#resume').hidden=!(S.teams.length&&S.teams.some(t=>t.s>0));
+}
+$('#nTeams').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.n=+b.dataset.n;renderSetup()}});
+$('#names').addEventListener('input',e=>{if(e.target.dataset.i)S.names[+e.target.dataset.i]=e.target.value});
+$('#durs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.dur=+b.dataset.d;renderSetup()}});
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.c;if(S.cats.has(k)){if(S.cats.size>1)S.cats.delete(k)}else S.cats.add(k);renderSetup()});
+$('#ban').addEventListener('change',e=>{S.ban=e.target.checked});
+$('#start').addEventListener('click',()=>{S.teams=Array.from({length:S.n},(_,i)=>({n:(S.names[i]||'').trim()||'Équipe '+(i+1),s:0}));S.turn=0;S.deck=shuffle(pool());S.di=0;save();toReady()});
+$('#resume').addEventListener('click',()=>{S.deck=shuffle(pool());S.di=0;toReady()});
+
+function toReady(){$('#who').textContent=S.teams[S.turn].n;show('ready');$('#goBtn').focus()}
+function countdown(){show('play');const cd=$('#cd');cd.hidden=false;let n=3;const step=()=>{if(n===0){cd.hidden=true;startRound();return}cd.textContent=n;tone(520,.15,'square',.12);n--;setTimeout(step,800)};step()}
+$('#goBtn').addEventListener('click',countdown);
+
+function nextCard(){if(S.di>=S.deck.length){S.deck=shuffle(pool());S.di=0}current=S.deck[S.di++];
+  $('#cat').textContent=CATS[current.cat];$('#word').textContent=current.w;$('#eq').textContent=current.eq||'';
+  $('#banl').textContent=S.ban&&current.ban?'Interdit : '+current.ban.join(' · '):'';requestAnimationFrame(draw)}
+function startRound(){S.round=[];S.paused=false;$('#pz').hidden=true;$('#pTeam').textContent=S.teams[S.turn].n;$('#pScore').textContent=0;S.end=performance.now()+S.dur*1000;S.last=S.dur+1;nextCard();clearInterval(S.iv);S.iv=setInterval(tick,100);tick()}
+function tick(){if(S.paused)return;const left=Math.max(0,(S.end-performance.now())/1000),c=Math.ceil(left);
+  $('#tm').textContent=c;$('#tm').classList.toggle('low',left<=10);$('#bar').style.width=(left/S.dur*100)+'%';
+  if(c!==S.last){if(c<=5&&c>0)tone(880,.08,'sine',.15);S.last=c}
+  if(left<=0)endRound()}
+function flash(col){const c=$('#card');c.style.setProperty('--f',col);c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}
+function mark(ok){if(S.screen!=='play'||S.paused||!$('#cd').hidden||!current)return;S.round.push({w:current.w,ok});
+  if(ok){tone(660,.1,'triangle',.25);setTimeout(()=>tone(990,.15,'triangle',.25),90);flash('rgba(47,207,122,.45)')}else{tone(220,.18,'sawtooth',.08);flash('rgba(255,159,67,.4)')}
+  $('#pScore').textContent=S.round.filter(r=>r.ok).length;nextCard()}
+function pause(){if(S.screen!=='play'||!$('#cd').hidden)return;if(S.paused){S.end=performance.now()+S.left*1000;S.paused=false}else{S.left=Math.max(0,(S.end-performance.now())/1000);S.paused=true}$('#pz').hidden=!S.paused;$('#bPause').textContent=S.paused?'Reprendre':'Pause'}
+$('#bOk').addEventListener('click',()=>mark(true));$('#bPass').addEventListener('click',()=>mark(false));$('#bPause').addEventListener('click',pause);
+
+function endRound(){clearInterval(S.iv);if(current)S.round.push({w:current.w,ok:false});current=null;tone(160,.7,'square',.15);
+  $('#rTeam').textContent=S.teams[S.turn].n;renderRecap();
+  $('#next').textContent='Équipe suivante : '+S.teams[(S.turn+1)%S.teams.length].n;show('recap')}
+function renderRecap(){const p=S.round.filter(r=>r.ok).length;$('#rPts').textContent='+'+p+(p===1?' point':' points');
+  $('#rList').innerHTML=S.round.map((r,i)=>`<button type="button" class="${r.ok?'ok':''}" data-i="${i}">${esc(r.w)}</button>`).join('')||'<span class="note">Aucune carte.</span>'}
+$('#rList').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const r=S.round[+b.dataset.i];r.ok=!r.ok;renderRecap()}});
+function commit(){if(!S.round)return;S.teams[S.turn].s+=S.round.filter(r=>r.ok).length;S.round=null}
+$('#next').addEventListener('click',()=>{commit();S.turn=(S.turn+1)%S.teams.length;save();toReady()});
+$('#end').addEventListener('click',()=>{commit();save();const t=S.teams.slice().sort((a,b)=>b.s-a.s);const top=t.filter(x=>x.s===t[0].s);
+  $('#win').textContent=top.length>1?'Égalité : '+top.map(x=>x.n).join(' et ')+'!':top[0].n+' gagne!';
+  $('#pod').innerHTML=t.map(x=>`<div><span>${esc(x.n)}</span><span>${x.s}</span></div>`).join('');show('final');tone(523,.2,'triangle');setTimeout(()=>tone(784,.4,'triangle'),180)});
+$('#again').addEventListener('click',()=>{S.teams=[];save();renderSetup();show('setup')});
+
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key;
+  if(S.screen==='play'){if(['ArrowRight','Enter','PageDown'].includes(k)){e.preventDefault();mark(true)}else if(['ArrowLeft','Backspace','PageUp'].includes(k)){e.preventDefault();mark(false)}else if(k==='p'||k==='P'){pause()}}
+  else if(S.screen==='ready'&&['Enter','ArrowRight','PageDown'].includes(k)){e.preventDefault();countdown()}});
+$('#fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
+
+renderSetup();show('setup');
+}
+</script>
+</body>
+</html>
