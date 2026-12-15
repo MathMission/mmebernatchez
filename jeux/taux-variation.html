@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Taux de variation · Mme Bernatchez</title>
+<meta name="claude:search" content="Interactive math page comparing average and instantaneous rate of change. Drag points P and Q along a curve and watch the orange secant approach the blue tangent. Five examples: distance, velocity, Ferris wheel, cooling coffee, balloon volume. In French. Secant and tangent slope explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1020);--ink:light-dark(#0c1222,#f1f4fb);--soft:light-dark(#566077,#a9b4cc);--grid:light-dark(#e3e7ef,#222b42);--sec:light-dark(#d95b00,#ff9a3d);--tan:light-dark(#1450e6,#6f9bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 8px;max-width:1240px;margin:auto}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.05;font-weight:600;margin:0}
+button{min-height:44px;border:1.5px solid var(--ink);background:none;border-radius:22px;padding:0 16px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.back{flex:none;color:inherit;display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 14px;max-width:1240px;margin:auto}
+nav button{flex:none}
+</style>
+<header><h1 data-t="title">Taux de variation</h1><a class="back" href="./">← Jeux et démos</a></header>
+<nav id="tabs"></nav>
+<style>
+#read{display:grid;grid-template-columns:1fr 1fr;color:#fff}
+#read>div{padding:14px 16px 16px}
+#read>div:first-child{background:#ff9a3d;color:#1b0d00;padding-left:max(16px,calc(50vw - 604px))}
+#read>div:last-child{background:#1450e6}
+#read h2{font-size:clamp(15px,2.2vw,20px);font-weight:500;line-height:1.2;margin:0}
+#read svg{display:block;width:44px;height:8px;margin-bottom:8px}
+.big{font-size:clamp(25px,5.6vw,54px);font-weight:600;line-height:1.1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.big small{font-size:.5em;font-weight:500;white-space:nowrap}
+#read .sl{font-size:clamp(14px,1.8vw,17px);font-weight:500;margin-top:3px}
+#read p{margin:0;font-size:15px;line-height:1.3}
+</style>
+<section id="read" aria-live="off">
+<div><svg viewBox="0 0 44 8"><path d="M0 4H44" stroke="currentColor" stroke-width="4"/></svg><h2 data-t="avg"></h2><p class="sl">Pente de la sécante</p><div class="big" id="avg"></div><p id="avgp"></p></div>
+<div><svg viewBox="0 0 44 8"><path d="M0 4H44" stroke="currentColor" stroke-width="4" stroke-dasharray="9 5"/></svg><h2 data-t="inst"></h2><p class="sl">Pente de la tangente</p><div class="big" id="inst"></div><p id="instp"></p></div>
+</section>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:28px;max-width:1240px;margin:auto;padding:16px 16px 40px}
+#g{display:block;width:100%;height:clamp(320px,58vh,560px);user-select:none;-webkit-user-select:none}
+#g text{fill:var(--soft);font-size:13px}#g .pt text{fill:#fff;font-size:15px;font-weight:600}
+.pt{cursor:grab;touch-action:none}
+#story{margin:0 0 6px}#vars{margin:0;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+label{display:block;margin-top:14px}label b{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--tan)}#h{accent-color:var(--sec)}
+#go{width:100%;background:var(--sec);border-color:var(--sec);color:var(--bg);font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--grid);padding:2px 4px;font-weight:400}th{color:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+td button{min-width:88px;text-align:left}
+tr.lim td{color:var(--tan);font-weight:600;border:0;padding-top:10px}
+#calc{overflow-x:auto;padding:12px 0;white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px}.fr span{display:block;padding:1px 6px}.fr span+span{border-top:1.5px solid}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr);gap:8px}#g{height:340px}#calc{font-size:15px}.fr{margin:0 2px}.fr span{padding:1px 3px}}
+</style>
+<main>
+<section>
+<p id="story"></p><p id="vars"></p>
+<svg id="g" role="img" aria-label="Graph"></svg>
+<div class="row"><span data-t="zoom"></span><span id="zooms" class="row" style="margin:0"></span><button id="tg" ></button></div>
+<div id="calc"></div>
+</section>
+<section>
+<button id="go" data-t="go"></button>
+<label for="a"><span data-t="pos"></span> <b id="av"></b></label><input type="range" id="a">
+<label for="h" style="margin-top:4px"><span data-t="gap"></span> <b id="hv"></b></label><input type="range" id="h">
+<table><thead><tr><th data-t="th1"></th><th data-t="th2"></th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),PI=Math.PI;
+const T={fr:{title:'Taux de variation',avg:'Taux de variation moyen',inst:'Taux de variation instantané',zoom:'Zoom sur P',show:'Montrer la tangente',hide:'Cacher la tangente',go:'Rapprocher Q de P',pos:'Position de P :',gap:'Écart entre P et Q :',th1:'Écart h',th2:'Pente de la sécante',lim:'Pente de la tangente',undef:'indéfini',und:'P et Q sont confondus : 0 ÷ 0',guess:'Que vaut la pente de la tangente en P ?',from:(n,x,a,b)=>`${n} de ${x} = ${a} à ${x} = ${b}`,at:(n,x,a)=>`${n} à ${x} = ${a}`}};
+const E=[
+{x:'t',y:'d',X:10,Y:[0,44],u:'m/s',ux:'s',uy:'m',a:2,b:8,f:t=>.4*t*t,d:t=>.8*t,
+fr:['Distance','Une coureuse accélère au départ d’une course.','temps','distance','Vitesse moyenne','Vitesse exacte','d(t) = 0,4t²']},
+{x:'t',y:'v',X:20,Y:[0,28],u:'m/s²',ux:'s',uy:'m/s',a:4,b:14,f:t=>-.25*t*t+5*t,d:t=>-.5*t+5,
+fr:['Vitesse','Une voiture accélère, puis freine jusqu’à l’arrêt.','temps','vitesse','Accélération moyenne','Accélération exacte','v(t) = −0,25t² + 5t']},
+{x:'t',y:'H',X:60,Y:[0,25],u:'m/s',ux:'s',uy:'m',a:10,b:40,f:t=>12-10*Math.cos(PI*t/30),d:t=>PI/3*Math.sin(PI*t/30),
+fr:['Grande roue','Une nacelle fait un tour complet en 60 secondes.','temps','hauteur','Vitesse verticale moyenne','Vitesse verticale exacte','H(t) = −10 cos(πt/30) + 12']},
+{x:'t',y:'T',X:30,Y:[0,95],u:'°C/min',ux:'min',uy:'°C',a:3,b:20,f:t=>20+65*.93**t,d:t=>65*Math.log(.93)*.93**t,
+fr:['Café','Un café à 85 °C refroidit dans une pièce à 20 °C.','temps','température','Variation moyenne de température','Variation exacte de température','T(t) = 65(0,93)ᵗ + 20']},
+{x:'r',y:'V',X:10,Y:[0,4600],u:'cm³/cm',ux:'cm',uy:'cm³',a:4,b:9,f:r=>4/3*PI*r**3,d:r=>4*PI*r*r,
+fr:['Ballon','On gonfle un ballon : son volume dépend de son rayon, pas du temps.','rayon','volume','Croissance moyenne du volume','Croissance exacte du volume','V(r) = (4/3)πr³']}];
+const L='fr';let k=0,a=E[0].a,h=6,z=1,tan=false,raf=0,drag=null,V;
+const n=(v,d=3)=>{v=+v.toFixed(d);return(v===0?0:v).toLocaleString(L+'-CA',{maximumFractionDigits:d}).replace('-','−')};
+const par=(v,d)=>v<0?`(${n(v,d)})`:n(v,d);
+const clamp=(v,l,m)=>Math.min(m,Math.max(l,v));
+const sl=x=>(E[k].f(a+x)-E[k].f(a))/x;
+const zero=()=>Math.abs(h)<1e-6;
+function nice(r){const p=10**Math.floor(Math.log10(r)),m=r/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function draw(){
+ const e=E[k],w=$('g').clientWidth,H=$('g').clientHeight,l=56,r=16,t=26,b=42;if(!w)return;
+ let x0=0,x1=e.X*1.04,[y0,y1]=e.Y;
+ if(z>1){const dx=(x1-x0)/z/2,dy=(y1-y0)/z/2,c=e.f(a);x0=a-dx;x1=a+dx;y0=c-dy;y1=c+dy}
+ const sx=x=>l+(x-x0)/(x1-x0)*(w-l-r),sy=y=>H-b-(y-y0)/(y1-y0)*(H-t-b);
+ V={inv:p=>x0+(p-l)/(w-l-r)*(x1-x0)};
+ let s=`<clipPath id="c"><rect x="${l}" y="${t}" width="${w-l-r}" height="${H-t-b}"/></clipPath>`;
+ const tx=nice((x1-x0)/Math.max(4,w/90)),ty=nice((y1-y0)/6),dg=q=>Math.max(0,-Math.floor(Math.log10(q)+1e-9));
+ for(let i=Math.ceil(x0/tx-1e-9);i*tx<=x1;i++){const p=sx(i*tx);s+=`<path d="M${p} ${t}V${H-b}" stroke="var(--grid)"/><text x="${p}" y="${H-b+17}" text-anchor="middle">${n(i*tx,dg(tx))}</text>`}
+ for(let i=Math.ceil(y0/ty-1e-9);i*ty<=y1;i++){const p=sy(i*ty);s+=`<path d="M${l} ${p}H${w-r}" stroke="var(--grid)"/><text x="${l-7}" y="${p+4}" text-anchor="end">${n(i*ty,dg(ty))}</text>`}
+ const q=e[L];
+ s+=`<path d="M${l} ${t}V${H-b}H${w-r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="4" y="14" style="fill:var(--ink)">${q[3]} (${e.uy})</text><text x="${w-r}" y="${H-5}" text-anchor="end" style="fill:var(--ink)">${q[2]} (${e.ux})</text><g clip-path="url(#c)">`;
+ const A=Math.max(0,x0),B=Math.min(e.X,x1);let p='';
+ for(let i=0;i<=240;i++){const x=A+(B-A)*i/240;p+=(i?'L':'M')+sx(x).toFixed(2)+' '+sy(e.f(x)).toFixed(2)}
+ const fa=e.f(a),fb=e.f(a+h),line=(m,c,d)=>`<path d="M${sx(x0)} ${sy(fa+m*(x0-a))}L${sx(x1)} ${sy(fa+m*(x1-a))}" stroke="${c}" stroke-width="3.5" ${d}/>`;
+ const px=sx(a),py=sy(fa),qx=sx(a+h),qy=sy(fb);
+ s+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+ if(!zero())s+=`<path d="M${px} ${py}H${qx}V${qy}" fill="none" stroke="var(--sec)" stroke-width="1.5" stroke-dasharray="3 4"/>`+line(sl(h),'var(--sec)','');
+ if(tan)s+=line(e.d(a),'var(--tan)','stroke-dasharray="11 7"');
+ if(Math.abs(qx-px)>70&&Math.abs(qy-py)>44){const up=qy<py,R=qx>px;
+  const st='style="fill:var(--sec);font-size:15px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px"';
+  s+=`<text ${st} x="${(px+qx)/2}" y="${py+(up&&py+24<H-b?19:-9)}" text-anchor="middle">Δ${e.x}</text><text ${st} x="${qx+(R?8:-8)}" y="${(py+qy)/2}" text-anchor="${R?'start':'end'}">Δ${e.y}</text>`}
+ s+='</g>';
+ const dot=(i,x,y,c)=>x<l-1||x>w-r+1||y<t-1||y>H-b+1?'':`<g class="pt" data-p="${i}"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle">${i}</text></g>`;
+ s+=dot('P',px,py,'#1450e6')+dot('Q',qx,qy,'#c24e00');
+ $('g').innerHTML=s;
+}
+function ui(){
+ const e=E[k],t=T[L],q=e[L],b=a+h,nx=n(a),bx=n(b,4),Z=zero();
+ $('avg').innerHTML=Z?t.undef:`${n(sl(h))} <small>${e.u}</small>`;
+ $('avgp').textContent=Z?t.und:h>0?t.from(q[4],e.x,nx,bx):t.from(q[4],e.x,bx,nx);
+ $('inst').innerHTML=tan?`${n(e.d(a))} <small>${e.u}</small>`:'?';
+ $('instp').textContent=tan?t.at(q[5],e.x,nx):t.guess;
+ $('av').textContent=`${e.x} = ${nx} ${e.ux}`;$('hv').textContent=`h = ${n(h,4)} ${e.ux}`;
+ const A=$('a'),S=$('h');A.min=0;A.max=e.X*.9;A.step=e.X/200;A.value=a;
+ S.min=-a;S.max=e.X-a;S.step='any';S.value=h;
+ A.setAttribute('aria-valuetext',$('av').textContent);S.setAttribute('aria-valuetext',$('hv').textContent);
+ const g=h<0&&a>=1?-1:1;
+ $('tb').innerHTML=[1,.1,.01,.001].map(v=>v*g).map(v=>`<tr><td><button id="h${Math.abs(v)}" data-h="${v}" aria-pressed="${Math.abs(v-h)<1e-9}">${n(v,4)}</button></td><td>${n(sl(v),4)}</td></tr>`).join('')+`<tr class="lim"><td>${t.lim}</td><td>${tan?n(e.d(a),4):'?'}</td></tr>`;
+ const d=Math.abs(h)<.01?6:Math.abs(h)<.1?5:3;
+ const ok=(v,d)=>Math.abs(v-+v.toFixed(d))<1e-9;
+ const top=h<0?[a,b]:[b,a],F=(u,v)=>`<span class="fr"><span>${u}</span><span>${v}</span></span>`,ff=x=>`${e.y}(${n(x,4)})`;
+ $('calc').innerHTML=F('Δ'+e.y,'Δ'+e.x)+' = '+F(`${ff(top[0])} − ${ff(top[1])}`,`${n(top[0],4)} − ${n(top[1],4)}`)+(Z?' = '+F(0,0)+` (${t.undef})`:` ${ok(e.f(a),d)&&ok(e.f(b),d)?'=':'≈'} `+F(`${n(e.f(top[0]),d)} − ${par(e.f(top[1]),d)}`,n(Math.abs(h),4))+` ${ok(sl(h),3)&&ok(e.f(a),d)&&ok(e.f(b),d)?'=':'≈'} <b>${n(sl(h))}</b> ${e.u}`);
+ $('tg').textContent=tan?t.hide:t.show;
+ draw();
+}
+function labels(){
+ const t=T[L],q=E[k][L],e=E[k];
+ document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t[x.dataset.t]);
+ $('tabs').innerHTML=E.map((x,i)=>`<button id="ex${i}" data-i="${i}" aria-pressed="${i===k}">${x[L][0]}</button>`).join('');
+ $('story').textContent=q[1];const c=' : ';
+ $('vars').innerHTML=`<b style="color:var(--ink)">${q[6]}</b><br>${e.x}${c}${q[2]} (${e.ux}), ${e.y}${c}${q[3]} (${e.uy})`;
+ $('zooms').innerHTML=[1,10,100].map(v=>`<button id="z${v}" data-z="${v}" aria-pressed="${v===z}">×${v}</button>`).join('');
+ ui();
+}
+const stop=()=>{cancelAnimationFrame(raf);raf=0};
+const setA=v=>{a=clamp(v,0,E[k].X*.9);h=clamp(h,-a,E[k].X-a)};
+$('tabs').onclick=ev=>{const i=ev.target.dataset.i;if(i==null)return;stop();k=+i;a=E[k].a;h=E[k].b-a;z=1;labels();$('ex'+k).focus();$('ex'+k).scrollIntoView({inline:'center',block:'nearest'})};
+$('zooms').onclick=ev=>{const v=ev.target.dataset.z;if(!v)return;z=+v;labels();$('z'+z).focus()};
+$('tg').onclick=()=>{tan=!tan;ui()};
+$('tb').onclick=ev=>{const v=ev.target.dataset.h;if(v==null)return;stop();h=+v;ui();$('h'+Math.abs(v)).focus()};
+$('a').oninput=()=>{stop();setA(+$('a').value);ui()};
+$('h').oninput=()=>{stop();const X=E[k].X,v=+$('h').value;h=Math.abs(v)<X/150?0:Math.round(v*200/X)*X/200;h=clamp(h,-a,X-a);ui()};
+$('h').onkeydown=ev=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[ev.key];if(!d)return;ev.preventDefault();stop();h=clamp(+(h+d*E[k].X/200).toFixed(6),-a,E[k].X-a);ui()};
+$('go').onclick=()=>{stop();const X=E[k].X;if(Math.abs(h)<.0011)h=Math.min(E[k].b-E[k].a,X-a);
+ const h0=h,s=Math.sign(h);if(matchMedia('(prefers-reduced-motion:reduce)').matches){h=s*.001;return ui()}
+ let t0;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/4500);h=p===1?s*.001:h0*(.001/Math.abs(h0))**(p*p*(3-2*p));ui();raf=p<1?requestAnimationFrame(f):0};raf=requestAnimationFrame(f)};
+const G=$('g');
+G.addEventListener('pointerdown',ev=>{const p=ev.target.closest('.pt');if(!p)return;ev.preventDefault();stop();drag=p.dataset.p;G.setPointerCapture(ev.pointerId)});
+// the drawing is rebuilt on each move, so touch scrolling is blocked here while a point is held
+G.addEventListener('touchstart',ev=>{if(ev.target.closest('.pt'))ev.preventDefault()},{passive:false});
+G.addEventListener('pointermove',ev=>{if(!drag)return;const e=E[k],st=e.X/200/z,v=Math.round(V.inv(ev.clientX-G.getBoundingClientRect().left)/st)*st;
+ if(drag==='Q')h=clamp(v,0,e.X)-a;else{const b=a+h;a=clamp(v,0,e.X*.9);h=b-a}
+ if(Math.abs(h)<1e-6)h=0;ui()});
+for(const t of['pointerup','pointercancel'])G.addEventListener(t,()=>{drag=null});
+const ro=new ResizeObserver(draw);ro.observe(G);
+labels();
+}</script></body></html>
