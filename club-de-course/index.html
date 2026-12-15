@@ -200,7 +200,7 @@ details summary::-webkit-details-marker{color:#009688}
   <!-- =====================================================================
          NOTRE PROGRÈS : CONSTRUIRE SA BASE POUR LE DEMI-MARATHON
          9 semaines de base (23 nov. 2026 au 24 janv. 2027).
-         TOUT AVANCE TOUT SEUL : chaque lundi, la semaine qui vient de finir
+         TOUT AVANCE TOUT SEUL : chaque lundi, la semaine qui commence
          s'ajoute (jauge, mot, date, citation, 9 souliers allumés).
          Pour tester une semaine précise : SEMAINE_FORCEE = 4 (remettre null après).
          ===================================================================== -->
@@ -242,7 +242,7 @@ details summary::-webkit-details-marker{color:#009688}
     var MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 
     var jours = Math.floor((new Date() - DEBUT) / 86400000);
-    var sem = SEMAINE_FORCEE !== null ? SEMAINE_FORCEE : Math.min(N, Math.max(0, Math.floor(jours / 7)));   // semaines terminées
+    var sem = SEMAINE_FORCEE !== null ? SEMAINE_FORCEE : Math.min(N, Math.max(0, Math.floor(jours / 7) + 1));   // semaine en cours
 
     // --- jauge ---
     var cx = 150, cy = 140, R = 105, LW = 22, gap = 4, seg = (270 - (N - 1) * gap) / N, s = "";
@@ -265,7 +265,7 @@ details summary::-webkit-details-marker{color:#009688}
     var mot = document.getElementById("ep-mot"), date = document.getElementById("ep-date"), cit = document.getElementById("ep-citation");
     if (sem === 0) {
       mot.textContent = "Bientôt!"; mot.style.color = "#888";
-      date.textContent = "Premier progrès affiché le lundi 30 novembre";
+      date.textContent = "Premier progrès affiché le lundi 23 novembre";
       cit.textContent = "« Un pas à la fois. »";
     } else {
       mot.textContent = MOTS[sem - 1]; mot.style.color = SEG[sem - 1];
