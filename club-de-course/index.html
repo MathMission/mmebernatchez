@@ -43,6 +43,9 @@
 @keyframes lueur{from{box-shadow:0 0 0 rgba(243,156,18,0)}to{box-shadow:0 0 18px 3px rgba(243,156,18,.55)}}
 @media (prefers-reduced-motion:reduce){.course.entrainement{animation:none}}
 
+.insc{background:#fff8e1;border:2px solid #f2b63c;border-radius:10px;padding:14px;margin-bottom:16px}
+.insc-course{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;margin-top:12px;border-top:1px dashed #f2b63c}
+.insc .hatif{display:inline-block;background:#1d2433;color:#ffc94a;font-size:13px;font-weight:700;padding:3px 10px;border-radius:8px;margin-top:6px}
 .grid-paces{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:8px}
 .grid-ses{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding:0 12px 12px}
 .grid-ses>div,.grid-paces>div{height:100%}
@@ -124,6 +127,46 @@ details summary::-webkit-details-marker{color:#009688}
     <ul class="w3-ul w3-border w3-hover-shadow">
       <li class="w3-theme"><p class="w3-xlarge"><i class="fa fa-flag-checkered w3-margin-right"></i>Notre saison 2026-2027</p></li>
       <li class="w3-padding-16">
+        <!-- =====================================================================
+             INSCRIPTIONS OUVERTES (liens de l'équipe ESMO)
+             TOUT CHANGE TOUT SEUL selon la date du jour :
+               data-hatif="…" : dernier jour du tarif hâtif (l'étiquette disparaît le lendemain)
+               data-fin="…"   : dernier jour des inscriptions (la course disparaît le lendemain)
+             Une course dont le lien est vide (href="") reste cachée.
+             SPORTING LIFE : colle le lien de l'équipe entre les guillemets de href="".
+             Course complète avant la date ? Mets la date d'hier dans data-fin.
+             ===================================================================== -->
+        <div class="insc" id="inscriptions">
+          <b class="w3-large">Inscriptions ouvertes !</b><br>
+          Premier arrivé, premier servi : ces courses affichent souvent complet. Inscris-toi avec le lien de notre équipe.
+
+          <div class="insc-course" data-hatif="2027-01-14" data-fin="2027-04-25" hidden>
+            <div><b>Sporting Life ESMO</b> · 10 km · 9 mai 2027<br>
+              <span class="hatif">Tarif hâtif (early bird) jusqu'au 14 janvier</span></div>
+            <a class="w3-button w3-teal w3-round" href="" target="_blank" rel="noopener">M'inscrire avec l'équipe ↗</a>
+          </div>
+
+          <div class="insc-course" data-hatif="2026-12-31" data-fin="2027-05-21">
+            <div><b>Toronto Women's Run ESMO</b> · 5 km ou 10 km · 22 mai 2027<br>
+              <span class="hatif">Tarif hâtif (early bird) jusqu'au 31 décembre</span><br>
+              <span class="w3-small">18 ans et moins : choisis le tarif jeunesse, encore moins cher.</span></div>
+            <a class="w3-button w3-teal w3-round" href="https://raceroster.com/events/2027/141653/toronto-womens-spring-10k5k/register?team=1108971" target="_blank" rel="noopener">M'inscrire avec l'équipe ↗</a>
+          </div>
+        </div>
+        <script>
+        /* Affiche ou cache les inscriptions et le tarif hâtif selon la date du jour. */
+        (function(){
+          var n=new Date(), auj=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+          var l=document.querySelectorAll('.insc-course'), ouvertes=0;
+          for(var i=0;i<l.length;i++){
+            var ok=!!l[i].querySelector('a').getAttribute('href') && auj<=l[i].getAttribute('data-fin');
+            l[i].hidden=!ok; if(ok) ouvertes++;
+            l[i].querySelector('.hatif').hidden=auj>l[i].getAttribute('data-hatif');
+          }
+          document.getElementById('inscriptions').hidden=!ouvertes;
+        })();
+        </script>
+
         <div class="saison">
 
           <a class="course fait" data-debut="2026-09-08" data-course="2026-10-03" href="https://towomensruns.com" target="_blank" rel="noopener">
