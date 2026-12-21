@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mathématiques - Enseignants - Mme Bernatchez</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body id="myPage">
+
+<!-- Sidebar on click -->
+<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xlarge" style="display:none;z-index:2" id="mySidebar">
+  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-display-topright w3-text-teal">Close
+    <i class="fa fa-remove"></i>
+  </a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Mathématiques</b></div>
+  <a href="mhf4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MHF4U</a>
+  <a href="mdm4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MDM4U</a>
+  <a href="mcv4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MCV4U</a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Physique</b></div>
+  <a href="sph4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4U</a>
+  <a href="sph3u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH3U</a>
+  <a href="sph4c.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4C</a>
+  <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+  <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
+  <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+</nav>
+
+<!-- Navbar -->
+<div class="w3-top">
+ <div class="w3-bar w3-theme-d2 w3-left-align">
+  <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-hover-white w3-theme-d2" href="javascript:void(0);" onclick="openNav()"><i class="fa fa-bars"></i></a>
+  <a href="index.html" class="w3-bar-item w3-button w3-teal"><i class="fa fa-home w3-margin-right"></i>Mme Bernatchez</a>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Mathématiques <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
+      <a href="mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
+      <a href="mcv4u.html" class="w3-bar-item w3-button">MCV4U</a>
+    </div>
+  </div>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Physique <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="sph4u.html" class="w3-bar-item w3-button">SPH4U</a>
+      <a href="sph3u.html" class="w3-bar-item w3-button">SPH3U</a>
+      <a href="sph4c.html" class="w3-bar-item w3-button">SPH4C</a>
+    </div>
+  </div>
+  <a href="club-de-course/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Club de course</a>
+  <a href="jeux/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Jeux et démos</a>
+  <a href="codage/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Pour me joindre</a>
+ </div>
+
+ <!-- Navbar on small screens -->
+ <div id="navDemo" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-large w3-hide-medium">
+    <div class="w3-bar-item w3-text-teal"><b>Mathématiques</b></div>
+    <a href="mhf4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MHF4U</a>
+    <a href="mdm4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MDM4U</a>
+    <a href="mcv4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MCV4U</a>
+    <div class="w3-bar-item w3-text-teal"><b>Physique</b></div>
+    <a href="sph4u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4U</a>
+    <a href="sph3u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH3U</a>
+    <a href="sph4c.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4C</a>
+    <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+    <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
+    <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+    <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+    <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+  </div>
+</div>
+
+<!-- Container -->
+<div class="w3-container" style="position:relative">
+  <a onclick="w3_open()" class="w3-button w3-xlarge w3-circle w3-teal"
+  style="position:absolute;top:-28px;right:24px">+</a>
+</div>
+
+<!-- Enseignants -->
+<div class="w3-container w3-padding-64 w3-light-grey" id="enseignants">
+ <div class="w3-content" style="max-width:1100px">
+  <p><a href="enseignants.html" class="w3-text-teal"><i class="fa fa-arrow-left"></i> Pour les enseignants</a></p>
+  <h2>Mathématiques</h2>
+  <p>Chaque zip contient les PDF en version élève et enseignant. Ils sont toujours à jour : quand un fichier change, les PDF et les zip sont recompilés automatiquement.</p>
+  <div class="w3-row-padding" style="margin:0 -16px">
+  <div class="w3-third w3-margin-bottom">
+    <div class="w3-card w3-white w3-round-large">
+      <header class="w3-container w3-teal w3-round-large"><h3>MCV4U</h3><p>Calcul et vecteurs, 12e année</p></header>
+      <div class="w3-container"><p class="w3-small w3-text-grey">44 leçons · 8 révisions</p></div>
+      <ul class="w3-ul"><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite1.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 1</span> — Taux de variation et limites</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite2.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 2</span> — Dérivées</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite3.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 3</span> — Applications des dérivées</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite4.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 4</span> — Analyse de courbes</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite5.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 5</span> — Dérivées exponentielles et trigonométriques</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite6.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 6</span> — Vecteurs géométriques</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite7.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 7</span> — Vecteurs algébriques</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Unite8.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 8</span> — Droites et plans</li></ul>
+      <div class="w3-container w3-padding-16">
+        <a class="w3-button w3-block w3-theme-d2 w3-round w3-margin-bottom" href="https://github.com/MathMission/MCV4U/raw/main/dist/MCV4U_Cours_complet.zip"><i class="fa fa-file-archive-o"></i> Tout le cours (zip)</a>
+        <a class="w3-button w3-block w3-border w3-round" href="https://github.com/MathMission/MCV4U"><i class="fa fa-github"></i> Sources LaTeX sur GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="w3-third w3-margin-bottom"><div class="w3-card w3-white w3-round-large w3-padding-16 w3-container w3-center w3-text-grey">
+    <i class="fa fa-hourglass-half w3-xxlarge"></i><p><b>D'autres cours s'ajouteront bientôt.</b></p></div></div>
+  </div>
+ </div>
+</div>
+
+<!-- Contact Container -->
+<div class="w3-container w3-padding-64 w3-theme-l5" id="contact">
+  <div class="w3-row">
+    <div class="w3-col m5">
+    <div class="w3-padding-16"><span class="w3-xlarge w3-border-teal w3-bottombar">Pour me joindre</span></div>
+      <p><i class="fa fa-map-marker w3-text-teal w3-xlarge"></i>  École secondaire Michelle-O'Bonsawin, Toronto</p>
+      <p><i class="fa fa-envelope-o w3-text-teal w3-xlarge"></i>  bernatcheza@csviamonde.ca</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-container w3-padding-32 w3-theme-d1 w3-center">
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+
+  <div style="position:relative;bottom:100px;z-index:1;" class="w3-tooltip w3-right">
+    <span class="w3-text w3-padding w3-teal w3-hide-small">Retour</span>   
+    <a class="w3-button w3-theme" href="#myPage"><span class="w3-xlarge">
+    <i class="fa fa-chevron-circle-up"></i></span></a>
+  </div>
+</footer>
+
+<script>
+// Script for side navigation
+function w3_open() {
+  var x = document.getElementById("mySidebar");
+  x.style.width = "300px";
+  x.style.paddingTop = "10%";
+  x.style.display = "block";
+}
+
+// Close side navigation
+function w3_close() {
+  document.getElementById("mySidebar").style.display = "none";
+}
+
+// Used to toggle the menu on smaller screens when clicking on the menu button
+function openNav() {
+  var x = document.getElementById("navDemo");
+  if (x.className.indexOf("w3-show") == -1) {
+    x.className += " w3-show";
+  } else { 
+    x.className = x.className.replace(" w3-show", "");
+  }
+}
+</script>
+
+</body>
+</html>

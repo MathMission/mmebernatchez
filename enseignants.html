@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pour les enseignants - Mme Bernatchez</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body id="myPage">
+
+<!-- Sidebar on click -->
+<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xlarge" style="display:none;z-index:2" id="mySidebar">
+  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-display-topright w3-text-teal">Close
+    <i class="fa fa-remove"></i>
+  </a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Mathématiques</b></div>
+  <a href="mhf4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MHF4U</a>
+  <a href="mdm4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MDM4U</a>
+  <a href="mcv4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MCV4U</a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Physique</b></div>
+  <a href="sph4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4U</a>
+  <a href="sph3u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH3U</a>
+  <a href="sph4c.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4C</a>
+  <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+  <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
+  <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+</nav>
+
+<!-- Navbar -->
+<div class="w3-top">
+ <div class="w3-bar w3-theme-d2 w3-left-align">
+  <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-hover-white w3-theme-d2" href="javascript:void(0);" onclick="openNav()"><i class="fa fa-bars"></i></a>
+  <a href="index.html" class="w3-bar-item w3-button w3-teal"><i class="fa fa-home w3-margin-right"></i>Mme Bernatchez</a>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Mathématiques <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
+      <a href="mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
+      <a href="mcv4u.html" class="w3-bar-item w3-button">MCV4U</a>
+    </div>
+  </div>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Physique <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="sph4u.html" class="w3-bar-item w3-button">SPH4U</a>
+      <a href="sph3u.html" class="w3-bar-item w3-button">SPH3U</a>
+      <a href="sph4c.html" class="w3-bar-item w3-button">SPH4C</a>
+    </div>
+  </div>
+  <a href="club-de-course/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Club de course</a>
+  <a href="jeux/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Jeux et démos</a>
+  <a href="codage/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Pour me joindre</a>
+ </div>
+
+ <!-- Navbar on small screens -->
+ <div id="navDemo" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-large w3-hide-medium">
+    <div class="w3-bar-item w3-text-teal"><b>Mathématiques</b></div>
+    <a href="mhf4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MHF4U</a>
+    <a href="mdm4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MDM4U</a>
+    <a href="mcv4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MCV4U</a>
+    <div class="w3-bar-item w3-text-teal"><b>Physique</b></div>
+    <a href="sph4u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4U</a>
+    <a href="sph3u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH3U</a>
+    <a href="sph4c.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4C</a>
+    <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+    <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
+    <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+    <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+    <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+  </div>
+</div>
+
+<!-- Container -->
+<div class="w3-container" style="position:relative">
+  <a onclick="w3_open()" class="w3-button w3-xlarge w3-circle w3-teal"
+  style="position:absolute;top:-28px;right:24px">+</a>
+</div>
+
+<!-- Enseignants -->
+<div class="w3-container w3-padding-64 w3-light-grey" id="enseignants">
+ <div class="w3-content" style="max-width:1100px">
+  <h2 class="w3-center">Pour les enseignants</h2>
+  <p class="w3-center w3-large">Des cours complets en français, gratuits, prêts à utiliser et à adapter.</p>
+  <div class="w3-row-padding w3-center w3-padding-16">
+    <div class="w3-quarter"><i class="fa fa-file-pdf-o w3-xxlarge w3-text-teal"></i><p><b>Notes et devoirs</b><br>versions élève et enseignant</p></div>
+    <div class="w3-quarter"><i class="fa fa-check-square-o w3-xxlarge w3-text-teal"></i><p><b>Révisions</b><br>une par unité, avec corrigé</p></div>
+    <div class="w3-quarter"><i class="fa fa-flask w3-xxlarge w3-text-teal"></i><p><b>Laboratoires</b><br>élève et enseignant</p></div>
+    <div class="w3-quarter"><i class="fa fa-calendar w3-xxlarge w3-text-teal"></i><p><b>Calendrier</b><br>sur la page de chaque cours</p></div>
+  </div>
+  <div class="w3-row-padding" style="margin:0 -16px">
+    <div class="w3-half w3-margin-bottom"><a href="enseignants-physique.html" style="text-decoration:none">
+      <div class="w3-card w3-white w3-round-large w3-hover-shadow w3-padding-32 w3-center">
+        <i class="fa fa-rocket w3-jumbo w3-text-teal"></i><h3>Physique</h3><p class="w3-text-grey">SPH3U · SPH4U</p>
+        <span class="w3-button w3-teal w3-round">Voir les cours <i class="fa fa-arrow-right"></i></span></div></a></div>
+    <div class="w3-half w3-margin-bottom"><a href="enseignants-math.html" style="text-decoration:none">
+      <div class="w3-card w3-white w3-round-large w3-hover-shadow w3-padding-32 w3-center">
+        <i class="fa fa-calculator w3-jumbo w3-text-teal"></i><h3>Mathématiques</h3><p class="w3-text-grey">MCV4U · d'autres cours à venir</p>
+        <span class="w3-button w3-teal w3-round">Voir les cours <i class="fa fa-arrow-right"></i></span></div></a></div>
+  </div>
+
+  <h3 class="w3-border-teal w3-bottombar" style="display:inline-block">Comment contribuer</h3>
+  <div class="w3-row-padding" style="margin:0 -16px">
+    <div class="w3-third"><div class="w3-card w3-white w3-padding w3-round-large w3-margin-bottom">
+      <h4><span class="w3-badge w3-teal">1</span> Signaler une erreur</h4>
+      <p>Une coquille, une réponse erronée ? Écrivez-moi en précisant le cours, la leçon et la question. Sur GitHub, vous pouvez aussi ouvrir un <i>issue</i> dans le dépôt du cours.</p></div></div>
+    <div class="w3-third"><div class="w3-card w3-white w3-padding w3-round-large w3-margin-bottom">
+      <h4><span class="w3-badge w3-teal">2</span> Proposer une modification</h4>
+      <p>Ouvrez le fichier <code>.tex</code> de la leçon sur GitHub, cliquez sur le crayon, faites votre changement et proposez-le (<i>pull request</i>). Une fois accepté, les PDF se mettent à jour d'eux-mêmes.</p></div></div>
+    <div class="w3-third"><div class="w3-card w3-white w3-padding w3-round-large w3-margin-bottom">
+      <h4><span class="w3-badge w3-teal">3</span> Adapter pour votre classe</h4>
+      <p>Faites une copie du dépôt (<i>fork</i>) : vous obtenez tous les fichiers LaTeX et le gabarit. Modifiez-les à votre goût ; vos PDF sont compilés automatiquement dans votre copie.</p></div></div>
+  </div>
+
+  <h3 class="w3-border-teal w3-bottombar" style="display:inline-block">Conditions d'utilisation</h3>
+  <p>Libre d'utilisation et de modification pour l'enseignement. Merci de garder la mention de la source (Mme Bernatchez) et de ne pas vendre ces documents. Les laboratoires de physique s'inspirent des ressources de François Dicaire.</p>
+ </div>
+</div>
+
+<!-- Contact Container -->
+<div class="w3-container w3-padding-64 w3-theme-l5" id="contact">
+  <div class="w3-row">
+    <div class="w3-col m5">
+    <div class="w3-padding-16"><span class="w3-xlarge w3-border-teal w3-bottombar">Pour me joindre</span></div>
+      <p><i class="fa fa-map-marker w3-text-teal w3-xlarge"></i>  École secondaire Michelle-O'Bonsawin, Toronto</p>
+      <p><i class="fa fa-envelope-o w3-text-teal w3-xlarge"></i>  bernatcheza@csviamonde.ca</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-container w3-padding-32 w3-theme-d1 w3-center">
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+
+  <div style="position:relative;bottom:100px;z-index:1;" class="w3-tooltip w3-right">
+    <span class="w3-text w3-padding w3-teal w3-hide-small">Retour</span>   
+    <a class="w3-button w3-theme" href="#myPage"><span class="w3-xlarge">
+    <i class="fa fa-chevron-circle-up"></i></span></a>
+  </div>
+</footer>
+
+<script>
+// Script for side navigation
+function w3_open() {
+  var x = document.getElementById("mySidebar");
+  x.style.width = "300px";
+  x.style.paddingTop = "10%";
+  x.style.display = "block";
+}
+
+// Close side navigation
+function w3_close() {
+  document.getElementById("mySidebar").style.display = "none";
+}
+
+// Used to toggle the menu on smaller screens when clicking on the menu button
+function openNav() {
+  var x = document.getElementById("navDemo");
+  if (x.className.indexOf("w3-show") == -1) {
+    x.className += " w3-show";
+  } else { 
+    x.className = x.className.replace(" w3-show", "");
+  }
+}
+</script>
+
+</body>
+</html>

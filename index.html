@@ -17,20 +17,23 @@
 <body id="myPage">
 
 <!-- Sidebar on click -->
-<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xxlarge" style="display:none;z-index:2" id="mySidebar">
+<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xlarge" style="display:none;z-index:2" id="mySidebar">
   <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-display-topright w3-text-teal">Close
     <i class="fa fa-remove"></i>
   </a>
-  <a href="mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
-  <a href="mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
-  <a href="mcv4u.html" class="w3-bar-item w3-button">MCV4U</a>
-  <a href="sph4u.html" class="w3-bar-item w3-button">SPH4U</a>
-  <a href="sph3u.html" class="w3-bar-item w3-button">SPH3U</a>
-  <a href="sph4c.html" class="w3-bar-item w3-button">SPH4C</a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Mathématiques</b></div>
+  <a href="mhf4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MHF4U</a>
+  <a href="mdm4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MDM4U</a>
+  <a href="mcv4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MCV4U</a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Physique</b></div>
+  <a href="sph4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4U</a>
+  <a href="sph3u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH3U</a>
+  <a href="sph4c.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4C</a>
   <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
   <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
   <a href="codage/" class="w3-bar-item w3-button">Codage</a>
-  <a href="#contact" class="w3-bar-item w3-button">Contact</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
 </nav>
 
 <!-- Navbar -->
@@ -38,30 +41,43 @@
  <div class="w3-bar w3-theme-d2 w3-left-align">
   <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-hover-white w3-theme-d2" href="javascript:void(0);" onclick="openNav()"><i class="fa fa-bars"></i></a>
   <a href="index.html" class="w3-bar-item w3-button w3-teal"><i class="fa fa-home w3-margin-right"></i>Mme Bernatchez</a>
-  <a href="mhf4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MHF4U</a>
-  <a href="mdm4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MDM4U</a>
-  <a href="mcv4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">MCV4U</a>
-  <a href="sph4u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">SPH4U</a>
-  <a href="sph3u.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">SPH3U</a>
-  <a href="sph4c.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">SPH4C</a>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Mathématiques <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
+      <a href="mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
+      <a href="mcv4u.html" class="w3-bar-item w3-button">MCV4U</a>
+    </div>
+  </div>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Physique <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="sph4u.html" class="w3-bar-item w3-button">SPH4U</a>
+      <a href="sph3u.html" class="w3-bar-item w3-button">SPH3U</a>
+      <a href="sph4c.html" class="w3-bar-item w3-button">SPH4C</a>
+    </div>
+  </div>
   <a href="club-de-course/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Club de course</a>
   <a href="jeux/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Jeux et démos</a>
   <a href="codage/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Enseignants</a>
   <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Pour me joindre</a>
-  <a href="#" class="w3-bar-item w3-button w3-hide-small w3-right w3-hover-teal" title="Search"><i class="fa fa-search"></i></a>
  </div>
 
  <!-- Navbar on small screens -->
  <div id="navDemo" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-large w3-hide-medium">
-    <a href="mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
-    <a href="mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
-    <a href="mcv4u.html" class="w3-bar-item w3-button">MCV4U</a>
-    <a href="sph4u.html" class="w3-bar-item w3-button">SPH4U</a>
-    <a href="sph3u.html" class="w3-bar-item w3-button">SPH3U</a>
-    <a href="sph4c.html" class="w3-bar-item w3-button">SPH4C</a>
+    <div class="w3-bar-item w3-text-teal"><b>Mathématiques</b></div>
+    <a href="mhf4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MHF4U</a>
+    <a href="mdm4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MDM4U</a>
+    <a href="mcv4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MCV4U</a>
+    <div class="w3-bar-item w3-text-teal"><b>Physique</b></div>
+    <a href="sph4u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4U</a>
+    <a href="sph3u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH3U</a>
+    <a href="sph4c.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4C</a>
     <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
     <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
     <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+    <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
     <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
   </div>
 </div>
