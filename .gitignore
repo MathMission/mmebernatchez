@@ -1,0 +1,4 @@
+# Tests et corrigés : JAMAIS dans ce dépôt public. Ils vont dans Drive, dossier « Tests et corrigés (PRIVÉ) ».
+*_Test[0-9]*
+*T_test*
+gen_u*tests.py

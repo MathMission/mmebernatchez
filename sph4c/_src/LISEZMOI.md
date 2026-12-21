@@ -11,4 +11,4 @@ Pages web non répertoriées (aucun lien dans le menu du site). Les élèves y a
 
 ## Sources LaTeX (dossier `_latex/`)
 
-Cahier d’exercices, test pratique et test de chaque unité, dans le même gabarit que les autres cours. Compiler : `./compiler.sh cahier_u1.tex` (version élève et version enseignante dans `out/`). Les PDF publiés sont dans `pdf/`.
+Cahier d’exercices et test pratique de chaque unité, dans le même gabarit que les autres cours. **Les vrais tests et leurs corrigés ne sont jamais dans ce dépôt public** : ils sont dans Google Drive, dossier « Tests et corrigés (PRIVÉ) » (le `.gitignore` les bloque ici). Compiler : `./compiler.sh cahier_u1.tex` (version élève et version enseignante dans `out/`). Les PDF publiés sont dans `pdf/`.
