@@ -1,0 +1,203 @@
+% mmebernatchez.cls — Gabarit « Mme Bernatchez » (physique) pour Notes de cours et Devoirs
+% Compiler avec XeLaTeX.
+%   Version élève       : xelatex fichier.tex
+%   Version enseignante : xelatex "\def\ENSEIGNANT{}\input{fichier}"
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{mmebernatchez}[2026/12/19 Gabarit Mme Bernatchez]
+\LoadClass[12pt]{article}
+
+\RequirePackage[letterpaper,margin=0.75in,top=1.45in,headheight=0.9in,headsep=0.25in,footskip=0.45in]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[math-style=ISO,bold-style=ISO]{unicode-math}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{french}
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.markings}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{array}
+\RequirePackage{multicol}
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+
+% ---------- Polices de la marque ----------
+\def\fontdir{\detokenize{./fonts/}}
+\setmainfont{AtkinsonHyperlegible}[
+  Path=./fonts/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{SpaceGrotesk}[
+  Path=./fonts/, Extension=.ttf,
+  UprightFont=*-Medium, BoldFont=*-Bold]
+\setmathfont{FiraMath-Regular.otf}[Path=./fonts/]
+\newfontfamily\titrefont{SpaceGrotesk}[Path=./fonts/, Extension=.ttf, UprightFont=*-Bold]
+
+% ---------- Couleurs ----------
+\definecolor{sarcelle}{HTML}{1F4E8C}% bleu physique (nom interne conservé)
+\definecolor{encre}{HTML}{111416}
+\definecolor{bleu}{HTML}{1F5FA8}
+\definecolor{soleil}{HTML}{F2B233}
+\definecolor{papier}{HTML}{EAF0F8}
+\definecolor{reponse}{HTML}{C62828}
+\definecolor{indigo}{HTML}{3B3F8F}
+\definecolor{grille}{HTML}{D5DEDD}
+\color{encre}
+
+% ---------- Version élève / enseignante ----------
+\newif\ifenseignant
+\ifdefined\ENSEIGNANT \enseignanttrue \else \enseignantfalse \fi
+\newcommand{\versionnom}{\ifenseignant Version enseignante\else Version élève\fi}
+
+% ---------- Métadonnées ----------
+\newcommand{\cours}[1]{\def\@cours{#1}}
+\newcommand{\lecon}[1]{\def\@lecon{#1}}
+\newcommand{\titrelecon}[1]{\def\@titrelecon{#1}}
+\newcommand{\typedoc}[1]{\def\@typedoc{#1}}
+\cours{SPH4C}\lecon{X.X}\titrelecon{Titre}\typedoc{Notes de cours}
+
+% ---------- En-tête : bande sarcelle ----------
+\newcommand{\bande}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % En-tête économe en encre : pas de bande pleine, seulement une ligne sarcelle
+    \node[anchor=west] (logo) at ([xshift=0.75in,yshift=-0.45in]current page.north west)
+      {\includegraphics[height=0.42in]{logo-trait.png}};
+    \node[anchor=west,text=sarcelle,font=\titrefont\large] (marque) at ([xshift=4pt]logo.east) {Mme Bernatchez};
+    \node[anchor=west,draw=indigo,text=indigo,line width=0.8pt,rounded corners=3pt,inner sep=3pt,font=\sffamily\bfseries\footnotesize]
+      (tag) at ([xshift=10pt]marque.east) {\@cours};
+    \node[anchor=west,text=encre,font=\sffamily\normalsize] at ([xshift=8pt]tag.east) {\@typedoc};
+    \ifenseignant
+    \node[anchor=east,draw=reponse,text=reponse,line width=0.8pt,rounded corners=3pt,inner sep=4pt,font=\sffamily\bfseries\footnotesize]
+      at ([xshift=-0.75in,yshift=-0.45in]current page.north east) {Version enseignante};
+    \fi
+    \draw[sarcelle,line width=1.2pt] ([xshift=0.75in,yshift=-0.8in]current page.north west) -- ([xshift=-0.75in,yshift=-0.8in]current page.north east);
+  \end{tikzpicture}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\bande}
+\newcommand{\credit}[1]{\def\@credit{#1}}\credit{}\def\@creditpre{Séquence inspirée de}
+\newcommand{\creditlabo}[1]{\def\@credit{#1}\def\@creditpre{Laboratoire adapté de}}
+\fancyfoot[C]{\fontsize{10}{12}\selectfont\color{encre!70}mmebernatchez.ca \enspace·\enspace \@cours \enspace·\enspace \@lecon\ \@titrelecon \enspace·\enspace page \thepage\ de \pageref*{LastPage}\ifx\@credit\@empty\else\\[1pt]{\fontsize{8.5}{10}\selectfont \@creditpre\ \@credit}\fi}
+\fancypagestyle{plain}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+% ---------- Titre ----------
+\newcommand{\entete}{%
+  {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{21}{25}\selectfont\titrefont{\color{sarcelle}\@lecon}\quad \@titrelecon\par}
+  \vspace{8pt}
+  {\normalsize Nom :\ \rule{0.45\linewidth}{0.4pt}\hfill Date :\ \rule{0.25\linewidth}{0.4pt}}\par
+  \vspace{6pt}}
+
+% ---------- Sections « Partie A — … » ----------
+\newif\ifapresPartie
+\newcommand{\partie}[2]{\par\Needspace{6\baselineskip}\vspace{8pt}{\fontsize{15}{18}\selectfont\titrefont\color{sarcelle}Partie #1 — #2}\par\nobreak\vspace{2pt}\nobreak\global\apresPartietrue}
+\newcommand{\avantboite}[1]{\par\ifapresPartie\nobreak\vspace{#1}\nobreak\else\vspace{#1}\fi\global\apresPartiefalse}
+
+% ---------- Boîtes ----------
+% À retenir : fond papier teinté, onglet jaune
+\newtcolorbox{aretenir}[1][À retenir]{enhanced,colback=papier,colframe=sarcelle,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=12pt,bottom=6pt,before={\avantboite{10pt}},after={\par\vspace{8pt}},
+  overlay unbroken and first={\node[anchor=west,fill=soleil,text=encre,font=\sffamily\bfseries\small,inner sep=3pt,
+     rounded corners=1pt] at ([xshift=10pt]frame.north west) {#1};}}
+% Exemple : cadre fin, étiquette bleue
+\newcounter{exemple}
+\newtcolorbox{exemple}[1][]{enhanced,colback=white,colframe=encre!45,boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=12pt,bottom=6pt,before={\avantboite{12pt}},after={\par\vspace{8pt}},
+  code={\stepcounter{exemple}},
+  overlay unbroken and first={\node[anchor=west,fill=white,text=bleu,font=\sffamily\bfseries\small,inner sep=3pt]
+     at ([xshift=10pt]frame.north west) {Exemple \theexemple\ifstrempty{#1}{}{ — #1}};}}
+
+% ---------- Réponses ----------
+% \rep{hauteur}{réponse} : même espace dans les deux versions ; réponse en rouge dans la version enseignante.
+\newcommand{\rep}[2]{\par\vspace{2pt}\begin{minipage}[t][#1][t]{\linewidth}\ifenseignant\color{reponse}#2\fi\end{minipage}\par}
+% \repgrille{hauteur}{réponse} : idem, sur papier quadrillé
+\newcommand{\repgrille}[2]{\par\vspace{2pt}\begin{tikzpicture}
+  \draw[grille,step=0.5cm,line width=0.3pt] (0,0) grid (\linewidth,#1);
+  \node[anchor=north west,text width=\linewidth-8pt,inner sep=4pt] at (0,#1) {\ifenseignant\color{reponse}#2\fi};
+  \end{tikzpicture}\par}
+% \blanc{largeur}{réponse} : ligne à compléter dans le texte
+\newcommand{\blanc}[2]{\setbox0\hbox{#2}\makebox[#1][c]{\ifenseignant\textcolor{reponse}{#2}\else\phantom{#2}\fi}\llap{\rule[-\dimexpr\dp0+2pt\relax]{#1}{0.4pt}}}
+% \rouge{...} : texte visible seulement dans la version enseignante (même espace réservé)
+\newcommand{\rouge}[1]{\ifenseignant\textcolor{reponse}{#1}\else\phantom{#1}\fi}
+
+% Questions de feuille de travail
+\newcounter{question}
+\newcommand{\q}{\stepcounter{question}{\sffamily\bfseries\color{sarcelle}\thequestion.}\enspace}
+% Une question et son espace de réponse restent sur la même page
+\newenvironment{question}{\par\vspace{8pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{5pt}\q}{\end{minipage}\par}
+
+% Boîte « Réponses » (réponses finales seulement) à la fin d'une feuille de travail
+\newtcolorbox{boitereponses}{enhanced,breakable,colback=white,colframe=sarcelle,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=12pt,bottom=6pt,before={\par\vspace{14pt}},after={\par},
+  overlay unbroken and first={\node[anchor=west,fill=sarcelle,text=white,font=\sffamily\bfseries\small,inner sep=3pt,
+     rounded corners=1pt] at ([xshift=10pt]frame.north west) {Réponses};}}
+\newenvironment{reponses}{\begin{boitereponses}\small\setlength{\columnsep}{18pt}\begin{multicols}{2}\raggedright
+  \begin{enumerate}[label={\sffamily\bfseries\color{sarcelle}\arabic*.},leftmargin=18pt,itemsep=3pt]}
+  {\end{enumerate}\end{multicols}\end{boitereponses}}
+
+% Graphiques quadrillés
+\pgfplotsset{mmeb/.style={axis lines=middle,grid=both,grid style={grille,line width=0.3pt},
+  major grid style={grille!80!black,line width=0.4pt},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\footnotesize},
+  every axis plot/.append style={bleu,line width=1.2pt},
+  axis line style={-{Stealth[length=5pt]}}, clip=false}}
+% Graphique-réponse : grille vide (élève) ; courbe en rouge (enseignante)
+\newcommand{\grillegraphe}[2]{\begin{center}\begin{tikzpicture}\begin{axis}[mmeb,clip=true,clip mode=individual,#1]\ifenseignant #2\fi\end{axis}\end{tikzpicture}\end{center}}
+\newcommand{\pointrep}[1]{\fill[reponse] #1 circle (2.4pt);}
+\AtBeginDocument{\providecommand{\checkmark}{}\renewcommand{\checkmark}{\ensuremath{\,}\tikz[baseline=-0.15ex,x=1ex,y=1ex]\draw[line width=0.7pt,line cap=round,line join=round] (0,0.55)--(0.35,0.15)--(1,1.05);}}
+\newcommand{\pointplein}[1]{\fill[bleu] #1 circle (2.6pt);}
+\newcommand{\pointvide}[1]{\filldraw[draw=bleu,fill=white,line width=1pt] #1 circle (2.6pt);}
+
+\AtBeginDocument{\ifdefined\pasdentete\else\entete\fi}
+
+% ---------- Physique ----------
+\newcommand{\un}[1]{\,\mathrm{#1}}          % unité : 9{,}8\un{m/s^2}
+\newcommand{\vv}[1]{\vec{#1}}               % vecteur
+\newcommand{\dir}[1]{\;[\mathrm{#1}]}        % direction : \dir{N\,30^\circ\,E}
+\newcommand{\sci}[2]{#1\times10^{#2}}        % notation scientifique
+
+% ---------- Laboratoires ----------
+\newcommand{\rubrique}[1]{\par\Needspace{5\baselineskip}\vspace{8pt}{\fontsize{14}{17}\selectfont\titrefont\color{sarcelle}#1}\par\nobreak\vspace{1pt}\nobreak\global\apresPartietrue}
+\newcommand{\cel}[1]{\ifenseignant\textcolor{reponse}{#1}\fi}
+\newtcolorbox{securite}{enhanced,colback=white,colframe=reponse!80!black,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=12pt,bottom=6pt,before={\avantboite{10pt}},after={\par\vspace{6pt}},
+  overlay unbroken and first={\node[anchor=west,fill=white,text=reponse!80!black,font=\sffamily\bfseries\small,inner sep=3pt]
+     at ([xshift=10pt]frame.north west) {Sécurité};}}
+\newtcolorbox{noteprof}{enhanced,breakable,colback=papier,colframe=reponse,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=12pt,bottom=6pt,before={\avantboite{10pt}},after={\par\vspace{6pt}},
+  overlay unbroken and first={\node[anchor=west,fill=papier,text=reponse,font=\sffamily\bfseries\small,inner sep=3pt]
+     at ([xshift=10pt]frame.north west) {Notes pour l'enseignante};}}
+% Grille d'évaluation : \begin{grille} Critère & /4 \\ ... \end{grille}
+\newenvironment{grille}{\par\vspace{4pt}\renewcommand{\arraystretch}{1.35}\begin{tabular}{|p{0.72\linewidth}|>{\centering\arraybackslash}p{0.16\linewidth}|}\hline
+  \rowcolor{papier}\textbf{Critère} & \textbf{Points}\\\hline}{\end{tabular}\par}
+\newcommand{\eq}[1]{\tikz[baseline=(n.base)]\node[circle,draw=sarcelle,text=sarcelle,inner sep=0.6pt,minimum size=1.15em,font=\sffamily\bfseries\scriptsize](n){#1};}
+\RequirePackage{mathtools}
+\RequirePackage[american,siunitx]{circuitikz}
+\ctikzset{bipoles/length=0.9cm}
+\newcommand{\iso}[3]{\prescript{#1}{#2}{\mathrm{#3}}}
+% Graphique toujours visible (données de l'énoncé)
+\newcommand{\graphe}[2]{\begin{center}\begin{tikzpicture}\begin{axis}[mmeb,clip=false,#1]#2\end{axis}\end{tikzpicture}\end{center}}
+\tikzset{trace/.style={bleu,line width=1.3pt}}
+
+% ---------- Tests (SPH4C) ----------
+\newcommand{\entetetest}[1]{%
+  \noindent\begin{minipage}[t]{0.68\linewidth}\raggedright\hyphenpenalty=10000\fontsize{21}{25}\selectfont\titrefont{\color{sarcelle}\@lecon}\quad \@titrelecon\end{minipage}\hfill
+  \begin{minipage}[t]{0.25\linewidth}\raggedleft\vspace{-6pt}%
+  \tcbox[colback=white,colframe=sarcelle,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]{\sffamily\begin{tabular}{@{}r@{\ }l@{}}Note :&\rule{1.1cm}{0.4pt}\,/\,#1\\[7pt] &\rule{1.1cm}{0.4pt}\,\%\end{tabular}}\end{minipage}\par
+  \vspace{8pt}{\normalsize Nom :\ \rule{0.45\linewidth}{0.4pt}\hfill Date :\ \rule{0.25\linewidth}{0.4pt}}\par\vspace{4pt}}
+\pgfplotsset{dehors/.style={xlabel style={at={(axis description cs:0.5,0)},anchor=north,yshift=-16pt,font=\small\sffamily},ylabel style={at={(axis description cs:0,0.5)},anchor=south,rotate=90,yshift=18pt,font=\small\sffamily}}}
+\newcommand{\categorie}[1]{\par\Needspace{6\baselineskip}\vspace{12pt}{\fontsize{13}{16}\selectfont\sffamily\bfseries\underline{#1}}\par\nobreak\vspace{2pt}\nobreak}
+\newcommand{\pts}[1]{\hfill{\sffamily\small\color{encre!75}(#1~point\ifnum#1>1 s\fi)}}
+
+\endinput

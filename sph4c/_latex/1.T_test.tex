@@ -1,0 +1,68 @@
+\documentclass{mmebernatchez}
+\lecon{Test 1}\titrelecon{Le mouvement}\typedoc{Test}
+\def\pasdentete{}
+\begin{document}
+\entetetest{40}
+Utilise $g=9{,}8$ m/s$^2$ [vers le bas]. Néglige la résistance de l'air. Montre ta démarche : données, équation, calcul, réponse avec unité.
+
+\categorie{Connaissance et compréhension (12 points)}
+
+\begin{question}Classe chaque quantité : scalaire (S) ou vectorielle (V). \pts{4}
+
+a) 8,0 s \blanc{1.2cm}{S} \qquad b) 25 m/s [E] \blanc{1.2cm}{V} \qquad c) 1,2 km \blanc{1.2cm}{S} \qquad d) 40 m [S] \blanc{1.2cm}{V}
+\end{question}
+
+\begin{question}Explique la différence entre la distance et le déplacement. Donne un exemple. \pts{2}
+\rep{64pt}{La distance est la longueur totale du trajet (scalaire) ; le déplacement est le changement de position, en ligne droite, avec une direction (vecteur). Ex. : un tour de piste de 400 m : distance 400 m, déplacement 0.}
+\end{question}
+
+\begin{question}Convertis : a) 54 km/h en m/s \qquad b) 8,0 m/s en km/h \pts{2}
+\rep{54pt}{a) $54\div3{,}6=15$ m/s \qquad b) $8{,}0\times3{,}6\approx28{,}8$ km/h}
+\end{question}
+
+\begin{question}Le graphique montre la position d'une élève qui marche dans un corridor droit. \pts{4}
+\graphe{dehors,width=0.62\linewidth,height=4.8cm,xmin=0,xmax=15,ymin=0,ymax=25,xtick={0,1,...,15},ytick={0,5,...,25},xlabel={Temps (s)},ylabel={Position (m)}}{%
+\addplot[trace] coordinates {(0,0)(4,20)(8,20)(13,0)};
+\node[font=\sffamily\bfseries,text=indigo] at (axis cs:1.6,15) {A};\node[font=\sffamily\bfseries,text=indigo] at (axis cs:6,22.5) {B};\node[font=\sffamily\bfseries,text=indigo] at (axis cs:11,14) {C};}
+a) Décris le mouvement de l'élève pendant chaque segment (A, B et C). \quad b) Calcule sa vitesse pendant le segment A.
+\rep{88pt}{a) A : elle avance à vitesse constante ; B : elle est au repos ; C : elle revient vers son point de départ à vitesse constante.\par
+b) $v=\dfrac{20-0}{4-0}=5{,}0$ m/s}
+\end{question}
+
+\categorie{Habiletés de la pensée (10 points)}
+
+\begin{question}Le graphique montre la vitesse d'un autobus entre deux arrêts. \pts{6}
+\graphe{dehors,width=0.62\linewidth,height=4.8cm,xmin=0,xmax=15,ymin=0,ymax=20,xtick={0,1,...,15},ytick={0,5,...,20},xlabel={Temps (s)},ylabel={Vitesse (m/s)}}{%
+\addplot[trace] coordinates {(0,0)(6,18)(10,18)(13,0)};}
+a) Calcule l'accélération pendant chacun des trois segments. \quad b) Calcule la distance totale parcourue entre les deux arrêts.
+\rep{112pt}{a) $\dfrac{18}{6}=3{,}0$ m/s$^2$ ; \ $0$ ; \ $\dfrac{0-18}{3}=-6{,}0$ m/s$^2$\par
+b) Aire : $\tfrac12(6)(18)+(4)(18)+\tfrac12(3)(18)=54+72+27=153$ m}
+\end{question}
+
+\begin{question}Au labo, Maya lâche une balle d'une hauteur de 40 m. Elle mesure un temps de chute de 2,90 s. \pts{4}
+
+a) Calcule la valeur de $g$ qu'elle obtient avec $g=\dfrac{2h}{t^2}$. \quad b) Calcule son pourcentage d'écart avec 9,8 m/s$^2$.\quad c) Nomme une source d'erreur possible.
+\rep{96pt}{a) $g=\dfrac{2(40)}{2{,}90^2}\approx9{,}5$ m/s$^2$ \qquad b) $\dfrac{|9{,}51-9{,}8|}{9{,}8}\times100\approx2{,}9\,\%$ (3 \% si on arrondit $g$ à 9,5)\par
+c) Le temps de réaction en démarrant ou en arrêtant le chronomètre ; la résistance de l'air.}
+\end{question}
+
+\categorie{Mise en application (12 points)}
+
+\begin{question}Un autobus part du repos et accélère à 1,5 m/s$^2$ pendant 8,0 s. a) Quelle est sa vitesse finale ? b) Quelle distance parcourt-elle ? \pts{4}
+\rep{96pt}{a) $v_f=v_i+a\Delta t=0+1{,}5(8{,}0)=12$ m/s\par b) $\Delta d=v_i\Delta t+\tfrac12a(\Delta t)^2=\tfrac12(1{,}5)(8{,}0)^2=48$ m}
+\end{question}
+
+\begin{question}On lâche une pierre d'un pont. Elle touche l'eau après 2,2 s. a) Quelle est la hauteur du pont ? b) À quelle vitesse la pierre touche-t-elle l'eau ? \pts{4}
+\rep{96pt}{a) $\Delta d=\tfrac12(9{,}8)(2{,}2)^2\approx23{,}7$ m \qquad b) $v_f=9{,}8(2{,}2)\approx21{,}6$ m/s [vers le bas]}
+\end{question}
+
+\begin{question}Un conducteur roule à 72 km/h. Son temps de réaction est de 1,5 s et sa voiture freine avec une décélération de 7,0 m/s$^2$. Calcule sa distance d'arrêt totale. \pts{4}
+\rep{104pt}{$v=72\div3{,}6=20$ m/s \quad Réaction : $20(1{,}5)=30$ m \quad Freinage : $\dfrac{20^2}{2(7{,}0)}\approx28{,}6$ m\par Distance d'arrêt : $30+28{,}6\approx59$ m}
+\end{question}
+
+\categorie{Communication (6 points)}
+
+\begin{question}Ta cousine dit : « Texter au volant, ce n'est pas grave si je roule lentement. » À l'aide de la distance d'arrêt (réaction et freinage), explique-lui pourquoi elle a tort. Nomme ensuite une technologie qui mesure ou contrôle la vitesse d'une voiture et explique comment elle fonctionne. \pts{6}
+\rep{176pt}{En textant, son temps de réaction augmente beaucoup (2 s ou plus au lieu d'environ 1 s). La distance de réaction $v\,t_r$ augmente donc beaucoup, même à basse vitesse : à 50 km/h (13,9 m/s), 1 s de plus = 14 m de plus avant même de freiner, assez pour frapper un piéton. La distance d'arrêt totale est la somme de la distance de réaction et de la distance de freinage $\dfrac{v^2}{2a}$.\par Ex. : le radar ou lidar de police mesure la vitesse avec des ondes réfléchies ; le GPS compare des positions dans le temps ; le régulateur de vitesse adaptatif garde une distance sécuritaire. (Accepter toute technologie bien expliquée.)}
+\end{question}
+\end{document}

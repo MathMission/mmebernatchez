@@ -1,0 +1,42 @@
+\begin{aretenir}
+\textbf{Mouvement uniforme} : vitesse constante, des distances égales pendant des temps égaux.\par
+Graphique position-temps : \textbf{pente} $=$ vitesse, $v=\dfrac{d_2-d_1}{t_2-t_1}$. Droite qui monte : $v>0$ ; qui descend : $v<0$ (l'objet revient) ; horizontale : au repos. L'ordonnée à l'origine est la position initiale.\par
+Position à un temps $t$ : $d=d_i+v\,t$ \qquad Distance : $d=v\,\Delta t$
+\end{aretenir}
+
+\begin{question}Le graphique montre la position d'un chat dans un corridor.
+\graphe{width=0.6\linewidth,height=4.6cm,xmin=0,xmax=11,ymin=0,ymax=30,xtick={0,1,...,10},ytick={0,5,...,30},xlabel={$t$ (s)},ylabel={$d$ (m)}}{%
+\addplot[trace] coordinates {(0,10)(3,25)(6,25)(10,5)};
+\node[font=\sffamily\bfseries,text=indigo] at (axis cs:1.2,21) {A};\node[font=\sffamily\bfseries,text=indigo] at (axis cs:4.5,28) {B};\node[font=\sffamily\bfseries,text=indigo] at (axis cs:8.6,19) {C};}
+a) Quelle est la position initiale du chat ? \quad b) Quelle est sa vitesse pendant A ? \quad c) Que fait-il pendant B ?\par
+d) Quelle est sa vitesse pendant C ? \quad e) Quelle distance totale parcourt-il ? \quad f) Quel est son déplacement total ?
+\rep{80pt}{a) 10 m \quad b) $\dfrac{25-10}{3-0}=5{,}0$ m/s \quad c) il est au repos \quad d) $\dfrac{5-25}{10-6}=-5{,}0$ m/s\par
+e) $15+0+20=35$ m \quad f) $5-10=-5$ m (5 m vers l'arrière)}
+\end{question}
+
+\begin{question}Voici les positions d'une trottinette électrique.\par
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline Temps (s) & 0 & 1 & 2 & 3 & 4\\\hline Position (m) & 0 & 3 & 6 & 9 & 12\\\hline\end{tabular}\end{center}
+a) Trace le graphique position-temps. \quad b) Le mouvement est-il uniforme ? Explique. \quad c) Calcule la vitesse.
+\grillegraphe{width=0.5\linewidth,height=4.4cm,xmin=0,xmax=4.5,ymin=0,ymax=14,xtick={0,1,...,4},ytick={0,2,...,14},xlabel={$t$ (s)},ylabel={$d$ (m)}}{\addplot[reponse,line width=1.2pt,mark=*] coordinates {(0,0)(1,3)(2,6)(3,9)(4,12)};}
+\rep{45pt}{b) Oui : les points forment une droite ; elle parcourt 3 m à chaque seconde. \quad c) $v=\dfrac{12-0}{4-0}=3{,}0$ m/s}
+\end{question}
+
+\begin{question}Deux coureurs partent du même point. Sur un graphique position-temps, la droite d'Amir passe par (0 s ; 0 m) et (5 s ; 20 m). Celle de Béa passe par (0 s ; 0 m) et (5 s ; 30 m). Qui court le plus vite ? Justifie avec un calcul.
+\rep{45pt}{Amir : $\dfrac{20}{5}=4{,}0$ m/s ; Béa : $\dfrac{30}{5}=6{,}0$ m/s. Béa court plus vite (sa droite a une plus grande pente).}
+\end{question}
+
+\begin{question}Un camion roule à 25 m/s pendant 2,0 min. Quelle distance parcourt-il ?
+\rep{40pt}{$2{,}0$ min $=120$ s \qquad $d=25\times120=3000$ m (3,0 km)}
+\end{question}
+
+\begin{question}Une voiture téléguidée part de la marque de 12 m et roule à 3,5 m/s vers l'avant. Où sera-t-elle après 8,0 s ?
+\rep{40pt}{$d=d_i+v\,t=12+3{,}5(8{,}0)=40$ m}
+\end{question}
+
+\begin{reponses}
+\item a) 10 m \ b) 5,0 m/s \ c) repos \ d) $-5{,}0$ m/s \ e) 35 m \ f) $-5$ m
+\item b) oui \ c) 3,0 m/s
+\item Béa (6,0 m/s contre 4,0 m/s)
+\item 3000 m
+\item 40 m
+\end{reponses}

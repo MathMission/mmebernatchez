@@ -1,0 +1,43 @@
+\begin{aretenir}
+$a=\dfrac{\Delta v}{\Delta t}=\dfrac{v_f-v_i}{\Delta t}$ en m/s$^2$ \qquad $v_f=v_i+a\,\Delta t$ \qquad Si l'objet ralentit, $a<0$.\par
+Graphique vitesse-temps : \textbf{pente} $=$ accélération ; droite horizontale : vitesse constante ($a=0$).\par
+\textbf{Aire sous la courbe} $=$ déplacement : rectangle $b\times h$, triangle $\tfrac12\,b\times h$.
+\end{aretenir}
+
+\begin{question}Une voiture passe de 0 à 24 m/s en 8,0 s. Quelle est son accélération ?
+\rep{40pt}{$a=\dfrac{24-0}{8{,}0}=3{,}0$ m/s$^2$}
+\end{question}
+
+\begin{question}Une cycliste ralentit de 9,0 m/s à 3,0 m/s en 4,0 s. Quelle est son accélération ?
+\rep{40pt}{$a=\dfrac{3{,}0-9{,}0}{4{,}0}=-1{,}5$ m/s$^2$ (elle ralentit)}
+\end{question}
+
+\begin{question}Un avion roule à 10 m/s et accélère à 4,0 m/s$^2$ pendant 12 s. Quelle est sa vitesse finale ?
+\rep{40pt}{$v_f=v_i+a\,\Delta t=10+4{,}0(12)=58$ m/s}
+\end{question}
+
+\begin{question}Combien de temps faut-il à une voiture pour passer de 5,0 m/s à 20 m/s si elle accélère à 2,5 m/s$^2$ ?
+\rep{40pt}{$\Delta t=\dfrac{v_f-v_i}{a}=\dfrac{20-5{,}0}{2{,}5}=6{,}0$ s}
+\end{question}
+
+\begin{question}Le graphique montre la vitesse d'un scooter.
+\graphe{width=0.6\linewidth,height=4.6cm,xmin=0,xmax=15,ymin=0,ymax=25,xtick={0,1,...,14},ytick={0,5,...,25},xlabel={$t$ (s)},ylabel={$v$ (m/s)}}{%
+\addplot[trace] coordinates {(0,10)(4,10)(10,22)(14,0)};}
+a) Calcule l'accélération pendant chacune des trois parties. \quad b) Calcule le déplacement total (aire sous la courbe).
+\rep{80pt}{a) 0 à 4 s : $0$ ; \ 4 à 10 s : $\dfrac{22-10}{6}=2{,}0$ m/s$^2$ ; \ 10 à 14 s : $\dfrac{0-22}{4}=-5{,}5$ m/s$^2$\par
+b) $4(10)+\left[6(10)+\tfrac12(6)(12)\right]+\tfrac12(4)(22)=40+96+44=180$ m}
+\end{question}
+
+\begin{question}Un chariot part du repos, accélère à 2,0 m/s$^2$ pendant 5,0 s, roule à vitesse constante pendant 3,0 s, puis s'arrête en 2,0 s. a) Trace son graphique vitesse-temps. b) Calcule son déplacement total.
+\grillegraphe{width=0.55\linewidth,height=4.4cm,xmin=0,xmax=11,ymin=0,ymax=12,xtick={0,1,...,10},ytick={0,2,...,12},xlabel={$t$ (s)},ylabel={$v$ (m/s)}}{\addplot[reponse,line width=1.2pt] coordinates {(0,0)(5,10)(8,10)(10,0)};}
+\rep{45pt}{b) $\tfrac12(5)(10)+3(10)+\tfrac12(2)(10)=25+30+10=65$ m}
+\end{question}
+
+\begin{reponses}
+\item 3,0 m/s$^2$
+\item $-1{,}5$ m/s$^2$
+\item 58 m/s
+\item 6,0 s
+\item a) 0 ; 2,0 m/s$^2$ ; $-5{,}5$ m/s$^2$ \ b) 180 m
+\item b) 65 m
+\end{reponses}

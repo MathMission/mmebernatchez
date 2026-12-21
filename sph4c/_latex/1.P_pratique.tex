@@ -1,0 +1,69 @@
+\documentclass{mmebernatchez}
+\lecon{1.P}\titrelecon{Test pratique — Le mouvement}\typedoc{Test pratique}
+\def\pasdentete{}
+\begin{document}
+\entetetest{40}
+Utilise $g=9{,}8$ m/s$^2$ [vers le bas]. Néglige la résistance de l'air. Montre ta démarche : données, équation, calcul, réponse avec unité.
+
+\categorie{Connaissance et compréhension (12 points)}
+
+\begin{question}Classe chaque quantité : scalaire (S) ou vectorielle (V). \pts{4}
+
+a) 12 m [O] \blanc{1.2cm}{V} \qquad b) 45 s \blanc{1.2cm}{S} \qquad c) 3,0 m/s$^2$ [N] \blanc{1.2cm}{V} \qquad d) 250 m \blanc{1.2cm}{S}
+\end{question}
+
+\begin{question}Définis l'accélération dans tes mots et donne son unité. \pts{2}
+\rep{64pt}{Le taux de variation de la vitesse : de combien la vitesse change à chaque seconde. Unité : m/s$^2$.}
+\end{question}
+
+\begin{question}Convertis : a) 72 km/h en m/s \qquad b) 15 m/s en km/h \pts{2}
+\rep{54pt}{a) $72\div3{,}6=20$ m/s \qquad b) $15\times3{,}6=54$ km/h}
+\end{question}
+
+\begin{question}Le graphique montre la position d'un chien qui court dans une ruelle droite. \pts{4}
+\graphe{dehors,width=0.62\linewidth,height=4.8cm,xmin=0,xmax=15,ymin=0,ymax=35,xtick={0,1,...,15},ytick={0,5,...,35},xlabel={Temps (s)},ylabel={Position (m)}}{%
+\addplot[trace] coordinates {(0,0)(5,30)(9,30)(15,0)};
+\node[font=\sffamily\bfseries,text=indigo] at (axis cs:2.2,22) {A};\node[font=\sffamily\bfseries,text=indigo] at (axis cs:7,33) {B};\node[font=\sffamily\bfseries,text=indigo] at (axis cs:12.5,20) {C};}
+a) Décris le mouvement du chien pendant chaque segment (A, B et C). \quad b) Calcule sa vitesse pendant le segment C.
+\rep{88pt}{a) A : il avance à vitesse constante ; B : il est au repos ; C : il revient vers son point de départ à vitesse constante.\par
+b) $v=\dfrac{0-30}{15-9}=-5{,}0$ m/s (il revient)}
+\end{question}
+
+\categorie{Habiletés de la pensée (10 points)}
+
+\begin{question}Le graphique montre la vitesse d'une voiture entre deux feux de circulation. \pts{6}
+\graphe{dehors,width=0.62\linewidth,height=4.8cm,xmin=0,xmax=15,ymin=0,ymax=20,xtick={0,1,...,15},ytick={0,5,...,20},xlabel={Temps (s)},ylabel={Vitesse (m/s)}}{%
+\addplot[trace] coordinates {(0,0)(5,15)(11,15)(14,0)};}
+a) Calcule l'accélération pendant chacun des trois segments. \quad b) Calcule la distance totale parcourue entre les deux feux.
+\rep{112pt}{a) $\dfrac{15}{5}=3{,}0$ m/s$^2$ ; \ $0$ ; \ $\dfrac{0-15}{3}=-5{,}0$ m/s$^2$\par
+b) Aire : $\tfrac12(5)(15)+(6)(15)+\tfrac12(3)(15)=37{,}5+90+22{,}5=150$ m}
+\end{question}
+
+\begin{question}Au labo, Noah lâche une balle d'une hauteur de 30 m. Il mesure un temps de chute de 2,50 s. \pts{4}
+
+a) Calcule la valeur de $g$ qu'il obtient avec $g=\dfrac{2h}{t^2}$. \quad b) Calcule son pourcentage d'écart avec 9,8 m/s$^2$.\quad c) Nomme une source d'erreur possible.
+\rep{96pt}{a) $g=\dfrac{2(30)}{2{,}50^2}=9{,}6$ m/s$^2$ \qquad b) $\dfrac{|9{,}6-9{,}8|}{9{,}8}\times100\approx2{,}0\,\%$\par
+c) Le temps de réaction en démarrant ou en arrêtant le chronomètre ; la résistance de l'air.}
+\end{question}
+
+\categorie{Mise en application (12 points)}
+
+\begin{question}Une voiture part du repos et accélère à 2,5 m/s$^2$ pendant 6,0 s. a) Quelle est sa vitesse finale ? b) Quelle distance parcourt-elle ? \pts{4}
+\rep{96pt}{a) $v_f=v_i+a\Delta t=0+2{,}5(6{,}0)=15$ m/s\par b) $\Delta d=v_i\Delta t+\tfrac12a(\Delta t)^2=\tfrac12(2{,}5)(6{,}0)^2=45$ m}
+\end{question}
+
+\begin{question}On lâche une pierre d'un pont. Elle touche l'eau après 1,8 s. a) Quelle est la hauteur du pont ? b) À quelle vitesse la pierre touche-t-elle l'eau ? \pts{4}
+\rep{96pt}{a) $\Delta d=\tfrac12(9{,}8)(1{,}8)^2\approx15{,}9$ m \qquad b) $v_f=9{,}8(1{,}8)\approx17{,}6$ m/s [vers le bas]}
+\end{question}
+
+\begin{question}Une conductrice roule à 90 km/h. Son temps de réaction est de 1,2 s et sa voiture freine avec une décélération de 6,5 m/s$^2$. Calcule sa distance d'arrêt totale. \pts{4}
+\rep{104pt}{$v=90\div3{,}6=25$ m/s \quad Réaction : $25(1{,}2)=30$ m \quad Freinage : $\dfrac{25^2}{2(6{,}5)}\approx48$ m\par Distance d'arrêt : $30+48\approx78$ m}
+\end{question}
+
+\categorie{Communication (6 points)}
+
+\begin{question}Ton ami dit : « Si je roule deux fois plus vite, j'ai seulement besoin de deux fois plus de distance pour freiner. » Explique-lui pourquoi il a tort, à l'aide d'une équation. Nomme ensuite une technologie qui aide à réduire la distance d'arrêt et explique comment. \pts{6}
+\rep{176pt}{Distance de freinage $=\dfrac{v^2}{2a}$ : la vitesse est au carré. Si $v$ double, $v^2$ est multiplié par 4, donc la distance de freinage est 4 fois plus grande (ex. : 50 m devient 200 m).\par
+Ex. : le freinage d'urgence automatique détecte l'obstacle avec un radar ou une caméra et freine presque sans délai : la distance de réaction devient presque nulle. (Accepter ABS, pneus d'hiver, etc., avec une explication juste.)}
+\end{question}
+\end{document}

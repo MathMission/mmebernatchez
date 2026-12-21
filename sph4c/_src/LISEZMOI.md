@@ -8,3 +8,7 @@ Pages web non répertoriées (aucun lien dans le menu du site). Les élèves y a
 - `_src/slugs.json` : l'adresse fixe de chaque leçon (ne pas modifier, sinon les liens du calendrier changent).
 
 À la fin d'une leçon, l'élève crée un PDF (réponses, nombre d'essais, temps passé sur la page) et l'envoie à bernatcheza@csviamonde.ca avec le titre « SPH4C – 1.3 – Prénom Nom ».
+
+## Sources LaTeX (dossier `_latex/`)
+
+Cahier d’exercices, test pratique et test de chaque unité, dans le même gabarit que les autres cours. Compiler : `./compiler.sh cahier_u1.tex` (version élève et version enseignante dans `out/`). Les PDF publiés sont dans `pdf/`.
