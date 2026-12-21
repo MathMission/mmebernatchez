@@ -25,6 +25,7 @@ const ex12 = graphique({ xmax: 12, ymax: 25, sx: 1, sy: 5, xl: 'Temps (s)', yl: 
   legende: 'Le trajet d’un élève qui va chercher un livre dans son casier.' });
 window.LECON = {
 id: '1.2',
+cahier: { url: 'pdf/SPH4C_U1_Cahier_exercices.pdf', pages: '3 à 5' },
 titre: 'Mouvement uniforme et graphiques position-temps',
 intro: R`Un objet en <b>mouvement uniforme</b> garde la même vitesse. Tu vas voir que son graphique position-temps est une droite, et que la <b>pente</b> de cette droite est sa vitesse.`,
 params: r => ({ v: (20 + Math.floor(r() * 31)) / 10, x0: 2 + Math.floor(r() * 9) }),

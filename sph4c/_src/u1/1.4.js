@@ -1,6 +1,7 @@
 const R = String.raw;
 window.LECON = {
 id: '1.4',
+cahier: { url: 'pdf/SPH4C_U1_Cahier_exercices.pdf', pages: '8 et 9' },
 titre: 'Les équations du mouvement uniformément accéléré',
 intro: R`Quand l’accélération est constante, quatre équations relient la vitesse, le déplacement, l’accélération et le temps. Tu vas apprendre à choisir la bonne et à résoudre des problèmes étape par étape.`,
 blocs: [

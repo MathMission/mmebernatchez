@@ -3,6 +3,7 @@ const H = [10, 20, 45, 80];
 const tc = h => Math.sqrt(2 * h / 9.8);
 window.LECON = {
 id: '1.5',
+cahier: { url: 'pdf/SPH4C_U1_Cahier_exercices.pdf', pages: '10 et 11' },
 titre: 'La chute libre',
 intro: R`Un objet en <b>chute libre</b> tombe avec une accélération constante. Tu vas mesurer cette accélération, $g$, avec une tour virtuelle, puis l’utiliser dans les équations de la leçon 1.4.`,
 blocs: [

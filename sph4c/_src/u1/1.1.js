@@ -1,6 +1,7 @@
 const R = String.raw;
 window.LECON = {
 id: '1.1',
+cahier: { url: 'pdf/SPH4C_U1_Cahier_exercices.pdf', pages: '1 et 2' },
 titre: 'Distance, déplacement et vitesse',
 intro: R`Dans cette leçon, tu vas distinguer une quantité <b>scalaire</b> d’une quantité <b>vectorielle</b>, calculer une distance, un déplacement et une vitesse moyenne, et convertir des km/h en m/s.`,
 blocs: [

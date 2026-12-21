@@ -52,6 +52,7 @@ app.innerHTML = `
   ${L.intro ? `<p class="intro">${L.intro}</p>` : ''}
   <div class="nom"><label for="nomEleve"><b>Ton nom :</b></label><input type="text" id="nomEleve" autocomplete="name" placeholder="Prénom Nom" value="${esc(nom)}"></div>
   <div id="contenu"></div>
+  ${L.cahier ? `<section class="retenir" style="margin-top:40px"><h2 style="margin-top:0">Pratique supplémentaire (papier-crayon)</h2><p>Fais la section <b>${esc(L.id)}</b> du <a href="${L.cahier.url}" target="_blank" rel="noopener">cahier d’exercices de l’unité</a> (pages ${L.cahier.pages}). Imprime-la ou fais-la dans ton cahier. Les réponses finales sont dans l’encadré à la fin de la section : vérifie tes réponses toi-même.</p></section>` : ''}
   <section class="fin" id="fin"></section>
 </main>
 <footer>mmebernatchez.ca · ${COURS} · ${esc(L.id)} ${esc(L.titre)}${L.credit ? `<br>${esc(L.credit)}` : ''}</footer>`;

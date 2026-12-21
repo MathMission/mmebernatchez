@@ -25,6 +25,7 @@ const gv = graphique({ xmax: 10, ymax: 20, sx: 1, sy: 5, xl: 'Temps (s)', yl: 'V
   legende: 'Une voiture démarre à un feu, roule, puis s’arrête au feu suivant.' });
 window.LECON = {
 id: '1.3',
+cahier: { url: 'pdf/SPH4C_U1_Cahier_exercices.pdf', pages: '6 et 7' },
 titre: 'Accélération et graphiques vitesse-temps',
 intro: R`Quand la vitesse change, il y a une <b>accélération</b>. Tu vas la calculer, la lire sur un graphique vitesse-temps et utiliser l’<b>aire</b> sous ce graphique pour trouver un déplacement.`,
 params: r => ({ a: (8 + Math.floor(r() * 13)) / 10 }),
