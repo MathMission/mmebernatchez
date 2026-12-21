@@ -1,0 +1,63 @@
+\documentclass{mmebernatchez}
+\lecon{Test 4}\titrelecon{Les systèmes hydrauliques et pneumatiques}\typedoc{Test}
+\def\pasdentete{}
+\begin{document}
+\entetetest{40}
+Utilise $g=9{,}8$ N/kg et $P_{\text{atm}}=101{,}3$ kPa. Montre ta démarche : données, équation, calcul, réponse avec unité.
+
+\categorie{Connaissance et compréhension (12 points)}
+
+\begin{question}Définis la pression et donne son unité. \pts{2}
+\rep{35pt}{La pression est la force par unité de surface, $P=\dfrac{F}{A}$, en pascals (1 Pa $=$ 1 N/m$^2$).}
+\end{question}
+
+\begin{question}Écris H (hydraulique) ou P (pneumatique) : a) les freins d'un camion lourd \quad b) un élévateur de garage \quad c) une clé à chocs \quad d) le bras d'une rétrocaveuse \pts{4}
+\rep{30pt}{a) P \quad b) H \quad c) P \quad d) H}
+\end{question}
+
+\begin{question}Énonce le principe de Pascal. \pts{2}
+\rep{35pt}{Une pression appliquée sur un fluide enfermé se transmet également partout dans le fluide.}
+\end{question}
+
+\begin{question}Pourquoi peut-on comprimer l'air d'une seringue bouchée, mais pas l'eau ? \pts{2}
+\rep{40pt}{Les particules d'un gaz sont très éloignées les unes des autres : on peut les rapprocher. Dans un liquide, elles se touchent déjà : il est presque incompressible.}
+\end{question}
+
+\begin{question}Nomme une règle de sécurité pour les systèmes hydrauliques ou pneumatiques et explique le danger qu'elle évite. \pts{2}
+\rep{35pt}{Ex. : dépressuriser avant de débrancher un boyau (le fluide pourrait gicler) ; jamais la main devant une fuite (injection d'huile sous la peau).}
+\end{question}
+
+\categorie{Habiletés de la pensée (10 points)}
+
+\begin{question}Au labo, on mesure la pression due à un liquide inconnu à différentes profondeurs. \pts{5}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|c|c|c|c|}\hline Profondeur (m) & 1,0 & 2,0 & 3,0\\\hline Pression (kPa) & 10{,}1 & 20{,}2 & 30{,}3\\\hline\end{tabular}\end{center}
+a) Calcule la pente du graphique pression-profondeur (kPa/m). \quad b) Trouve la masse volumique du liquide. \quad c) Ce liquide est-il plus ou moins dense que l'eau ?
+\rep{60pt}{a) $\dfrac{30{,}3-10{,}1}{3{,}0-1{,}0}\approx10{,}1$ kPa/m \quad b) $\rho=\dfrac{10{,}1\times1000}{9{,}8}\approx1030$ kg/m$^3$ \quad c) Plus dense que l'eau (1030 > 1000).}
+\end{question}
+
+\begin{question}On comprime l'air d'une seringue bouchée. \pts{5}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|c|c|c|c|}\hline Volume (mL) & 50 & 25 & 20\\\hline Pression (kPa) & 120 & 240 & 300\\\hline\end{tabular}\end{center}
+a) Calcule $P\times V$ pour chaque colonne. Que remarques-tu ? \quad b) Prédis la pression à 15 mL. \quad c) Nomme la loi illustrée.
+\rep{60pt}{a) 6000 kPa$\cdot$mL chaque fois : $P\times V$ est constant. \quad b) $\dfrac{6000}{15}=400$ kPa \quad c) La loi de Boyle.}
+\end{question}
+
+\categorie{Mise en application (12 points)}
+
+\begin{question}a) Une caisse de 1500 N repose sur une surface de 0{,}050 m$^2$. Quelle pression exerce-t-elle, en kPa ? b) Quelle force exerce un air à 300 kPa sur une surface de 0{,}0050 m$^2$ ? \pts{4}
+\rep{50pt}{a) $P=\dfrac{1500}{0{,}050}=30000$ Pa $=30$ kPa \quad b) $F=300\,000(0{,}0050)=1500$ N}
+\end{question}
+
+\begin{question}Une presse hydraulique a un petit piston de 0{,}0025 m$^2$ et un grand piston de 0{,}15 m$^2$. On pousse avec 300 N sur le petit piston. a) Quel est l'AMI ? b) Quelle force le grand piston exerce-t-il ? \pts{4}
+\rep{50pt}{a) $AMI=\dfrac{0{,}15}{0{,}0025}=60$ \quad b) $F_2=300\times60=18000$ N}
+\end{question}
+
+\begin{question}Une plongeuse est à 8{,}0 m sous la surface de la mer ($\rho=1030$ kg/m$^3$). a) Quelle est la pression due à l'eau ? b) Quelle est la pression totale ? \pts{4}
+\rep{50pt}{a) $1030(9{,}8)(8{,}0)\approx80{,}8$ kPa \quad b) $80{,}8+101{,}3=182{,}1$ kPa}
+\end{question}
+
+\categorie{Communication (6 points)}
+
+\begin{question}Une entreprise de construction hésite entre une cloueuse pneumatique et une cloueuse hydraulique pour ses charpentiers. Recommande un des deux. Explique ton choix avec la compressibilité des fluides, la vitesse et la force nécessaires, et la sécurité. \pts{6}
+\rep{110pt}{Pneumatique : l'air comprimé donne des coups rapides et répétés avec assez de force pour un clou ; l'air est propre (une fuite ne salit pas le bois) et le compresseur refait le plein. L'hydraulique donnerait beaucoup plus de force que nécessaire, serait plus lourd et une fuite d'huile salirait le chantier. Sécurité : lunettes, protecteurs auditifs, ne jamais pointer l'outil ni l'air comprimé vers quelqu'un.}
+\end{question}
+\end{document}

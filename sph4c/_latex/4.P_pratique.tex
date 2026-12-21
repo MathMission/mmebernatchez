@@ -1,0 +1,63 @@
+\documentclass{mmebernatchez}
+\lecon{4.P}\titrelecon{Test pratique — Les systèmes hydrauliques et pneumatiques}\typedoc{Test pratique}
+\def\pasdentete{}
+\begin{document}
+\entetetest{40}
+Utilise $g=9{,}8$ N/kg et $P_{\text{atm}}=101{,}3$ kPa. Montre ta démarche : données, équation, calcul, réponse avec unité.
+
+\categorie{Connaissance et compréhension (12 points)}
+
+\begin{question}Définis la pression et donne son unité. \pts{2}
+\rep{35pt}{La pression est la force par unité de surface, $P=\dfrac{F}{A}$, en pascals (1 Pa $=$ 1 N/m$^2$).}
+\end{question}
+
+\begin{question}Écris H (hydraulique) ou P (pneumatique) : a) le bras d'une excavatrice \quad b) une cloueuse \quad c) les freins d'une voiture \quad d) la perceuse du dentiste \pts{4}
+\rep{30pt}{a) H \quad b) P \quad c) H \quad d) P}
+\end{question}
+
+\begin{question}Énonce le principe de Pascal. \pts{2}
+\rep{35pt}{Une pression appliquée sur un fluide enfermé se transmet également partout dans le fluide.}
+\end{question}
+
+\begin{question}Pourquoi utilise-t-on un liquide plutôt qu'un gaz dans les freins d'une voiture ? \pts{2}
+\rep{40pt}{Un liquide est presque incompressible : la pression se transmet tout de suite aux roues. Un gaz se comprimerait et la pédale serait « molle ».}
+\end{question}
+
+\begin{question}Nomme une règle de sécurité pour les systèmes hydrauliques ou pneumatiques et explique le danger qu'elle évite. \pts{2}
+\rep{35pt}{Ex. : dépressuriser avant de débrancher un boyau (le fluide pourrait gicler) ; jamais la main devant une fuite (injection d'huile sous la peau).}
+\end{question}
+
+\categorie{Habiletés de la pensée (10 points)}
+
+\begin{question}Au labo, on mesure la pression due à un liquide inconnu à différentes profondeurs. \pts{5}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|c|c|c|c|}\hline Profondeur (m) & 1,0 & 2,0 & 3,0\\\hline Pression (kPa) & 8{,}8 & 17{,}6 & 26{,}5\\\hline\end{tabular}\end{center}
+a) Calcule la pente du graphique pression-profondeur (kPa/m). \quad b) Trouve la masse volumique du liquide. \quad c) Ce liquide est-il plus ou moins dense que l'eau ?
+\rep{60pt}{a) $\dfrac{26{,}5-8{,}8}{3{,}0-1{,}0}\approx8{,}85$ kPa/m \quad b) $\rho=\dfrac{8{,}85\times1000}{9{,}8}\approx900$ kg/m$^3$ \quad c) Moins dense que l'eau (900 < 1000).}
+\end{question}
+
+\begin{question}On comprime l'air d'une seringue bouchée. \pts{5}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|c|c|c|c|}\hline Volume (mL) & 60 & 40 & 30\\\hline Pression (kPa) & 100 & 150 & 200\\\hline\end{tabular}\end{center}
+a) Calcule $P\times V$ pour chaque colonne. Que remarques-tu ? \quad b) Prédis la pression à 20 mL. \quad c) Nomme la loi illustrée.
+\rep{60pt}{a) 6000 kPa$\cdot$mL chaque fois : $P\times V$ est constant. \quad b) $\dfrac{6000}{20}=300$ kPa \quad c) La loi de Boyle.}
+\end{question}
+
+\categorie{Mise en application (12 points)}
+
+\begin{question}a) Une caisse de 720 N repose sur une surface de 0{,}060 m$^2$. Quelle pression exerce-t-elle, en kPa ? b) Quelle force exerce un air à 250 kPa sur une surface de 0{,}0040 m$^2$ ? \pts{4}
+\rep{50pt}{a) $P=\dfrac{720}{0{,}060}=12000$ Pa $=12$ kPa \quad b) $F=250\,000(0{,}0040)=1000$ N}
+\end{question}
+
+\begin{question}Une presse hydraulique a un petit piston de 0{,}0040 m$^2$ et un grand piston de 0{,}20 m$^2$. On pousse avec 250 N sur le petit piston. a) Quel est l'AMI ? b) Quelle force le grand piston exerce-t-il ? \pts{4}
+\rep{50pt}{a) $AMI=\dfrac{0{,}20}{0{,}0040}=50$ \quad b) $F_2=250\times50=12500$ N}
+\end{question}
+
+\begin{question}Une plongeuse est à 12 m sous la surface d'un lac ($\rho=1000$ kg/m$^3$). a) Quelle est la pression due à l'eau ? b) Quelle est la pression totale ? \pts{4}
+\rep{50pt}{a) $1000(9{,}8)(12)\approx117{,}6$ kPa \quad b) $117{,}6+101{,}3=218{,}9$ kPa}
+\end{question}
+
+\categorie{Communication (6 points)}
+
+\begin{question}Un garage veut acheter un élévateur pour soulever des voitures. Le vendeur propose un modèle hydraulique et un modèle pneumatique. Recommande un des deux. Explique ton choix avec la compressibilité des fluides, la force nécessaire et la sécurité. \pts{6}
+\rep{110pt}{Hydraulique : l'huile est incompressible, la pression se transmet entièrement (principe de Pascal) et un grand piston multiplie la force ($F_2=F_1\times A_2/A_1$) : idéal pour soulever 10\,000 N ou plus avec précision, et la voiture reste stable. L'air, compressible, donnerait un mouvement moins stable. Sécurité : verrous mécaniques, dépressuriser avant l'entretien.}
+\end{question}
+\end{document}

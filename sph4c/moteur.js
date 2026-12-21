@@ -85,7 +85,7 @@ function question(d, b) {
   items.push(item);
 
   const verrouiller = () => { d.querySelectorAll('input,button').forEach(x => x.disabled = true); };
-  const bonneTxt = () => b.kind === 'choix' ? b.choix[b.bonne] : (b.montre ? val(b.montre) : fmt(val(b.rep), b.cs || 3) + (b.unite ? ' ' + b.unite : ''));
+  const bonneTxt = () => b.kind === 'choix' ? b.choix[val(b.bonne)] : (b.montre ? val(b.montre) : fmt(val(b.rep), b.cs || 3) + (b.unite ? ' ' + b.unite : ''));
   const afficher = () => {
     d.classList.toggle('ok', r.ok); d.classList.toggle('revele', r.revele);
     if (r.ok) { fb.innerHTML = `<span class="oui">✔ Bonne réponse${r.essais > 1 ? ` (${r.essais} essais)` : ''}.</span> ${b.explication || ''}`; verrouiller(); }
@@ -116,7 +116,7 @@ function question(d, b) {
     if (b.kind === 'choix') {
       const x = d.querySelector('input:checked');
       if (!x) { fb.innerHTML = '<span class="non">Choisis une réponse.</span>'; return; }
-      r.val = x.value; bon = +x.value === b.bonne;
+      r.val = x.value; bon = +x.value === val(b.bonne);
     } else {
       const brut = d.querySelector('input').value; const x = num(brut);
       if (isNaN(x)) { fb.innerHTML = '<span class="non">Écris seulement un nombre (ex. 4,5).</span>'; return; }
@@ -506,6 +506,78 @@ SIMS.treuil = (d, p, st, fini) => {
   function boucle(now) { if (!run) return; y = Math.min(10, y + (now - last) / 1000 * 10 / Math.min(tt(), 3)); last = now; if (y >= 10) { run = false; fait = true; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
   M.inp.oninput = () => { M.maj(); y = 0; fait = false; run = false; dessiner(); };
   ui.go.onclick = () => { y = 0; fait = false; run = true; last = performance.now(); requestAnimationFrame(boucle); };
+  dessiner();
+};
+
+
+/* ---------- Unité 4 : fluides ---------- */
+/* Pression selon la profondeur dans un liquide inconnu */
+SIMS.profondeur = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 320);
+  const H = curseur(d, 'hp', 'Profondeur de la sonde', 0, 5, 0.5, 0, 'm');
+  const ui = boutons(d, [['lect']]);
+  const top = 50, bas = 300, Y = y => top + (bas - top) * y / 5;
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = 'rgba(31,95,168,0.25)'; g.fillRect(160, top, 300, bas - top);
+    g.strokeStyle = '#1F4E8C'; g.lineWidth = 3; g.strokeRect(160, top, 300, bas - top);
+    for (let y = 0; y <= 5; y++) T(g, y + ' m', 140, Y(y) + 4, { a: 'right', s: 12 });
+    const P = p.rho * 9.8 * H.v / 1000;
+    g.strokeStyle = '#111416'; g.lineWidth = 2; g.beginPath(); g.moveTo(560, 30); g.lineTo(310, 30); g.lineTo(310, Y(H.v)); g.stroke();
+    g.fillStyle = '#C62828'; g.beginPath(); g.arc(310, Y(H.v), 8, 0, 7); g.fill();
+    g.fillStyle = '#F2B233'; g.beginPath(); g.arc(600, 90, 50, 0, 7); g.fill(); g.strokeStyle = '#111416'; g.stroke();
+    T(g, v2(P), 600, 92, { b: 1, s: 20 }); T(g, 'kPa', 600, 112, { s: 13 });
+    T(g, 'manomètre', 600, 160, { s: 13 }); T(g, 'liquide inconnu', 310, bas + 16, { s: 13 });
+    ui.lect.textContent = `Profondeur ${String(H.v).replace('.', ',')} m : pression (en plus de l’air) = ${v2(P)} kPa`;
+    if (H.v > 0 && !st.fini) { st.fini = true; fini(); }
+  }
+  H.inp.oninput = () => { H.maj(); dessiner(); };
+  dessiner();
+};
+
+/* Presse hydraulique : petit piston de 5,0 cm², force d'effort de 50 N */
+SIMS.presse = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 300);
+  const A = curseur(d, 'ag', 'Aire du grand piston', 10, 100, 5, 10, 'cm²');
+  const ui = boutons(d, [['lect']]);
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    const F2 = 50 * A.v / 5, lg = 40 + A.v * 2.2;
+    g.fillStyle = 'rgba(242,178,51,0.5)';
+    g.fillRect(120, 150, 40, 120); g.fillRect(120, 240, 300 + lg, 30); g.fillRect(420, 150, lg, 120);
+    g.strokeStyle = '#111416'; g.lineWidth = 2; g.strokeRect(120, 150, 40, 120); g.strokeRect(420, 150, lg, 120);
+    g.fillStyle = '#555'; g.fillRect(118, 140, 44, 12); g.fillRect(418, 140, lg + 4, 12);
+    g.fillStyle = '#C62828'; g.beginPath(); g.moveTo(140, 136); g.lineTo(130, 110); g.lineTo(150, 110); g.fill(); g.fillRect(137, 70, 6, 42);
+    T(g, '50 N', 140, 62, { b: 1, c: '#C62828' }); T(g, '5,0 cm²', 140, 290, { s: 12 });
+    g.fillStyle = '#1F4E8C'; g.beginPath(); g.moveTo(420 + lg / 2, 70); g.lineTo(410 + lg / 2, 96); g.lineTo(430 + lg / 2, 96); g.fill(); g.fillRect(417 + lg / 2, 96, 6, 42);
+    T(g, `${String(Math.round(F2)).replace('.', ',')} N`, 420 + lg / 2, 60, { b: 1, s: 18, c: '#1F4E8C' }); T(g, `${A.v} cm²`, 420 + lg / 2, 290, { s: 12 });
+    T(g, 'huile', 300, 262, { s: 13 });
+    ui.lect.textContent = `Grand piston de ${A.v} cm² : force de sortie = ${Math.round(F2)} N`;
+    if (A.v !== 10 && !st.fini) { st.fini = true; fini(); }
+  }
+  A.inp.oninput = () => { A.maj(); dessiner(); };
+  dessiner();
+};
+
+/* Seringue fermée : loi de Boyle */
+SIMS.seringue = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 220);
+  const V = curseur(d, 'vs', 'Volume de l’air dans la seringue', 15, 60, 5, 60, 'mL');
+  const ui = boutons(d, [['lect']]);
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    const P = 101.3 * 60 / V.v, x0 = 100, L = 8 * V.v;
+    g.strokeStyle = '#111416'; g.lineWidth = 2; g.strokeRect(x0, 70, 500, 70);
+    g.fillStyle = 'rgba(31,95,168,' + (0.1 + 0.5 * (60 / V.v - 1) / 3) + ')'; g.fillRect(x0, 70, L, 70);
+    g.fillStyle = '#555'; g.fillRect(x0 + L, 62, 10, 86); g.fillRect(x0 + L + 10, 100, 200, 10);
+    g.fillStyle = '#111416'; g.fillRect(x0 - 20, 95, 20, 20);
+    for (let v = 10; v <= 60; v += 10) { g.fillRect(x0 + 8 * v, 140, 1, 10); T(g, v + ' mL', x0 + 8 * v, 165, { s: 11 }); }
+    T(g, `pression : ${v1(P)} kPa`, 380, 40, { b: 1, s: 18, c: '#1F4E8C' });
+    T(g, 'bouchon', x0 - 10, 130, { s: 11 });
+    ui.lect.textContent = `Volume ${V.v} mL : pression = ${v1(P)} kPa`;
+    if (V.v !== 60 && !st.fini) { st.fini = true; fini(); }
+  }
+  V.inp.oninput = () => { V.maj(); dessiner(); };
   dessiner();
 };
 
