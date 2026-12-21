@@ -98,7 +98,14 @@ function question(d, b) {
   if (b.kind === 'texte') {
     const ta = d.querySelector('textarea');
     ta.value = r.val || '';
-    ta.addEventListener('input', () => { r.val = ta.value; sauver(); maj(); });
+    const min = b.min ?? 15;
+    const etat = () => {
+      const n = (r.val || '').trim().length, ok = n >= min;
+      d.classList.toggle('ok', ok);
+      fb.innerHTML = ok ? '<span class="oui">✔ Réponse enregistrée.</span>' : n ? `<span class="ind">Développe un peu plus ta réponse (encore ${min - n} caractères au minimum).</span>` : '';
+    };
+    ta.addEventListener('input', () => { r.val = ta.value; sauver(); etat(); maj(); });
+    etat();
     return;
   }
   if (b.kind === 'choix' && r.val !== '') { const x = d.querySelector(`input[value="${r.val}"]`); if (x) x.checked = true; }
@@ -126,7 +133,7 @@ function question(d, b) {
 /* ---------- tableaux de données ---------- */
 function tableau(d, b) {
   const t = S.tab[b.id] ??= Array.from({ length: b.lignes }, () => b.colonnes.map(() => ''));
-  d.className = 'scroll';
+  d.className = 'scroll'; d.id = 't-' + b.id;
   const fixe = (i, j) => b.fixes && b.fixes[i] && b.fixes[i][j] != null ? val(b.fixes[i][j]) : null;
   d.innerHTML = `${b.titre ? `<p><b>${b.titre}</b></p>` : ''}<table class="tab"><tr>${b.colonnes.map(c => `<th>${c}</th>`).join('')}</tr>
     ${t.map((l, i) => `<tr>${l.map((c, j) => { const f = fixe(i, j); return `<td>${f != null ? esc(f) : `<input type="text" inputmode="decimal" data-i="${i}" data-j="${j}" value="${esc(c)}" aria-label="${esc(b.colonnes[j])}, ligne ${i + 1}">`}</td>`; }).join('')}</tr>`).join('')}</table><div class="fb"></div>`;
@@ -176,7 +183,7 @@ function graphe(d, b) {
 
 /* ---------- simulations ---------- */
 function simulation(d, b) {
-  d.className = 'sim';
+  d.className = 'sim'; d.id = 's-' + b.id;
   const st = S.sim[b.id] ??= {};
   const f = SIMS[b.sim];
   const item = { b, sim: true, fait: () => !b.requis || !!st.fini };
@@ -346,7 +353,7 @@ function majFin() {
   const n = items.length, f = items.filter(i => i.fait()).length, reste = n - f;
   const pret = reste === 0 && nom.length >= 3;
   $('#fin').innerHTML = `<h2 style="margin-top:0">Terminer la leçon</h2>
-    ${reste ? `<p>Il te reste <b>${reste}</b> élément${reste > 1 ? 's' : ''} à compléter (questions, tableaux ou simulation).</p>` : ''}
+    ${reste ? `<p>Il te reste <b>${reste}</b> élément${reste > 1 ? 's' : ''} à compléter : ${items.filter(i => !i.fait()).map(i => i.tab ? `<a href="#t-${i.b.id}">le tableau</a>` : i.sim ? `<a href="#s-${i.b.id}">la simulation</a>` : `<a href="#q-${i.b.id}">question ${i.no}</a>`).join(', ')}.</p>` : ''}
     ${!nom || nom.length < 3 ? '<p>Écris ton nom en haut de la page.</p>' : ''}
     <ol>
       <li><button type="button" id="pdf" ${pret ? '' : 'disabled'}>Créer mon PDF</button> <span id="pdfmsg"></span></li>
