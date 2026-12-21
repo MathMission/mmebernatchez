@@ -331,6 +331,126 @@ SIMS.reaction = (d, p, st, fini) => {
   });
   peindre();
 };
+
+/* ---------- Unité 2 : systèmes mécaniques ---------- */
+const v1 = x => x.toFixed(1).replace('.', ','), v2 = x => x.toFixed(2).replace('.', ',');
+function curseur(d, id, lab, min, max, pas, v0, unite) {
+  const z = document.createElement('div'); z.className = 'ctrl';
+  z.innerHTML = `<label for="${id}">${lab} : <b id="${id}-v">${String(v0).replace('.', ',')}</b> ${unite}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${pas}" value="${v0}" style="width:220px">`;
+  d.appendChild(z);
+  const inp = z.querySelector('input'), out = z.querySelector('b');
+  return { inp, get v() { return +inp.value; }, maj() { out.textContent = String(+inp.value).replace('.', ','); } };
+}
+
+/* Deuxième loi de Newton : on applique une force à un chariot de masse inconnue */
+SIMS.newton = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 200);
+  const F = curseur(d, 'fN', 'Force appliquée', 2, 20, 2, 4, 'N');
+  const ui = boutons(d, [['go', 'Pousser pendant 2 s'], ['lect']]);
+  let x = 0, t = 0, run = false, last = 0;
+  const a = () => F.v / p.m;
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#EAF0F8'; g.fillRect(0, 150, w, 50);
+    const cx = 80 + Math.min(560, x * 25);
+    g.fillStyle = '#3B3F8F'; g.fillRect(cx, 100, 90, 40);
+    T(g, '? kg', cx + 45, 126, { c: '#fff', b: 1, s: 16 });
+    g.fillStyle = '#111416'; g.beginPath(); g.arc(cx + 20, 145, 7, 0, 7); g.arc(cx + 70, 145, 7, 0, 7); g.fill();
+    g.strokeStyle = '#C62828'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx - 10 - F.v * 3, 120); g.lineTo(cx - 6, 120); g.stroke();
+    g.fillStyle = '#C62828'; g.beginPath(); g.moveTo(cx - 2, 120); g.lineTo(cx - 14, 112); g.lineTo(cx - 14, 128); g.fill();
+    T(g, `F = ${F.v} N`, cx - 30 - F.v * 1.5, 100, { c: '#C62828', b: 1 });
+    T(g, `accéléromètre : ${run || t ? v2(a()) : '0,00'} m/s²`, 600, 34, { b: 1, s: 18, c: '#1F4E8C' });
+    ui.lect.textContent = t ? `F = ${F.v} N  ·  a = ${v2(a())} m/s²` : 'Choisis une force, puis pousse le chariot.';
+  }
+  function boucle(now) { if (!run) return; const dt = (now - last) / 1000; last = now; t += dt; x = 0.5 * a() * t * t; if (t >= 2) { run = false; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
+  F.inp.oninput = () => { F.maj(); x = 0; t = 0; run = false; dessiner(); };
+  ui.go.onclick = () => { x = 0; t = 0; run = true; last = performance.now(); requestAnimationFrame(boucle); };
+  dessiner();
+};
+
+/* Frottement : tirer un bloc à vitesse constante avec un dynamomètre */
+SIMS.frottement = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 200);
+  const M = curseur(d, 'mb', 'Masse du bloc', 1, 4, 1, 1, 'kg');
+  const ui = boutons(d, [['go', 'Tirer à vitesse constante'], ['lect']]);
+  let x = 0, run = false, last = 0, lu = null;
+  const Ff = () => Math.round(p.mu * M.v * 9.8 * 10) / 10;
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#d9cbb0'; g.fillRect(0, 150, w, 50);
+    T(g, 'surface : ' + p.surface, 70, 185, { a: 'left', c: '#5a4a2a' });
+    const bx = 60 + x, bw = 50 + M.v * 14;
+    g.fillStyle = '#1F5FA8'; g.fillRect(bx, 150 - 40 - M.v * 6, bw, 40 + M.v * 6);
+    T(g, M.v + ' kg', bx + bw / 2, 140, { c: '#fff', b: 1, s: 15 });
+    const dx = bx + bw;
+    g.strokeStyle = '#111416'; g.lineWidth = 2; g.beginPath(); g.moveTo(dx, 125); g.lineTo(dx + 40, 125); g.stroke();
+    g.fillStyle = '#F2B233'; g.fillRect(dx + 40, 112, 90, 26); g.strokeRect(dx + 40, 112, 90, 26);
+    T(g, lu != null ? v1(lu) + ' N' : '0,0 N', dx + 85, 130, { b: 1 });
+    T(g, 'dynamomètre', dx + 85, 104, { s: 12 });
+    ui.lect.textContent = lu != null ? `Masse ${M.v} kg : le dynamomètre indique ${v1(lu)} N à vitesse constante.` : 'Choisis une masse, puis tire le bloc.';
+  }
+  function boucle(now) { if (!run) return; x += (now - last) / 1000 * 120; last = now; lu = Ff(); if (x > 420) { run = false; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
+  M.inp.oninput = () => { M.maj(); x = 0; lu = null; run = false; dessiner(); };
+  ui.go.onclick = () => { x = 0; run = true; last = performance.now(); requestAnimationFrame(boucle); };
+  dessiner();
+};
+
+/* Levier : équilibrer une masse inconnue avec une masse de 1,0 kg */
+SIMS.levier = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 260);
+  const D = curseur(d, 'dl', 'Position de la masse de 1,0 kg', 0.1, 1.2, 0.05, 0.3, 'm du pivot');
+  const ui = boutons(d, [['lect']]);
+  const cx = 380, sc = 260;
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    const tg = p.M * 0.4, td = 1 * D.v, net = td - tg;
+    const ang = Math.max(-0.18, Math.min(0.18, net * 0.25));
+    const eq = Math.abs(net) < 0.026;
+    g.fillStyle = '#555'; g.beginPath(); g.moveTo(cx, 170); g.lineTo(cx - 24, 220); g.lineTo(cx + 24, 220); g.fill();
+    g.save(); g.translate(cx, 168); g.rotate(eq ? 0 : ang);
+    g.fillStyle = '#b08850'; g.fillRect(-340, -6, 680, 12);
+    for (let k = -12; k <= 12; k++) { g.fillStyle = '#111416'; g.fillRect(k * sc / 10 - 0.5, -6, 1, k % 5 === 0 ? 12 : 6); }
+    for (const k of [-1, 1]) for (let m = 0.2; m <= 1.21; m += 0.2) T(g, String(+m.toFixed(1)).replace('.', ','), k * m * sc, 26, { s: 11 });
+    g.fillStyle = '#3B3F8F'; g.fillRect(-0.4 * sc - 22, -50, 44, 44); T(g, '?', -0.4 * sc, -22, { c: '#fff', b: 1, s: 20 });
+    g.fillStyle = '#1F5FA8'; g.fillRect(D.v * sc - 16, -38, 32, 32); T(g, '1,0 kg', D.v * sc, -44, { s: 12, b: 1 });
+    g.restore();
+    T(g, 'masse inconnue à 0,40 m', cx - 0.4 * sc, 245, { s: 13 });
+    T(g, eq ? 'Équilibre !' : net > 0 ? 'penche à droite' : 'penche à gauche', cx, 40, { b: 1, s: 20, c: eq ? '#2E7D32' : '#C62828' });
+    ui.lect.textContent = `Masse de 1,0 kg à ${v2(D.v)} m du pivot — ${eq ? 'équilibre' : 'pas en équilibre'}`;
+    if (eq && !st.fini) { st.fini = true; fini(); }
+  }
+  D.inp.oninput = () => { D.maj(); dessiner(); };
+  dessiner();
+};
+
+/* Palan : soulever une charge avec 1 à 4 brins de corde */
+SIMS.poulie = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 300);
+  const N = curseur(d, 'nb', 'Nombre de brins qui soutiennent la charge', 1, 4, 1, 1, '');
+  const ui = boutons(d, [['go', 'Soulever la charge de 1,0 m'], ['lect']]);
+  let y = 0, run = false, last = 0, fait = false;
+  const eff = n => n === 1 ? 1 : 1 - 0.05 * (n - 1);
+  const Fe = () => Math.round(p.charge * 9.8 / (N.v * eff(N.v)) * 10) / 10;
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#555'; g.fillRect(200, 20, 300, 10);
+    const n = N.v, haut = 60, cy = 220 - y * 80;
+    g.strokeStyle = '#111416'; g.lineWidth = 2;
+    for (let k = 0; k < n; k++) { const xx = 300 + k * 30; g.beginPath(); g.moveTo(xx, 30); g.lineTo(xx, cy - 30); g.stroke(); }
+    g.beginPath(); g.moveTo(300 + (n - 1) * 30 + 30, 30); g.lineTo(560, 30); g.lineTo(560, 150 + y * 80 * n * 0.25); g.stroke();
+    g.fillStyle = '#C62828'; T(g, 'effort', 600, 160 + y * 20 * n, { c: '#C62828', b: 1 });
+    g.fillStyle = '#3B3F8F'; g.fillRect(280, cy - 30, 30 + n * 30, 50); T(g, p.charge + ' kg', 295 + n * 15, cy + 2, { c: '#fff', b: 1 });
+    T(g, `dynamomètre : ${fait || run ? v1(Fe()) : '—'} N`, 150, 120, { b: 1, s: 16, c: '#1F4E8C' });
+    T(g, `corde tirée : ${v2(y * n)} m`, 150, 150, { s: 15 });
+    T(g, `hauteur de la charge : ${v2(y)} m`, 150, 176, { s: 15 });
+    ui.lect.textContent = fait ? `${n} brin${n > 1 ? 's' : ''} : force d’effort ${v1(Fe())} N, corde tirée ${v1(n * 1)} m` : 'Choisis le nombre de brins, puis soulève la charge.';
+  }
+  function boucle(now) { if (!run) return; y = Math.min(1, y + (now - last) / 1000 * 0.5); last = now; if (y >= 1) { run = false; fait = true; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
+  N.inp.oninput = () => { N.maj(); y = 0; fait = false; run = false; dessiner(); };
+  ui.go.onclick = () => { y = 0; fait = false; run = true; last = performance.now(); requestAnimationFrame(boucle); };
+  dessiner();
+};
+
 for (const k in (window.SIMS_EXTRA || {})) SIMS[k] = window.SIMS_EXTRA[k];
 
 /* ---------- progression, chrono ---------- */
