@@ -52,7 +52,7 @@ app.innerHTML = `
   ${L.intro ? `<p class="intro">${L.intro}</p>` : ''}
   <div class="nom"><label for="nomEleve"><b>Ton nom :</b></label><input type="text" id="nomEleve" autocomplete="name" placeholder="Prénom Nom" value="${esc(nom)}"></div>
   <div id="contenu"></div>
-  ${L.cahier ? `<section class="retenir" style="margin-top:40px"><h2 style="margin-top:0">Pratique supplémentaire (papier-crayon)</h2><p>Fais la section <b>${esc(L.id)}</b> du <a href="${L.cahier.url}" target="_blank" rel="noopener">cahier d’exercices de l’unité</a> (pages ${L.cahier.pages}). Imprime-la ou fais-la dans ton cahier. Les réponses finales sont dans l’encadré à la fin de la section : vérifie tes réponses toi-même.</p></section>` : ''}
+  ${L.cahier ? `<section class="retenir" style="margin-top:40px"><h2 style="margin-top:0">Pratique supplémentaire (papier-crayon)</h2><p>Fais la section <b>${esc(L.id)}</b> du <a href="${L.cahier.url}" target="_blank" rel="noopener">cahier d’exercices de l’unité</a> (page${/ et | à /.test(L.cahier.pages) ? 's' : ''} ${L.cahier.pages}). Imprime-la ou fais-la dans ton cahier. Les réponses finales sont dans l’encadré à la fin de la section : vérifie tes réponses toi-même.</p></section>` : ''}
   <section class="fin" id="fin"></section>
 </main>
 <footer>mmebernatchez.ca · ${COURS} · ${esc(L.id)} ${esc(L.titre)}${L.credit ? `<br>${esc(L.credit)}` : ''}</footer>`;
@@ -447,6 +447,64 @@ SIMS.poulie = (d, p, st, fini) => {
   }
   function boucle(now) { if (!run) return; y = Math.min(1, y + (now - last) / 1000 * 0.5); last = now; if (y >= 1) { run = false; fait = true; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
   N.inp.oninput = () => { N.maj(); y = 0; fait = false; run = false; dessiner(); };
+  ui.go.onclick = () => { y = 0; fait = false; run = true; last = performance.now(); requestAnimationFrame(boucle); };
+  dessiner();
+};
+
+
+/* ---------- Unité 3 : énergie ---------- */
+/* Rampe sans frottement : on lâche une balle d'une hauteur h */
+SIMS.rampe = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 300);
+  const H = curseur(d, 'hr', 'Hauteur de départ', 1, 10, 1, 2, 'm');
+  const ui = boutons(d, [['go', 'Lâcher la balle'], ['lect']]);
+  let s = 0, run = false, last = 0, fait = false;
+  const sol = 250, Y = y => sol - y * 20, x0 = 60, xb = 360, xf = 720;
+  const piste = u => { // u de 0 à 1 sur la pente, puis plat
+    const x = x0 + (xb - x0) * u; const y = H.v * (1 - u) * (1 - u); return [x, y]; };
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = '#1F4E8C'; g.lineWidth = 4; g.beginPath();
+    for (let k = 0; k <= 40; k++) { const [x, y] = piste(k / 40); k ? g.lineTo(x, Y(y)) : g.moveTo(x, Y(y)); }
+    g.lineTo(xf, sol); g.stroke();
+    for (let y = 0; y <= 10; y += 2) { g.fillStyle = '#777'; T(g, y + ' m', 30, Y(y) + 4, { s: 11 }); }
+    let x, y;
+    if (s <= 1) [x, y] = piste(s); else { x = xb + (xf - xb) * Math.min(1, s - 1); y = 0; }
+    const v = Math.sqrt(2 * 9.8 * (H.v - y));
+    g.fillStyle = '#C62828'; g.beginPath(); g.arc(x, Y(y) - 9, 9, 0, 7); g.fill();
+    const m = 0.5, Ep = m * 9.8 * y, Ek = 0.5 * m * v * v, E = m * 9.8 * H.v;
+    const bar = (lab, val, cx, c) => { const hh = 120 * val / (m * 9.8 * 10); g.fillStyle = c; g.fillRect(cx, 150 - hh, 34, hh); T(g, lab, cx + 17, 168, { s: 12, b: 1 }); };
+    bar('Ep', Ep, 560, '#3B3F8F'); bar('Ek', Ek, 610, '#F2B233'); bar('Total', E, 660, '#1F5FA8');
+    T(g, 'balle de 0,50 kg', 620, 190, { s: 12 });
+    T(g, `vitesse : ${v1(v)} m/s`, 420, 40, { b: 1, s: 18, c: '#1F4E8C' });
+    ui.lect.textContent = fait ? `Départ à ${H.v} m : vitesse au bas = ${v1(v)} m/s` : 'Choisis la hauteur, puis lâche la balle.';
+  }
+  function boucle(now) { if (!run) return; const dt = (now - last) / 1000; last = now; s += dt * (s < 1 ? 0.6 : 1.2); if (s >= 2) { s = 2; run = false; fait = true; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
+  H.inp.oninput = () => { H.maj(); s = 0; fait = false; run = false; dessiner(); };
+  ui.go.onclick = () => { s = 0; fait = false; run = true; last = performance.now(); requestAnimationFrame(boucle); };
+  dessiner();
+};
+
+/* Treuil électrique : monter une charge de 10 m et mesurer le temps */
+SIMS.treuil = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 300);
+  const M = curseur(d, 'mt', 'Masse de la charge', 50, 150, 25, 50, 'kg');
+  const ui = boutons(d, [['go', 'Monter la charge de 10 m'], ['lect']]);
+  let y = 0, run = false, last = 0, fait = false;
+  const tt = () => Math.round(M.v * 9.8 * 10 / p.P * 10) / 10;
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#d8dde6'; g.fillRect(320, 20, 20, 260); g.fillRect(320, 20, 160, 14);
+    g.fillStyle = '#1F4E8C'; g.fillRect(250, 240, 70, 40); T(g, 'moteur', 285, 265, { c: '#fff', s: 12, b: 1 });
+    const cy = 260 - y * 22;
+    g.strokeStyle = '#111416'; g.lineWidth = 2; g.beginPath(); g.moveTo(320, 250); g.lineTo(330, 34); g.moveTo(470, 34); g.lineTo(470, cy - 30); g.stroke();
+    g.fillStyle = '#3B3F8F'; g.fillRect(445, cy - 30, 50, 40); T(g, M.v + ' kg', 470, cy - 5, { c: '#fff', b: 1, s: 13 });
+    for (let k = 0; k <= 10; k += 2) T(g, k + ' m', 530, 266 - k * 22, { s: 11, a: 'left' });
+    T(g, `chronomètre : ${(y / 10 * tt()).toFixed(1).replace('.', ',')} s`, 140, 60, { b: 1, s: 18, c: '#1F4E8C' });
+    ui.lect.textContent = fait ? `${M.v} kg montés de 10 m en ${v1(tt())} s` : 'Choisis la masse, puis monte la charge.';
+  }
+  function boucle(now) { if (!run) return; y = Math.min(10, y + (now - last) / 1000 * 10 / Math.min(tt(), 3)); last = now; if (y >= 10) { run = false; fait = true; st.fini = true; fini(); } dessiner(); if (run) requestAnimationFrame(boucle); }
+  M.inp.oninput = () => { M.maj(); y = 0; fait = false; run = false; dessiner(); };
   ui.go.onclick = () => { y = 0; fait = false; run = true; last = performance.now(); requestAnimationFrame(boucle); };
   dessiner();
 };
