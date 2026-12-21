@@ -581,6 +581,57 @@ SIMS.seringue = (d, p, st, fini) => {
   dessiner();
 };
 
+
+/* ---------- Unité 5 : électricité ---------- */
+/* Loi d'Ohm : résistance inconnue, tension réglable */
+SIMS.ohm = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 280);
+  const V = curseur(d, 'vo', 'Tension de la source', 0, 12, 1.5, 0, 'V');
+  const ui = boutons(d, [['lect']]);
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    const I = V.v / p.R;
+    g.strokeStyle = '#111416'; g.lineWidth = 3; g.strokeRect(120, 60, 520, 160);
+    g.fillStyle = '#fff'; g.fillRect(100, 110, 40, 60);
+    g.fillStyle = '#111416'; g.fillRect(104, 125, 32, 4); g.fillRect(112, 145, 16, 4);
+    T(g, 'source', 70, 145, { s: 12 });
+    g.fillStyle = '#fff'; g.fillRect(330, 48, 110, 24); g.strokeStyle = '#3B3F8F'; g.lineWidth = 3; g.strokeRect(330, 48, 110, 24);
+    T(g, 'R = ?', 385, 40, { b: 1, c: '#3B3F8F' });
+    const ampe = (x, y, lab, val, c) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 30, 0, 7); g.fill(); g.strokeStyle = c; g.lineWidth = 3; g.stroke(); T(g, lab, x, y - 6, { b: 1, c }); T(g, val, x, y + 14, { s: 13, b: 1 }); };
+    ampe(640, 140, 'A', I.toFixed(3).replace('.', ','), '#C62828');
+    g.strokeStyle = '#1F5FA8'; g.lineWidth = 2; g.beginPath(); g.moveTo(330, 60); g.lineTo(330, 120); g.lineTo(355, 120); g.moveTo(440, 60); g.lineTo(440, 120); g.lineTo(415, 120); g.stroke();
+    ampe(385, 125, 'V', v1(V.v), '#1F5FA8');
+    ui.lect.textContent = `Voltmètre : ${v1(V.v)} V  ·  ampèremètre : ${I.toFixed(3).replace('.', ',')} A`;
+    if (V.v > 0 && !st.fini) { st.fini = true; fini(); }
+  }
+  V.inp.oninput = () => { V.maj(); dessiner(); };
+  dessiner();
+};
+
+/* Électroaimant : nombre de spires et courant -> nombre de trombones soulevés */
+SIMS.electroaimant = (d, p, st, fini) => {
+  const { g, w, h } = toile(d, 760, 260);
+  const N = curseur(d, 'ns', 'Nombre de spires', 10, 50, 10, 10, '');
+  const I = curseur(d, 'ic', 'Courant', 0.5, 2, 0.5, 1, 'A');
+  const ui = boutons(d, [['lect']]);
+  function dessiner() {
+    g.clearRect(0, 0, w, h);
+    const n = Math.round(p.k * N.v * I.v);
+    g.fillStyle = '#8a8f99'; g.fillRect(300, 30, 40, 140);
+    g.strokeStyle = '#b5651d'; g.lineWidth = 3;
+    const k = N.v / 2;
+    for (let i = 0; i < k; i++) { const y = 40 + i * 120 / k; g.beginPath(); g.ellipse(320, y, 30, 5, 0, 0, Math.PI * 2); g.stroke(); }
+    T(g, 'clou de fer', 220, 60, { s: 12 });
+    for (let i = 0; i < n; i++) { const y = 180 + (i % 8) * 9, x = 290 + Math.floor(i / 8) * 18; g.strokeStyle = '#555'; g.lineWidth = 2; g.strokeRect(x, y, 14, 7); }
+    T(g, `${n} trombone${n > 1 ? 's' : ''}`, 560, 120, { b: 1, s: 22, c: '#1F4E8C' });
+    ui.lect.textContent = `${N.v} spires, ${v1(I.v)} A : ${n} trombone${n > 1 ? 's' : ''} soulevé${n > 1 ? 's' : ''}`;
+    if ((N.v !== 10 || I.v !== 1) && !st.fini) { st.fini = true; fini(); }
+  }
+  N.inp.oninput = () => { N.maj(); dessiner(); };
+  I.inp.oninput = () => { I.maj(); dessiner(); };
+  dessiner();
+};
+
 for (const k in (window.SIMS_EXTRA || {})) SIMS[k] = window.SIMS_EXTRA[k];
 
 /* ---------- progression, chrono ---------- */

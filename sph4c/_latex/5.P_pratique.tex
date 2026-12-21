@@ -1,0 +1,61 @@
+\documentclass{mmebernatchez}
+\lecon{5.P}\titrelecon{Test pratique — L’électricité et le magnétisme}\typedoc{Test pratique}
+\def\pasdentete{}
+\begin{document}
+\entetetest{40}
+Les prises d'une maison fournissent 120 V. Montre ta démarche : données, équation, calcul, réponse avec unité.
+
+\categorie{Connaissance et compréhension (12 points)}
+
+\begin{question}Donne l'unité de chaque quantité : a) le courant ; b) la tension ; c) la résistance ; d) la puissance. \pts{4}
+\rep{30pt}{a) ampère (A) \quad b) volt (V) \quad c) ohm ($\Omega$) \quad d) watt (W)}
+\end{question}
+
+\begin{question}Comment branche-t-on un ampèremètre ? un voltmètre ? \pts{2}
+\rep{30pt}{Ampèremètre en série ; voltmètre en parallèle (aux bornes de l'élément).}
+\end{question}
+
+\begin{question}Dans un circuit en série de trois ampoules, une ampoule grille. Que se passe-t-il avec les deux autres ? Pourquoi ? \pts{2}
+\rep{35pt}{Elles s'éteignent : il n'y a qu'un seul chemin et il est maintenant ouvert.}
+\end{question}
+
+\begin{question}Nomme deux façons de rendre un électroaimant plus fort. \pts{2}
+\rep{30pt}{Plus de spires ; plus de courant ; un noyau de fer (deux parmi ces trois).}
+\end{question}
+
+\begin{question}Quelle est la transformation d'énergie dans un moteur électrique ? \pts{2}
+\rep{30pt}{Électrique $\rightarrow$ cinétique (et un peu de chaleur).}
+\end{question}
+
+\categorie{Habiletés de la pensée (10 points)}
+
+\begin{question}On mesure le courant dans une résistance inconnue. \pts{5}
+\begin{center}\renewcommand{\arraystretch}{1.4}\begin{tabular}{|c|c|c|c|}\hline Tension (V) & 2{,}0 & 4{,}0 & 6{,}0\\\hline Courant (A) & 0{,}080 & 0{,}16 & 0{,}24\\\hline\end{tabular}\end{center}
+a) Calcule la résistance. Est-elle la même pour chaque mesure ? \quad b) Que vaut la pente du graphique tension-courant ? \quad c) Prédis le courant à 10 V.
+\rep{60pt}{a) $R=\dfrac{V}{I}=25\ \Omega$ pour chaque colonne : oui, la même. \quad b) La pente est la résistance : 25 $\Omega$. \quad c) $I=\dfrac{10}{25}=0{,}40$ A}
+\end{question}
+
+\begin{question}Une ligne électrique de résistance 1{,}5 $\Omega$ doit transporter 20 MW. a) Calcule le courant à 20\,000 V et à 200\,000 V. b) Calcule la puissance perdue ($I^2R$) dans chaque cas. c) Pourquoi transporte-t-on l'électricité à très haute tension ? \pts{5}
+\rep{75pt}{a) $1000$ A ; $100$ A \quad b) $1000^2(1{,}5)=$ 1\,500\,000 W (1,5 MW) ; $100^2(1{,}5)=$ 15\,000 W (15 kW) \quad c) Pour la même puissance, le courant est plus petit, donc les pertes en chaleur ($I^2R$) sont beaucoup plus petites (ici 100 fois).}
+\end{question}
+
+\categorie{Mise en application (12 points)}
+
+\begin{question}Trois résistances de 10 $\Omega$, 15 $\Omega$ et 25 $\Omega$ sont en série sur 10 V. Trouve : a) la résistance totale ; b) le courant ; c) la tension aux bornes de la résistance de 25 $\Omega$. \pts{4}
+\rep{55pt}{a) $R_T=50\ \Omega$ \quad b) $I=\dfrac{10}{50}=0{,}20$ A \quad c) $V_3=0{,}20(25)=5{,}0$ V}
+\end{question}
+
+\begin{question}Deux résistances de 6{,}0 $\Omega$ et 12 $\Omega$ sont en parallèle sur 12 V. Trouve : a) la résistance totale ; b) le courant dans chaque branche ; c) le courant total. \pts{4}
+\rep{55pt}{a) $\dfrac1{R_T}=\dfrac1{6{,}0}+\dfrac1{12}$ : $R_T=4{,}0\ \Omega$ \quad b) 2{,}0 A et 1{,}0 A \quad c) 3{,}0 A}
+\end{question}
+
+\begin{question}Sur un circuit de cuisine protégé par un disjoncteur de 15 A, on branche une bouilloire de 1200 W et un grille-pain de 900 W. a) Quel courant utilise la bouilloire ? b) Le disjoncteur va-t-il sauter si les deux fonctionnent en même temps ? Justifie. \pts{4}
+\rep{55pt}{a) $I=\dfrac{1200}{120}=10$ A \quad b) $1200+900=2100$ W ; $I=\dfrac{2100}{120}\approx17{,}5$ A $>15$ A : oui.}
+\end{question}
+
+\categorie{Communication (6 points)}
+
+\begin{question}Ton petit frère demande pourquoi on ne doit jamais utiliser un séchoir à cheveux près d'une baignoire pleine, et à quoi sert la prise spéciale avec les boutons « TEST » et « RESET » dans la salle de bain. Explique-lui clairement. \pts{6}
+\rep{110pt}{L'eau (surtout avec des sels) conduit le courant : si le séchoir tombe dans l'eau, le courant peut passer par son corps et causer une électrocution. La prise DDFT compare le courant qui sort et celui qui revient ; s'il en manque (fuite par une personne), elle coupe le courant en une fraction de seconde. TEST permet de vérifier qu'elle fonctionne, RESET de la remettre en marche. Évaluer la clarté et le vocabulaire.}
+\end{question}
+\end{document}
