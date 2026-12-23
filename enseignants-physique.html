@@ -16,6 +16,23 @@
 <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+/* Boutons de cours */
+html{scroll-behavior:smooth}
+.cours-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 20px}
+.cours-grille.deux{grid-template-columns:repeat(2,1fr)}
+.cours-btn{display:block;padding:10px 6px;border:1px solid #009688;border-radius:10px;background:#fff;color:#00695c;text-align:center;text-decoration:none;line-height:1.3;transition:background .15s,color .15s}
+.cours-btn b{display:block;font-size:17px}
+.cours-btn span{font-size:13px;color:#616161}
+.cours-btn:hover,.cours-btn:focus-visible{background:#00796b;color:#fff}
+.cours-btn:hover span,.cours-btn:focus-visible span{color:#fff}
+.cours-rang{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
+.cours-rang .cours-btn{flex:1 1 88px}
+.cours-carte{scroll-margin-top:64px}
+.cours-carte:target{box-shadow:0 0 0 4px #ffc107}
+@media (max-width:600px){.cours-rang .cours-btn{flex-basis:40%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body id="myPage">
 
@@ -100,10 +117,16 @@
   <div class="w3-panel w3-white w3-leftbar w3-border-amber w3-padding">
     <b>Un point de départ, pas un produit fini.</b> Ces documents ont été créés avec l'intelligence artificielle à partir de mes ressources, et je ne les ai pas encore testés en classe. Vérifiez-les avant de les utiliser, y compris leur correspondance avec le curriculum. <a href="enseignants.html#transparence" class="w3-text-teal">En savoir plus</a>
   </div>
+  <nav class="cours-rang" aria-label="Aller à un cours">
+    <a class="cours-btn" href="#snc1w"><b>SNC1W</b><span>9e année</span></a>
+    <a class="cours-btn" href="#snc2d"><b>SNC2D</b><span>10e année</span></a>
+    <a class="cours-btn" href="#sph3u"><b>SPH3U</b><span>11e année</span></a>
+    <a class="cours-btn" href="#sph4u"><b>SPH4U</b><span>12e année</span></a>
+  </nav>
   <div class="w3-row-padding" style="margin:0 -16px">
   <!-- SNC1W -->
   <div class="w3-third w3-margin-bottom">
-    <div class="w3-card w3-white w3-round-large">
+    <div class="w3-card w3-white w3-round-large cours-carte" id="snc1w">
       <header class="w3-container w3-teal w3-round-large"><h3>SNC1W</h3><p>Sciences, 9e année (décloisonné)</p></header>
       <div class="w3-container"><p class="w3-small w3-text-grey">4 unités : notes, devoirs et révisions, et activités facultatives</p></div>
       <ul class="w3-ul"><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC1W/raw/main/dist/SNC1W_Unite1.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 1</span> — Chimie : l'exploration de la matière</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC1W/raw/main/dist/SNC1W_Unite2.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 2</span> — Physique : l'électricité</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC1W/raw/main/dist/SNC1W_Unite3.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 3</span> — Biologie : les écosystèmes durables</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC1W/raw/main/dist/SNC1W_Unite4.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 4</span> — Sciences de la Terre et de l'espace : l'Univers</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC1W/raw/main/dist/SNC1W_Activites_facultatives.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Activités</span> — p5.js, circuits PhET, carte lumineuse, site Web sur les circuits (facultatives)</li></ul>
@@ -115,7 +138,7 @@
   </div>
   <!-- SNC2D -->
   <div class="w3-third w3-margin-bottom">
-    <div class="w3-card w3-white w3-round-large">
+    <div class="w3-card w3-white w3-round-large cours-carte" id="snc2d">
       <header class="w3-container w3-teal w3-round-large"><h3>SNC2D</h3><p>Sciences, 10e année (théorique)</p></header>
       <div class="w3-container"><p class="w3-small w3-text-grey">4 unités : notes, devoirs et révisions</p></div>
       <ul class="w3-ul"><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite1.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 1</span> — Biologie : tissus, organes et systèmes</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite2.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 2</span> — Chimie : réactions chimiques, acides et bases</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite3.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 3</span> — Sciences de la Terre et de l'espace : les changements climatiques</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite4.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 4</span> — Physique : la lumière et l'optique géométrique</li></ul>
@@ -126,7 +149,7 @@
     </div>
   </div>
   <div class="w3-third w3-margin-bottom">
-    <div class="w3-card w3-white w3-round-large">
+    <div class="w3-card w3-white w3-round-large cours-carte" id="sph3u">
       <header class="w3-container w3-teal w3-round-large"><h3>SPH3U</h3><p>Physique, 11e année</p></header>
       <div class="w3-container"><p class="w3-small w3-text-grey">50 leçons · 5 révisions · 9 labos</p></div>
       <ul class="w3-ul"><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH3U/raw/main/dist/SPH3U_Unite1.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 1</span> — La cinématique</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH3U/raw/main/dist/SPH3U_Unite2.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 2</span> — Les forces</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH3U/raw/main/dist/SPH3U_Unite3.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 3</span> — L'énergie et la société</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH3U/raw/main/dist/SPH3U_Unite4.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 4</span> — Les ondes et le son</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH3U/raw/main/dist/SPH3U_Unite5.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 5</span> — Électricité et magnétisme</li></ul>
@@ -137,7 +160,7 @@
     </div>
   </div>
   <div class="w3-third w3-margin-bottom">
-    <div class="w3-card w3-white w3-round-large">
+    <div class="w3-card w3-white w3-round-large cours-carte" id="sph4u">
       <header class="w3-container w3-teal w3-round-large"><h3>SPH4U</h3><p>Physique, 12e année, préuniversitaire</p></header>
       <div class="w3-container"><p class="w3-small w3-text-grey">41 leçons · 5 révisions · 7 labos</p></div>
       <ul class="w3-ul"><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH4U/raw/main/dist/SPH4U_Unite1.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 1</span> — Dynamique</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH4U/raw/main/dist/SPH4U_Unite2.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 2</span> — Énergie et quantité de mouvement</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH4U/raw/main/dist/SPH4U_Unite3.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 3</span> — Les champs</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH4U/raw/main/dist/SPH4U_Unite4.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 4</span> — Nature ondulatoire de la lumière</li><li class="w3-bar"><a class="w3-button w3-small w3-teal w3-round w3-right" href="https://github.com/MathMission/SPH4U/raw/main/dist/SPH4U_Unite5.zip"><i class="fa fa-download"></i> zip</a><span class="w3-text-grey">Unité 5</span> — Physique moderne</li></ul>
