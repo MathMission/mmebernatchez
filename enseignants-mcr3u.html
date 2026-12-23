@@ -18,6 +18,10 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 /* Page d'un cours */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.contribuer{padding-left:16px;padding-right:16px;margin:24px 0}
+.contribuer h2{font-size:19px;margin:0}
+.contribuer .actions{margin-bottom:0}
 .consigne{font-weight:bold;margin:24px 0 12px}
 .unite{position:relative;margin-bottom:12px;scroll-margin-top:64px;overflow:hidden}
 .unite-zip{position:absolute;top:14px;right:14px}
@@ -131,7 +135,10 @@
   <p><a href="enseignants.html" class="w3-text-teal"><i class="fa fa-arrow-left"></i> Tous les cours</a></p>
   <h1 style="font-size:30px">MCR3U : Fonctions, 11e année</h1>
   <p>40 leçons en français pour les enseignants de l'Ontario : notes de cours, devoirs et révisions, en versions élève et enseignant.</p>
-  <p><a class="w3-button w3-teal w3-round w3-large" href="https://github.com/MathMission/MCR3U/raw/main/dist/MCR3U_Cours_complet.zip"><i class="fa fa-download"></i> Tout le cours (zip)</a></p>
+  <div class="actions">
+   <a class="w3-button w3-teal w3-round w3-large" href="https://github.com/MathMission/MCR3U/raw/main/dist/MCR3U_Cours_complet.zip"><i class="fa fa-download"></i> Tout le cours (zip)</a>
+   <a class="w3-button w3-white w3-border w3-border-teal w3-round w3-large" href="https://github.com/MathMission/MCR3U" target="_blank" rel="noopener"><i class="fa fa-github"></i> Voir le LaTeX sur GitHub</a>
+  </div>
   <p><i class="fa fa-info-circle w3-text-teal"></i> Créés avec l'intelligence artificielle, pas encore testés en classe : vérifiez avant d'utiliser. <a href="enseignants.html#transparence" class="w3-text-teal">En savoir plus</a></p>
   <p class="consigne">Touchez une unité pour voir ses leçons.</p>
    <section class="w3-card w3-white w3-round-large unite" id="unite-1">
@@ -246,7 +253,15 @@
      </ul>
     </details>
    </section>
-  <p class="w3-text-grey w3-small">Séquence inspirée de Kyle Jensen (jensenmath.ca), traduite et adaptée. Libre d'utilisation et de modification pour l'enseignement ; merci de garder la mention de la source et de ne pas vendre ces documents. <a href="https://github.com/MathMission/MCR3U">Sources LaTeX sur GitHub</a></p>
+  <div class="w3-card w3-white w3-round-large w3-padding-16 contribuer">
+   <h2><i class="fa fa-pencil w3-text-teal"></i> Contribuer à ce cours</h2>
+   <p>Une erreur ou une meilleure idée ? Tous les fichiers LaTeX sont ouverts : proposez une modification sur GitHub, ou faites-en une copie pour votre classe.</p>
+   <div class="actions">
+    <a class="w3-button w3-teal w3-round" href="https://github.com/MathMission/MCR3U" target="_blank" rel="noopener"><i class="fa fa-github"></i> Voir le LaTeX sur GitHub</a>
+    <a class="w3-button w3-white w3-border w3-border-teal w3-round" href="enseignants.html#contribuer">Comment contribuer</a>
+   </div>
+  </div>
+  <p class="w3-text-grey w3-small">Séquence inspirée de Kyle Jensen (jensenmath.ca), traduite et adaptée. Libre d'utilisation et de modification pour l'enseignement ; merci de garder la mention de la source et de ne pas vendre ces documents.</p>
  </div>
 </div>
 
