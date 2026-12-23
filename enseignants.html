@@ -28,7 +28,7 @@ html{scroll-behavior:smooth}
 .cours-btn:hover span,.cours-btn:focus-visible span{color:#fff}
 .cours-rang{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 24px}
 .cours-rang .cours-btn{flex:1 1 88px}
-.cours-carte{scroll-margin-top:64px}
+.cours-carte,#transparence,#contribuer{scroll-margin-top:64px}
 .cours-carte:target{box-shadow:0 0 0 4px #ffc107}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -112,14 +112,7 @@ html{scroll-behavior:smooth}
  <div class="w3-content" style="max-width:1100px">
   <h2 class="w3-center">Pour les enseignants</h2>
   <p class="w3-center w3-large">Des points de départ en français, gratuits, à vérifier, à adapter et à améliorer ensemble.</p>
-  <div class="w3-card w3-white w3-round-large w3-padding-16 w3-margin-bottom w3-leftbar w3-border-amber" style="max-width:800px;margin:16px auto" id="transparence">
-   <div class="w3-container">
-    <h4 class="w3-text-teal"><i class="fa fa-info-circle"></i> En toute transparence</h4>
-    <p><b>Ces documents ont été créés avec l'intelligence artificielle</b>, à partir des ressources que j'ai accumulées en 20 ans d'enseignement et d'autres ressources que j'aime et auxquelles je fais confiance. <b>Je ne les ai pas encore testés en classe.</b> Il y a sûrement des erreurs : vérifiez chaque document, corrigé compris, avant de le remettre à vos élèves.</p>
-    <p>Je ne prétends pas qu'ils couvrent tout le curriculum de l'Ontario ni que ce sont des ressources parfaites. Mais si on m'annonçait demain que j'enseigne un de ces cours, c'est de là que je partirais. Je vais les corriger et les améliorer au fur et à mesure que j'enseignerai chaque cours.</p>
-    <p>Tous les fichiers sources sont ouverts. Si vous trouvez une erreur ou une meilleure façon de faire, <a href="#contribuer" class="w3-text-teal">contribuez</a> : c'est ensemble qu'on va les rendre meilleurs.</p>
-   </div>
-  </div>
+  <p class="w3-center"><i class="fa fa-info-circle w3-text-teal"></i> Créés avec l'intelligence artificielle, pas encore testés en classe : vérifiez avant d'utiliser. <a href="#transparence" class="w3-text-teal">En savoir plus</a></p>
   <div class="w3-row-padding" style="margin:24px -16px 0">
     <div class="w3-half w3-margin-bottom"><div class="w3-card w3-white w3-round-large w3-padding-32 w3-center w3-container">
         <i class="fa fa-calculator w3-jumbo w3-text-teal"></i><h3>Mathématiques</h3>
@@ -144,6 +137,14 @@ html{scroll-behavior:smooth}
           <a class="cours-btn" href="enseignants-physique.html#sph4u"><b>SPH4U</b><span>12e année</span></a>
         </div>
         <a class="w3-button w3-teal w3-round" href="enseignants-physique.html">Voir tous les cours <i class="fa fa-arrow-right"></i></a></div></div>
+  </div>
+  <div class="w3-card w3-white w3-round-large w3-padding-16 w3-margin-bottom w3-leftbar w3-border-amber" style="max-width:800px;margin:16px auto" id="transparence">
+   <div class="w3-container">
+    <h4 class="w3-text-teal"><i class="fa fa-info-circle"></i> En toute transparence</h4>
+    <p><b>Ces documents ont été créés avec l'intelligence artificielle</b>, à partir des ressources que j'ai accumulées en 20 ans d'enseignement et d'autres ressources que j'aime et auxquelles je fais confiance. <b>Je ne les ai pas encore testés en classe.</b> Il y a sûrement des erreurs : vérifiez chaque document, corrigé compris, avant de le remettre à vos élèves.</p>
+    <p>Je ne prétends pas qu'ils couvrent tout le curriculum de l'Ontario ni que ce sont des ressources parfaites. Mais si on m'annonçait demain que j'enseigne un de ces cours, c'est de là que je partirais. Je vais les corriger et les améliorer au fur et à mesure que j'enseignerai chaque cours.</p>
+    <p>Tous les fichiers sources sont ouverts. Si vous trouvez une erreur ou une meilleure façon de faire, <a href="#contribuer" class="w3-text-teal">contribuez</a> : c'est ensemble qu'on va les rendre meilleurs.</p>
+   </div>
   </div>
   <div class="w3-card w3-white w3-round-large w3-padding-16 w3-margin-bottom" style="max-width:800px;margin:16px auto">
    <div class="w3-container">
