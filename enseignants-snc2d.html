@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SNC2D : notes de cours et devoirs gratuits en français | Mme Bernatchez</title>
+<meta name="description" content="Sciences, 10e année (SNC2D, Ontario) : 21 leçons gratuites en français avec notes de cours, devoirs, corrigés et révisions, en PDF.">
+<link rel="canonical" href="https://www.mmebernatchez.ca/enseignants-snc2d.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mme Bernatchez">
+<meta property="og:title" content="SNC2D : notes de cours et devoirs gratuits en français">
+<meta property="og:description" content="Sciences, 10e année (SNC2D, Ontario) : 21 leçons gratuites en français avec notes de cours, devoirs, corrigés et révisions, en PDF.">
+<meta property="og:url" content="https://www.mmebernatchez.ca/enseignants-snc2d.html">
+<meta property="og:locale" content="fr_CA">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-black.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+/* Page d'un cours */
+.consigne{font-weight:bold;margin:24px 0 12px}
+.unite{position:relative;margin-bottom:12px;scroll-margin-top:64px;overflow:hidden}
+.unite-zip{position:absolute;top:14px;right:14px}
+.unite summary,.unite-simple{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:10px 104px 10px 16px;list-style:none}
+.unite summary{cursor:pointer}
+.unite summary::-webkit-details-marker{display:none}
+.unite summary:hover{background:#f1f8f7}
+.unite summary:focus-visible{outline:3px solid #ffc107;outline-offset:-3px}
+.unite h2{font-size:19px;margin:0;line-height:1.3}
+.unite-n{font-size:14px;color:#00695c}
+.unite-n i{transition:transform .15s}
+.unite details[open] .unite-n i{transform:rotate(180deg)}
+.lecons{list-style:none;margin:0;padding:0;border-top:3px solid #009688}
+.lecons li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:10px 16px;border-bottom:1px solid #ddd}
+.lecons li:last-child{border-bottom:0}
+.lecon-titre{flex:1 1 280px}
+.lecon-titre b{color:#00695c;margin-right:4px}
+.lecon-docs{display:flex;flex-wrap:wrap;gap:8px 18px}
+.doc{white-space:nowrap}
+.doc-nom{font-size:13px;color:#616161;margin-right:6px}
+.doc a{display:inline-block;padding:5px 10px;border:1px solid #009688;color:#00695c;text-decoration:none;font-size:14px;border-radius:6px}
+.doc a:first-of-type:not(:last-of-type){border-radius:6px 0 0 6px}
+.doc a:last-of-type:not(:first-of-type){border-radius:0 6px 6px 0;margin-left:-1px}
+.doc a:hover,.doc a:focus-visible{background:#00796b;color:#fff}
+@media (max-width:760px){
+.lecons li{display:block}
+.lecon-docs{flex-direction:column;gap:8px;margin-top:8px}
+.doc{display:flex;align-items:center}
+.doc-nom{width:88px;margin:0}
+.doc a{flex:1;text-align:center;padding:9px 6px}
+}
+</style>
+</head>
+<body id="myPage">
+
+<!-- Sidebar on click -->
+<nav class="w3-sidebar w3-bar-block w3-white w3-card w3-animate-left w3-xlarge" style="display:none;z-index:2" id="mySidebar">
+  <a href="javascript:void(0)" onclick="w3_close()" class="w3-bar-item w3-button w3-display-topright w3-text-teal">Close
+    <i class="fa fa-remove"></i>
+  </a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Mathématiques</b></div>
+  <a href="mhf4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MHF4U</a>
+  <a href="mdm4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MDM4U</a>
+  <a href="mcv4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">MCV4U</a>
+  <div class="w3-bar-item w3-text-teal w3-large"><b>Physique</b></div>
+  <a href="sph4u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4U</a>
+  <a href="sph3u.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH3U</a>
+  <a href="sph4c.html" class="w3-bar-item w3-button w3-padding-small" style="padding-left:32px!important">SPH4C</a>
+  <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+  <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
+  <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+</nav>
+
+<!-- Navbar -->
+<div class="w3-top">
+ <div class="w3-bar w3-theme-d2 w3-left-align">
+  <a class="w3-bar-item w3-button w3-hide-medium w3-hide-large w3-right w3-hover-white w3-theme-d2" href="javascript:void(0);" onclick="openNav()"><i class="fa fa-bars"></i></a>
+  <a href="index.html" class="w3-bar-item w3-button w3-teal"><i class="fa fa-home w3-margin-right"></i>Mme Bernatchez</a>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Mathématiques <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="mhf4u.html" class="w3-bar-item w3-button">MHF4U</a>
+      <a href="mdm4u.html" class="w3-bar-item w3-button">MDM4U</a>
+      <a href="mcv4u.html" class="w3-bar-item w3-button">MCV4U</a>
+    </div>
+  </div>
+  <div class="w3-dropdown-hover w3-hide-small">
+    <button class="w3-button w3-hover-white">Physique <i class="fa fa-caret-down"></i></button>
+    <div class="w3-dropdown-content w3-bar-block w3-card-4">
+      <a href="sph4u.html" class="w3-bar-item w3-button">SPH4U</a>
+      <a href="sph3u.html" class="w3-bar-item w3-button">SPH3U</a>
+      <a href="sph4c.html" class="w3-bar-item w3-button">SPH4C</a>
+    </div>
+  </div>
+  <a href="club-de-course/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Club de course</a>
+  <a href="jeux/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Jeux et démos</a>
+  <a href="codage/" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Codage</a>
+  <a href="enseignants.html" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Enseignants</a>
+  <a href="#contact" class="w3-bar-item w3-button w3-hide-small w3-hover-white">Pour me joindre</a>
+ </div>
+
+ <!-- Navbar on small screens -->
+ <div id="navDemo" class="w3-bar-block w3-theme-d2 w3-hide w3-hide-large w3-hide-medium">
+    <div class="w3-bar-item w3-text-teal"><b>Mathématiques</b></div>
+    <a href="mhf4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MHF4U</a>
+    <a href="mdm4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MDM4U</a>
+    <a href="mcv4u.html" class="w3-bar-item w3-button" style="padding-left:32px">MCV4U</a>
+    <div class="w3-bar-item w3-text-teal"><b>Physique</b></div>
+    <a href="sph4u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4U</a>
+    <a href="sph3u.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH3U</a>
+    <a href="sph4c.html" class="w3-bar-item w3-button" style="padding-left:32px">SPH4C</a>
+    <a href="club-de-course/" class="w3-bar-item w3-button">Club de course</a>
+    <a href="jeux/" class="w3-bar-item w3-button">Jeux et démos</a>
+    <a href="codage/" class="w3-bar-item w3-button">Codage</a>
+    <a href="enseignants.html" class="w3-bar-item w3-button">Enseignants</a>
+    <a href="#contact" class="w3-bar-item w3-button">Pour me joindre</a>
+  </div>
+</div>
+
+<!-- Container -->
+<div class="w3-container" style="position:relative">
+  <a onclick="w3_open()" class="w3-button w3-xlarge w3-circle w3-teal"
+  style="position:absolute;top:-28px;right:24px">+</a>
+</div>
+
+<!-- Cours -->
+<div class="w3-container w3-padding-64 w3-light-grey" id="cours">
+ <div class="w3-content" style="max-width:1000px">
+  <p><a href="enseignants.html" class="w3-text-teal"><i class="fa fa-arrow-left"></i> Tous les cours</a></p>
+  <h1 style="font-size:30px">SNC2D : Sciences, 10e année</h1>
+  <p>21 leçons en français pour les enseignants de l'Ontario : notes de cours, devoirs et révisions, en versions élève et enseignant.</p>
+  <p><a class="w3-button w3-teal w3-round w3-large" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Cours_complet.zip"><i class="fa fa-download"></i> Tout le cours (zip)</a></p>
+  <p><i class="fa fa-info-circle w3-text-teal"></i> Créés avec l'intelligence artificielle, pas encore testés en classe : vérifiez avant d'utiliser. <a href="enseignants.html#transparence" class="w3-text-teal">En savoir plus</a></p>
+  <p class="consigne">Touchez une unité pour voir ses leçons.</p>
+   <section class="w3-card w3-white w3-round-large unite" id="unite-1">
+    <a class="w3-button w3-teal w3-round w3-small unite-zip" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite1.zip" aria-label="Télécharger le zip : Unité 1 : Biologie : tissus, organes et systèmes"><i class="fa fa-download"></i> zip</a>
+    <details><summary><h2>Unité 1 : Biologie : tissus, organes et systèmes</h2><span class="unite-n">5 leçons <i class="fa fa-caret-down"></i></span></summary>
+     <ul class="lecons">
+      <li><div class="lecon-titre"><b>1.1</b> <span>La cellule et la division cellulaire</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.1_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.1_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.1_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.1_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>1.2</b> <span>La spécialisation cellulaire et les cellules souches</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.2_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.2_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.2_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.2_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>1.3</b> <span>Les tissus, les organes et les systèmes des animaux</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.3_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.3_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.3_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.3_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>1.4</b> <span>Les tissus, les organes et les systèmes des végétaux</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.4_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.4_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.4_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.4_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>1.5</b> <span>La santé et les technologies médicales</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.5_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.5_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.5_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.5_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>Révision</b> <span>de l'unité</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Révision</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.R_Revision_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite1/SNC2D_1.R_Revision_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+     </ul>
+    </details>
+   </section>
+   <section class="w3-card w3-white w3-round-large unite" id="unite-2">
+    <a class="w3-button w3-teal w3-round w3-small unite-zip" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite2.zip" aria-label="Télécharger le zip : Unité 2 : Chimie : réactions chimiques, acides et bases"><i class="fa fa-download"></i> zip</a>
+    <details><summary><h2>Unité 2 : Chimie : réactions chimiques, acides et bases</h2><span class="unite-n">6 leçons <i class="fa fa-caret-down"></i></span></summary>
+     <ul class="lecons">
+      <li><div class="lecon-titre"><b>2.1</b> <span>Les composés ioniques et moléculaires : nomenclature</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.1_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.1_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.1_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.1_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>2.2</b> <span>Les équations chimiques et la conservation de la masse</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.2_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.2_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.2_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.2_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>2.3</b> <span>Les types de réactions chimiques</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.3_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.3_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.3_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.3_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>2.4</b> <span>Les acides et les bases</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.4_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.4_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.4_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.4_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>2.5</b> <span>L'échelle de pH et les indicateurs</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.5_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.5_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.5_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.5_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>2.6</b> <span>La neutralisation et les dépôts acides</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.6_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.6_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.6_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.6_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>Révision</b> <span>de l'unité</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Révision</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.R_Revision_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite2/SNC2D_2.R_Revision_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+     </ul>
+    </details>
+   </section>
+   <section class="w3-card w3-white w3-round-large unite" id="unite-3">
+    <a class="w3-button w3-teal w3-round w3-small unite-zip" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite3.zip" aria-label="Télécharger le zip : Unité 3 : Sciences de la Terre et de l&#x27;espace : les changements climatiques"><i class="fa fa-download"></i> zip</a>
+    <details><summary><h2>Unité 3 : Sciences de la Terre et de l'espace : les changements climatiques</h2><span class="unite-n">4 leçons <i class="fa fa-caret-down"></i></span></summary>
+     <ul class="lecons">
+      <li><div class="lecon-titre"><b>3.1</b> <span>Le climat et la météo</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.1_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.1_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.1_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.1_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>3.2</b> <span>L'effet de serre</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.2_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.2_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.2_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.2_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>3.3</b> <span>Les preuves des changements climatiques</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.3_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.3_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.3_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.3_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>3.4</b> <span>Les conséquences et les solutions</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.4_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.4_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.4_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.4_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>Révision</b> <span>de l'unité</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Révision</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.R_Revision_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite3/SNC2D_3.R_Revision_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+     </ul>
+    </details>
+   </section>
+   <section class="w3-card w3-white w3-round-large unite" id="unite-4">
+    <a class="w3-button w3-teal w3-round w3-small unite-zip" href="https://github.com/MathMission/SNC2D/raw/main/dist/SNC2D_Unite4.zip" aria-label="Télécharger le zip : Unité 4 : Physique : la lumière et l&#x27;optique géométrique"><i class="fa fa-download"></i> zip</a>
+    <details><summary><h2>Unité 4 : Physique : la lumière et l'optique géométrique</h2><span class="unite-n">6 leçons <i class="fa fa-caret-down"></i></span></summary>
+     <ul class="lecons">
+      <li><div class="lecon-titre"><b>4.1</b> <span>La lumière et ses sources</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.1_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.1_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.1_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.1_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>4.2</b> <span>La réflexion et les miroirs plans</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.2_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.2_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.2_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.2_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>4.3</b> <span>Les miroirs courbes</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.3_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.3_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.3_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.3_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>4.4</b> <span>La réfraction</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.4_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.4_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.4_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.4_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>4.5</b> <span>Les lentilles</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.5_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.5_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.5_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.5_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>4.6</b> <span>L'œil et les instruments d'optique</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Notes</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.6_Notes_de_cours_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.6_Notes_de_cours_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span><span class="doc"><span class="doc-nom">Devoir</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.6_Devoir_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.6_Devoir_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+      <li><div class="lecon-titre"><b>Révision</b> <span>de l'unité</span></div><div class="lecon-docs"><span class="doc"><span class="doc-nom">Révision</span><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.R_Revision_eleve.pdf" target="_blank" rel="noopener">Élève</a><a href="https://github.com/MathMission/SNC2D/blob/main/pdf/unite4/SNC2D_4.R_Revision_enseignante.pdf" target="_blank" rel="noopener">Enseignant</a></span></div></li>
+     </ul>
+    </details>
+   </section>
+  <p class="w3-text-grey w3-small">Libre d'utilisation et de modification pour l'enseignement ; merci de garder la mention de la source et de ne pas vendre ces documents. <a href="https://github.com/MathMission/SNC2D">Sources LaTeX sur GitHub</a></p>
+ </div>
+</div>
+
+<!-- Contact Container -->
+<div class="w3-container w3-padding-64 w3-theme-l5" id="contact">
+  <div class="w3-row">
+    <div class="w3-col m5">
+    <div class="w3-padding-16"><span class="w3-xlarge w3-border-teal w3-bottombar">Pour me joindre</span></div>
+      <p><i class="fa fa-map-marker w3-text-teal w3-xlarge"></i>  École secondaire Michelle-O'Bonsawin, Toronto</p>
+      <p><i class="fa fa-envelope-o w3-text-teal w3-xlarge"></i>  bernatcheza@csviamonde.ca</p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="w3-container w3-padding-32 w3-theme-d1 w3-center">
+  <p>Powered by <a href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+
+  <div style="position:relative;bottom:100px;z-index:1;" class="w3-tooltip w3-right">
+    <span class="w3-text w3-padding w3-teal w3-hide-small">Retour</span>   
+    <a class="w3-button w3-theme" href="#myPage"><span class="w3-xlarge">
+    <i class="fa fa-chevron-circle-up"></i></span></a>
+  </div>
+</footer>
+
+<script>
+// Script for side navigation
+function w3_open() {
+  var x = document.getElementById("mySidebar");
+  x.style.width = "300px";
+  x.style.paddingTop = "10%";
+  x.style.display = "block";
+}
+
+// Close side navigation
+function w3_close() {
+  document.getElementById("mySidebar").style.display = "none";
+}
+
+// Used to toggle the menu on smaller screens when clicking on the menu button
+function openNav() {
+  var x = document.getElementById("navDemo");
+  if (x.className.indexOf("w3-show") == -1) {
+    x.className += " w3-show";
+  } else { 
+    x.className = x.className.replace(" w3-show", "");
+  }
+}
+</script>
+
+</body>
+</html>
